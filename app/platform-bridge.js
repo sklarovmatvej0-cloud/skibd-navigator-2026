@@ -1,0 +1,49 @@
+/* Platform Bridge: Browser + MAX Mini App + VK Mini App */
+(function (global) {
+  var bridge = {
+    env: "web",
+    init: function () {
+      var params = new URLSearchParams(global.location.search || "");
+      if (global.WebApp && typeof global.WebApp.ready === "function") {
+        this.env = "max";
+        try {
+          global.WebApp.ready();
+          if (global.WebApp.BackButton) {
+            global.WebApp.BackButton.onClick(function () {
+              global.scrollTo({ top: 0, behavior: "smooth" });
+            });
+          }
+        } catch (e) {}
+      } else if (global.vkBridge && typeof global.vkBridge.send === "function") {
+        this.env = "vk";
+        try {
+          global.vkBridge.send("VKWebAppInit");
+        } catch (e) {}
+      } else if (params.has("vk_app_id")) {
+        this.env = "vk";
+      }
+      document.documentElement.setAttribute("data-platform", this.env);
+      return this.env;
+    },
+    copyText: function (text, onDone) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(
+          function () { onDone(true); },
+          function () { onDone(false); }
+        );
+      } else {
+        onDone(false);
+      }
+    },
+    share: function (title, text, url, fallbackFn) {
+      if (navigator.share) {
+        navigator.share({ title: title, text: text, url: url || undefined }).catch(function () {
+          fallbackFn();
+        });
+      } else {
+        fallbackFn();
+      }
+    }
+  };
+  global.SKIBD_BRIDGE = bridge;
+})(window);

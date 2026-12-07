@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Навигатор абитуриента СКИБД · БГИИК (набор 2026/27)</title>
+  <meta name="description" content="Навигатор абитуриента факультета социально-культурной и информационно-библиотечной деятельности БГИИК: подбор программ по ЕГЭ и после 9 класса, места, проходные баллы, стоимость, календарь и контакты." />
+  <!-- {{FAVICON_TAG}} -->
+  <!-- Поддержка мини-приложений MAX и VK при запуске внутри мессенджера / соцсети -->
+  <script src="https://st.max.ru/js/max-web-app.js" async></script>
+  <!-- {{STYLES_BLOCK}} -->
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-in">
+      <a class="brand" href="#top">
+        <span class="brand-logos">
+          <!-- {{LOGO_BGIIK_IMG}} -->
+          <!-- {{LOGO_SKIBD_IMG}} -->
+        </span>
+        <span class="brand-text">
+          <b>БГИИК · Факультет СКИБД</b>
+          <small>Навигатор абитуриента · 2026/27</small>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="Главное меню">
+        <a href="#finder">Выбор программы</a>
+        <a href="#how-to-apply">Как поступить</a>
+        <a href="#faculty">О факультете</a>
+        <a href="#help">Вопросы и контакты</a>
+      </nav>
+      <a class="nav-plan-btn" href="#plan">♥ Мой план <span class="plan-badge">0</span></a>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. ПЕРВЫЙ ЭКРАН И ВХОД ПО СИТУАЦИИ -->
+    <section class="hero" id="top">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="eyebrow">Белгородский государственный институт искусств и культуры</p>
+          <h1>Навигатор абитуриента <span>СКИБД</span></h1>
+          <p class="hero-lead">
+            Факультет социально-культурной и информационно-библиотечной деятельности.
+            Здесь собраны все 20 программ (СПО, бакалавриат, магистратура, аспирантура), условия приёма, места, проходные баллы и стоимость обучения.
+          </p>
+          <div class="hero-meta">
+            <span class="meta-pill">5 кафедр · 4 уровня</span>
+            <span class="meta-pill">Набор 2026/27 · План мест 2027/28</span>
+            <span class="meta-pill">Сайт + MAX + ВКонтакте</span>
+          </div>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#finder">Выбрать программу ↓</a>
+            <a class="btn btn-secondary" href="#spheres">Ещё не определился? Сферы профессий</a>
+          </div>
+        </div>
+
+        <div class="start-box" aria-label="Быстрый вход по ситуации">
+          <h2>С чего начнём? Выбери свою ситуацию</h2>
+          <p>Маршрут, список программ и календарь сразу подстроятся под ваш уровень образования.</p>
+          <div class="situation-grid">
+            <button class="situation-btn" type="button" data-situation="nine" aria-pressed="false">
+              <strong>После 9 класса</strong>
+              <span>2 специальности СПО без ЕГЭ</span>
+            </button>
+            <button class="situation-btn" type="button" data-situation="eleven" aria-pressed="false">
+              <strong>После 11 класса</strong>
+              <span>Подбор бакалавриата по ЕГЭ</span>
+            </button>
+            <button class="situation-btn" type="button" data-situation="college" aria-pressed="false">
+              <strong>После колледжа / СПО</strong>
+              <span>Бакалавриат (очно / заочно)</span>
+            </button>
+            <button class="situation-btn" type="button" data-situation="higher" aria-pressed="false">
+              <strong>Магистратура / Аспирантура</strong>
+              <span>Продолжение высшего образования</span>
+            </button>
+          </div>
+          <div class="situation-note" id="situationNote" hidden></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. СФЕРЫ ПРОФЕССИЙ -->
+    <section class="section section-alt" id="spheres">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Если ещё не выбрал кафедру</p>
+            <h2>Кем можно работать после СКИБД</h2>
+            <p class="section-lead">Выбери интересную область — каталог ниже покажет подходящие специальности и профили.</p>
+          </div>
+        </div>
+        <div class="spheres-grid">
+          <button class="sphere-card" type="button" data-sphere="events" aria-pressed="false">
+            <span class="sphere-tag">СКДиТ</span>
+            <strong>События, культура и продюсирование</strong>
+            <p>Фестивали, концерты, сценарии, управление домами культуры и проектами.</p>
+          </button>
+          <button class="sphere-card" type="button" data-sphere="media" aria-pressed="false">
+            <span class="sphere-tag">БИД</span>
+            <strong>Библиотеки, медиа и книгоиздание</strong>
+            <p>Цифровые ресурсы, креативный менеджмент, редактура книг и медиаконтент.</p>
+          </button>
+          <button class="sphere-card" type="button" data-sphere="tourism" aria-pressed="false">
+            <span class="sphere-tag">СКДиТ</span>
+            <strong>Туризм и экскурсии</strong>
+            <p>Создание турмаршрутов, работа туроператоров, экскурсионное сопровождение.</p>
+          </button>
+          <button class="sphere-card" type="button" data-sphere="culture" aria-pressed="false">
+            <span class="sphere-tag">ОГД</span>
+            <strong>Музеи и народное творчество</strong>
+            <p>Музейные фонды, выставки, охрана наследия, фольклор и этнокультурные центры.</p>
+          </button>
+          <button class="sphere-card" type="button" data-sphere="pedagogy" aria-pressed="false">
+            <span class="sphere-tag">ПМПО</span>
+            <strong>Педагогика и образование</strong>
+            <p>Дополнительное образование детей и взрослых, методика и преподавание в вузе.</p>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. ПОДБОР ПО ЕГЭ И КАТАЛОГ ПРОГРАММ -->
+    <section class="section" id="finder">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Каталог образовательных программ</p>
+            <h2>Выбери программу обучения</h2>
+            <p class="section-lead">Данные по кафедрам БИД, СКДиТ, ОГД и ПМПО взяты из единых Excel-форм; места и баллы — из документов приёмной комиссии.</p>
+          </div>
+        </div>
+
+        <details class="ege-box" id="egePicker">
+          <summary>
+            <div class="ege-title">
+              <strong>Подбор бакалавриата по предметам ЕГЭ</strong>
+              <span id="egeSelectedCount">Отметь свои предметы ЕГЭ и посмотри подходящие программы</span>
+            </div>
+            <span class="ege-chevron" aria-hidden="true">⌄</span>
+          </summary>
+          <div class="ege-body">
+            <div class="ege-subjects" id="egeSubjects" role="group" aria-label="Предметы ЕГЭ">
+              <label class="ege-chip"><input type="checkbox" value="Русский язык" /><span>Русский язык</span></label>
+              <label class="ege-chip"><input type="checkbox" value="Литература" /><span>Литература</span></label>
+              <label class="ege-chip"><input type="checkbox" value="История" /><span>История</span></label>
+              <label class="ege-chip"><input type="checkbox" value="Обществознание" /><span>Обществознание</span></label>
+              <label class="ege-chip"><input type="checkbox" value="География" /><span>География</span></label>
+              <label class="ege-chip"><input type="checkbox" value="Информатика" /><span>Информатика</span></label>
+            </div>
+            <div class="ege-controls">
+              <button class="btn btn-secondary btn-sm" type="button" id="egeResetBtn">Сбросить ЕГЭ</button>
+              <a style="font-size:13px;font-weight:600" href="https://bgiik.ru/103" target="_blank" rel="noopener noreferrer">Официальные правила приёма БГИИК ↗</a>
+            </div>
+            <div class="ege-results" id="egeResults" hidden></div>
+            <div class="ege-min-table" id="egeMinScores" aria-label="Минимальные баллы"></div>
+            <p style="margin:6px 0 0;font-size:12px;color:var(--muted)">* По общему документу мин. балл Истории — 36, в Excel-формах кафедры СКДиТ указан ориентир 40; уточняйте по приказу приёмной комиссии.</p>
+          </div>
+        </details>
+
+        <div class="filter-panel">
+          <div class="filter-row">
+            <div class="chips" id="levelFilters" role="group" aria-label="Уровень образования">
+              <button class="chip" type="button" data-level="all" aria-pressed="true">Все</button>
+              <button class="chip" type="button" data-level="spo" aria-pressed="false">СПО</button>
+              <button class="chip" type="button" data-level="bak" aria-pressed="false">Бакалавриат</button>
+              <button class="chip" type="button" data-level="mag" aria-pressed="false">Магистратура</button>
+              <button class="chip" type="button" data-level="asp" aria-pressed="false">Аспирантура</button>
+            </div>
+            <button class="chip chip-fav" type="button" id="favFilterBtn" aria-pressed="false">♥ Только мой план</button>
+          </div>
+
+          <div class="filter-controls">
+            <input class="input" id="qInput" type="search" placeholder="Поиск по названию, коду (51.03.06) или профессии..." aria-label="Поиск по программам" />
+            <select class="select" id="deptFilter" aria-label="Фильтр по кафедре">
+              <option value="all">Все кафедры (5)</option>
+            </select>
+            <select class="select" id="formFilter" aria-label="Форма обучения">
+              <option value="all">Любая форма (очная / заочная)</option>
+              <option value="full">Есть очная форма</option>
+              <option value="part">Есть заочная форма</option>
+            </select>
+            <button class="btn btn-secondary btn-sm" type="button" id="resetFiltersBtn">Сбросить</button>
+          </div>
+
+          <div class="filter-status">
+            <span id="catalogCount">Загрузка программ...</span>
+            <span>Нажми «Подробнее и экзамены», чтобы открыть вкладки с местами, баллами и ценой</span>
+          </div>
+        </div>
+
+        <div class="cards-grid" id="programsGrid"></div>
+      </div>
+    </section>
+
+    <!-- 4. КАК ПОСТУПИТЬ: МАРШРУТ, КАЛЕНДАРЬ, ДОКУМЕНТЫ И ПОДАЧА -->
+    <section class="section section-alt" id="how-to-apply">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Последовательность действий</p>
+            <h2>Как поступить на СКИБД</h2>
+            <p class="section-lead">Пошаговый маршрут, календарь кампании, пакет документов, способы подачи и индивидуальные достижения.</p>
+          </div>
+        </div>
+
+        <div class="route-box">
+          <div class="filter-row">
+            <div class="chips" role="group" aria-label="Категория поступающего">
+              <button class="chip" type="button" data-route-tab="nine" aria-pressed="true">После 9 класса (СПО)</button>
+              <button class="chip" type="button" data-route-tab="eleven" aria-pressed="false">После 11 класса (ЕГЭ)</button>
+              <button class="chip" type="button" data-route-tab="college" aria-pressed="false">После колледжа</button>
+              <button class="chip" type="button" data-route-tab="higher" aria-pressed="false">Магистратура / Аспирантура</button>
+            </div>
+            <a class="btn btn-secondary btn-sm" href="https://bgiik.ru/103" target="_blank" rel="noopener noreferrer">Официальные правила БГИИК ↗</a>
+          </div>
+          <p id="routeIntro" style="margin:12px 0 0;font-size:14px;color:var(--muted)"></p>
+          <ol class="route-steps" id="routeSteps"></ol>
+        </div>
+
+        <div class="two-col">
+          <div class="panel" id="calendar">
+            <div class="filter-row">
+              <h3 id="calTitle">Календарь абитуриента</h3>
+              <div class="chips" role="group" aria-label="Уровень календаря">
+                <button class="chip" type="button" data-cal-tab="spo" aria-pressed="true">СПО</button>
+                <button class="chip" type="button" data-cal-tab="bak" aria-pressed="false">Бакалавриат</button>
+                <button class="chip" type="button" data-cal-tab="mag" aria-pressed="false">Магистратура</button>
+                <button class="chip" type="button" data-cal-tab="asp" aria-pressed="false">Аспирантура</button>
+              </div>
+            </div>
+            <p id="calRefNote" style="margin:8px 0 0;font-size:13px;color:var(--muted)"></p>
+            <div class="cal-stages" id="calStages"></div>
+          </div>
+
+          <div class="panel">
+            <h3>Документы и подача заявления</h3>
+            <ul style="padding-left:18px;margin:0 0 12px;font-size:13.5px;color:var(--muted)">
+              <li><strong>Базовый комплект:</strong> паспорт, аттестат или диплом, СНИЛС (при наличии), 6 фото 3×4 см, заявление и согласие.</li>
+              <li><strong>До 18 лет (в т.ч. на СПО):</strong> при подаче обязательно присутствие родителя или законного представителя.</li>
+              <li><strong>Медосмотр на СПО:</strong> по п. 5.10 Правил приёма СПО предварительный медосмотр <strong>не требуется</strong>. (Для магистратуры «Педагогика высшей школы» указана справка 086/у).</li>
+              <li><strong>Способы подачи:</strong> <a href="https://www.gosuslugi.ru/vuzonline" target="_blank" rel="noopener noreferrer">Госуслуги «Поступление в вуз онлайн» ↗</a>, лично (ул. Королёва, 7, гл. корпус, 1 эт.) или заказным письмом с описью.</li>
+            </ul>
+            <h3 style="margin-top:16px">Особые траектории и достижения</h3>
+            <ul style="padding-left:18px;margin:0;font-size:13.5px;color:var(--muted)">
+              <li><strong>Целевое обучение:</strong> выбор предложения заказчика на Госуслугах и сайте <a href="https://trudvsem.ru/target-education/search" target="_blank" rel="noopener noreferrer">«Работа России» ↗</a> (<a href="https://bgiik.ru/4138" target="_blank" rel="noopener noreferrer">порядок в БГИИК ↗</a>).</li>
+              <li><strong>Доступная среда (ОВЗ):</strong> 1 этаж приёмной комиссии, пандусы, лифты в общежитиях на Королёва, спец. условия испытаний (+7 (4722) 55-98-09).</li>
+              <li><strong>Достижения:</strong> СПО — 7 категорий при равенстве аттестата (включая «Профессионалы», «Абилимпикс», волонтёрство на Добро.рф); Аспирантура — до 10 баллов (+5 целевой).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. О ФАКУЛЬТЕТЕ, КАФЕДРЫ И ПОДГОТОВКА -->
+    <section class="section" id="faculty">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Об Институте и Факультете</p>
+            <h2>Факультет СКИБД и его кафедры</h2>
+            <p class="section-lead">БГИИК ведёт историю с 1960 года, факультет СКИБД создан в 2000 году. Ниже — контакты всех 5 кафедр и возможности для будущих студентов.</p>
+          </div>
+        </div>
+
+        <div class="dept-grid" id="departmentsGrid"></div>
+
+        <div class="info-cards-3">
+          <article class="panel">
+            <h3>Подготовительные курсы</h3>
+            <p style="font-size:13.5px;color:var(--muted)">6-месячная подготовка (старт осеннего потока 19.10.2026) и летние 2-недельные курсы. Запись: каб. 207, +7 (4722) 25-73-95, cstv@bgiik.ru.</p>
+            <a class="btn btn-secondary btn-sm" href="https://bgiik.ru/109" target="_blank" rel="noopener noreferrer">Программа курсов ↗</a>
+          </article>
+          <article class="panel">
+            <h3>Дни открытых дверей и «Студент на один день»</h3>
+            <p style="font-size:13.5px;color:var(--muted)">
+              <span data-event-start="2026-12-12" data-event-end="2026-12-12"><strong>12 декабря 2026 (11:00)</strong> — встреча СКИБД (ул. Королёва, 7, корп. 1, 4 эт.) [<span class="event-badge"></span>]</span><br>
+              <span data-event-start="2027-02-13" data-event-end="2027-02-13"><strong>13 февраля 2027</strong> — общеинститутский ДОД [<span class="event-badge"></span>]</span>
+            </p>
+            <a class="btn btn-secondary btn-sm" href="https://bgiik.ru/2126" target="_blank" rel="noopener noreferrer">О Днях открытых дверей ↗</a>
+          </article>
+          <article class="panel">
+            <h3>Общежитие, стипендии и кредит</h3>
+            <p style="font-size:13.5px;color:var(--muted)">Общежития на ул. Королёва, 7 (корп. 3–4) и ул. Губкина, 53; временное жильё на время экзаменов (+7 (4722) 55-86-63). Академические и конкурсные стипендии, образовательный кредит СПО 3%.</p>
+            <a class="btn btn-secondary btn-sm" href="https://bgiik.ru/269" target="_blank" rel="noopener noreferrer">Заселение и документы ↗</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. МОЙ ПЛАН ПОСТУПЛЕНИЯ -->
+    <section class="section section-alt" id="plan">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Персональный помощник</p>
+            <h2>Мой план поступления</h2>
+            <p class="section-lead">Добавляй программы сердечком ♥, сравнивай баллы и стоимость рядом и отмечай готовые шаги (сохраняется на устройстве).</p>
+          </div>
+        </div>
+        <div class="plan-grid">
+          <div class="panel">
+            <h3>Выбранные программы</h3>
+            <div id="savedProgramsList"></div>
+            <p id="savedEmpty" style="margin:0;font-size:13.5px;color:var(--muted)">Пока нет сохранённых программ. Нажми ♡ на любой карточке в каталоге выше.</p>
+          </div>
+          <div class="panel">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <h3 style="margin:0">Чек-лист абитуриента</h3>
+              <strong id="checkTxt" style="color:var(--pine);font-size:13.5px">0 из 8</strong>
+            </div>
+            <div class="progress-bar"><i id="checkBar"></i></div>
+            <ul class="checklist" id="checklistUl">
+              <li><label><input type="checkbox" data-k="step-sit" /><span>Определил основание поступления (9 кл. / 11 кл. / СПО / магистратура)</span></label></li>
+              <li><label><input type="checkbox" data-k="step-prog" /><span>Сохранил 2–4 подходящие программы в «Мой план»</span></label></li>
+              <li><label><input type="checkbox" data-k="step-exam" /><span>Проверил нужные ЕГЭ, ДВИ и минимальные баллы</span></label></li>
+              <li><label><input type="checkbox" data-k="step-cal" /><span>Сверил сроки подачи документов и вступительных испытаний</span></label></li>
+              <li><label><input type="checkbox" data-k="step-ach" /><span>Подготовил подтверждения индивидуальных достижений / льгот</span></label></li>
+              <li><label><input type="checkbox" data-k="step-docs" /><span>Собрал паспорт, аттестат/диплом, СНИЛС и 6 фото 3×4 см</span></label></li>
+              <li><label><input type="checkbox" data-k="step-apply" /><span>Подал заявление (Госуслуги / лично / почтой)</span></label></li>
+              <li><label><input type="checkbox" data-k="step-consent" /><span>Подал согласие на зачисление / оригинал / договор к нужному сроку</span></label></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. FAQ И КОНТАКТЫ -->
+    <section class="section" id="help">
+      <div class="wrap">
+        <div class="two-col">
+          <div>
+            <p class="eyebrow">Вопросы и ответы</p>
+            <h2 style="margin:0 0 12px">Частые вопросы (FAQ)</h2>
+            <div class="chips" role="group" aria-label="Темы вопросов">
+              <button class="chip" type="button" data-faq-cat="all" aria-pressed="true">Все</button>
+              <button class="chip" type="button" data-faq-cat="admission" aria-pressed="false">Поступление</button>
+              <button class="chip" type="button" data-faq-cat="programs" aria-pressed="false">Программы</button>
+              <button class="chip" type="button" data-faq-cat="learning" aria-pressed="false">Учёба и быт</button>
+            </div>
+            <div class="faq-list" id="faqList"></div>
+          </div>
+
+          <div style="display:grid;gap:14px;align-content:start">
+            <div class="panel">
+              <p class="eyebrow">Контакты</p>
+              <h3>Приёмная комиссия БГИИК</h3>
+              <p style="font-size:13.5px;color:var(--muted);margin:0 0 8px">
+                <strong>Адрес:</strong> г. Белгород, ул. Королёва, 7, главный корпус, 1 этаж<br>
+                <strong>Телефоны:</strong> 8 (919) 436-02-20, +7 (4722) 25-73-95<br>
+                <strong>Email:</strong> <a href="mailto:cstv@bgiik.ru">cstv@bgiik.ru</a>
+              </p>
+              <a class="btn btn-primary btn-sm" href="https://bgiik.ru/103" target="_blank" rel="noopener noreferrer">Раздел приёмной комиссии bgiik.ru/103 ↗</a>
+            </div>
+
+            <div class="panel">
+              <h3>Деканат факультета СКИБД</h3>
+              <p style="font-size:13.5px;color:var(--muted);margin:0 0 8px">
+                <strong>Декан:</strong> Светлана Алексеевна Ряднова (канд. пед. наук, доцент)<br>
+                <strong>Адрес:</strong> г. Белгород, ул. Королёва, 7, корпус 1, 4 этаж, каб. 408<br>
+                <strong>Телефон:</strong> +7 (4722) 55-03-40<br>
+                <strong>Email:</strong> <a href="mailto:skibd@bgiik.ru">skibd@bgiik.ru</a>
+              </p>
+              <div style="display:flex;flex-wrap:wrap;gap:8px">
+                <a class="btn btn-secondary btn-sm" href="https://vk.ru/club149740492" target="_blank" rel="noopener noreferrer">Факультет ВКонтакте ↗</a>
+                <a class="btn btn-secondary btn-sm" href="https://max.ru/join/xONX8hCIs8Z_SvGcZQH46wB6dMRAVy81VSpkJwLVnsg" target="_blank" rel="noopener noreferrer">Канал абитуриентов в MAX ↗</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <strong>Навигатор абитуриента факультета СКИБД · БГИИК</strong>
+      <p style="margin:6px 0 0">
+        Сведения о программах кафедр БИД, СКДиТ, ОГД и ПМПО приведены по заполненным Excel-формам; места, проходные баллы и стоимость — по документам приёмной комиссии БГИИК. Актуальные приказы и правила приёма проверяйте на <a href="https://bgiik.ru/103" target="_blank" rel="noopener noreferrer">bgiik.ru/103</a>.
+      </p>
+    </div>
+  </footer>
+
+  <nav class="mobile-bar" aria-label="Быстрая навигация">
+    <div class="mobile-bar-in">
+      <a href="#finder"><span>▦</span>Программы</a>
+      <a href="#how-to-apply"><span>➜</span>Поступление</a>
+      <a href="#faculty"><span>🏛</span>Кафедры</a>
+      <a href="#plan"><span>♥</span>План</a>
+    </div>
+  </nav>
+
+  <div class="modal" id="shareModal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="shareTitle">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+        <h3 id="shareTitle" style="margin:0">Поделиться программой</h3>
+        <button class="btn btn-secondary btn-sm" type="button" data-close-modal="1">×</button>
+      </div>
+      <p style="margin:0 0 8px;font-size:13px;color:var(--muted)">Скопируйте описание программы, чтобы отправить в MAX, ВКонтакте или сохранить себе:</p>
+      <textarea id="sharePayload" rows="5" readonly></textarea>
+      <div style="display:flex;gap:8px;margin-top:10px">
+        <button class="btn btn-primary btn-sm" type="button" id="shareCopyBtn">Скопировать</button>
+        <button class="btn btn-secondary btn-sm" type="button" data-close-modal="1">Закрыть</button>
+      </div>
+      <p id="shareStatus" style="margin:8px 0 0;font-size:12.5px;color:var(--pine)"></p>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- {{DATA_BUNDLE_SCRIPT}} -->
+  <!-- {{BRIDGE_SCRIPT}} -->
+  <!-- {{APP_SCRIPT}} -->
+</body>
+</html>

@@ -1,0 +1,610 @@
+{
+  "min_scores_bgiik": {
+    "source": "Мin балл ЕГЭ РЯ Лит-ра Ист Общ География.docx",
+    "items": [
+      {
+        "subject": "Русский язык",
+        "min": 42
+      },
+      {
+        "subject": "Литература",
+        "min": 40
+      },
+      {
+        "subject": "История",
+        "min": 36,
+        "note": "В формах кафедры СКДиТ указан ориентир 40; уточнить по правилам приёма 2027"
+      },
+      {
+        "subject": "Обществознание",
+        "min": 45
+      },
+      {
+        "subject": "География",
+        "min": 40
+      },
+      {
+        "subject": "Творческое испытание",
+        "min": 45
+      },
+      {
+        "subject": "Профессиональное испытание",
+        "min": 45
+      },
+      {
+        "subject": "Собеседование",
+        "min": 45
+      }
+    ]
+  },
+  "programs": {
+    "spo-5102": {
+      "places_2027": {
+        "budget_full": 5,
+        "budget_part": 0,
+        "paid_full": 20,
+        "paid_part": 0
+      },
+      "kcp_2026": {
+        "budget_full": 5,
+        "paid_full": 25
+      },
+      "cost_2026": {
+        "rf_full": 49485,
+        "rf_part": null,
+        "foreign_full": 56854,
+        "foreign_part": null
+      },
+      "passing_history": [
+        {
+          "year": 2022,
+          "att": "4,28"
+        },
+        {
+          "year": 2023,
+          "att": "4,63"
+        },
+        {
+          "year": 2024,
+          "att": "4,35"
+        },
+        {
+          "year": 2025,
+          "att": "4,67"
+        },
+        {
+          "year": 2026,
+          "att": "4,65"
+        }
+      ]
+    },
+    "spo-5102-01": {
+      "places_2027": {
+        "budget_full": 2,
+        "budget_part": 0,
+        "paid_full": 10,
+        "paid_part": 0
+      },
+      "kcp_2026": {
+        "budget_full": 2,
+        "paid_full": 10
+      },
+      "cost_2026": {
+        "rf_full": 49485,
+        "rf_part": null,
+        "foreign_full": 56854,
+        "foreign_part": null
+      },
+      "passing_history": [
+        {
+          "year": 2026,
+          "vi": 75,
+          "att": "3,55"
+        }
+      ]
+    },
+    "bak-5103": {
+      "places_2027": {
+        "budget_full": 4,
+        "budget_part": 8,
+        "paid_full": 10,
+        "paid_part": 10
+      },
+      "kcp_2026": {
+        "budget_full": 4,
+        "budget_part": 10
+      },
+      "cost_2026": {
+        "rf_full": 69725,
+        "rf_part": 38853,
+        "foreign_full": 123264,
+        "foreign_part": 61520
+      },
+      "passing_history": [
+        {
+          "year": 2022,
+          "score": 228
+        },
+        {
+          "year": 2023,
+          "score": 162
+        },
+        {
+          "year": 2024,
+          "score": 186
+        },
+        {
+          "year": 2025,
+          "score": 224
+        },
+        {
+          "year": 2026,
+          "score": 145
+        }
+      ]
+    },
+    "bak-4203": {
+      "places_2027": {
+        "budget_full": 2,
+        "budget_part": 2,
+        "paid_full": 0,
+        "paid_part": 0
+      },
+      "kcp_2026": {
+        "budget_full": 2,
+        "budget_part": 1
+      },
+      "cost_2026": {
+        "rf_full": 60587,
+        "rf_part": 44286,
+        "foreign_full": 105807,
+        "foreign_part": 61520
+      },
+      "passing_history": [
+        {
+          "year": 2023,
+          "score": 224
+        },
+        {
+          "year": 2024,
+          "score": 257
+        },
+        {
+          "year": 2025,
+          "score": 250
+        },
+        {
+          "year": 2026,
+          "score": 234
+        }
+      ]
+    },
+    "bak-5103-sk-m": {
+      "places_2027": {
+        "budget_full": 6,
+        "budget_part": 14,
+        "paid_full": 15,
+        "paid_part": 20
+      },
+      "kcp_2026": {
+        "budget_full": 6,
+        "budget_part": 14
+      },
+      "cost_2026": {
+        "rf_full": 69725,
+        "rf_part": 40929,
+        "foreign_full": 123264,
+        "foreign_part": 61520
+      },
+      "passing_history": [
+        {
+          "year": 2022,
+          "score": 155
+        },
+        {
+          "year": 2023,
+          "score": 131
+        },
+        {
+          "year": 2024,
+          "score": 176
+        },
+        {
+          "year": 2025,
+          "score": 238
+        },
+        {
+          "year": 2026,
+          "score": 232
+        }
+      ]
+    },
+    "bak-5103-sk-project": {
+      "places_2027": {
+        "budget_full": 0,
+        "budget_part": 8,
+        "paid_full": 0,
+        "paid_part": 20
+      },
+      "kcp_2026": {
+        "budget_full": 0,
+        "budget_part": 8
+      },
+      "cost_2026": {
+        "rf_full": null,
+        "rf_part": 40929,
+        "foreign_full": null,
+        "foreign_part": 61520
+      },
+      "passing_history": []
+    },
+    "bak-4303": {
+      "places_2027": {
+        "budget_full": 3,
+        "budget_part": 3,
+        "paid_full": 20,
+        "paid_part": 10
+      },
+      "kcp_2026": {
+        "budget_full": 3,
+        "budget_part": 3
+      },
+      "cost_2026": {
+        "rf_full": 95052,
+        "rf_part": 51112,
+        "foreign_full": 99790,
+        "foreign_part": 61520
+      },
+      "passing_history": [
+        {
+          "year": 2022,
+          "score": 224
+        },
+        {
+          "year": 2023,
+          "score": 256
+        },
+        {
+          "year": 2024,
+          "score": 211
+        },
+        {
+          "year": 2025,
+          "score": 171
+        },
+        {
+          "year": 2026,
+          "score": 197
+        }
+      ]
+    },
+    "bak-4403": {
+      "places_2027": {
+        "budget_full": 3,
+        "budget_part": 0,
+        "paid_full": 10,
+        "paid_part": 10
+      },
+      "kcp_2026": {
+        "budget_full": 1,
+        "budget_part": 0
+      },
+      "cost_2026": {
+        "rf_full": 73307,
+        "rf_part": 44286,
+        "foreign_full": 99790,
+        "foreign_part": 61520
+      },
+      "passing_history": [
+        {
+          "year": 2026,
+          "score": 273
+        }
+      ]
+    },
+    "bak-5103-02": {
+      "places_2027": {
+        "budget_full": 4,
+        "budget_part": 6,
+        "paid_full": 1,
+        "paid_part": 1
+      },
+      "kcp_2026": {
+        "budget_full": 4,
+        "budget_part": 6
+      },
+      "cost_2026": {
+        "rf_full": 69725,
+        "rf_part": 40929,
+        "foreign_full": 123264,
+        "foreign_part": 61520
+      },
+      "passing_history": [
+        {
+          "year": 2022,
+          "score": 205
+        },
+        {
+          "year": 2023,
+          "score": 290
+        },
+        {
+          "year": 2024,
+          "score": 259
+        },
+        {
+          "year": 2025,
+          "score": 218
+        },
+        {
+          "year": 2026,
+          "score": 224
+        }
+      ]
+    },
+    "bak-5103-04": {
+      "places_2027": {
+        "budget_full": 0,
+        "budget_part": 2,
+        "paid_full": 0,
+        "paid_part": 10
+      },
+      "kcp_2026": {
+        "budget_full": 0,
+        "budget_part": 2
+      },
+      "cost_2026": {
+        "rf_full": null,
+        "rf_part": 42086,
+        "foreign_full": null,
+        "foreign_part": 61520
+      },
+      "passing_history": []
+    },
+    "bak-5003-01": {
+      "places_2027": {
+        "budget_full": 3,
+        "budget_part": 0,
+        "paid_full": 10,
+        "paid_part": 0
+      },
+      "kcp_2026": {
+        "budget_full": 0,
+        "budget_part": 4
+      },
+      "cost_2026": {
+        "rf_full": null,
+        "rf_part": 45678,
+        "foreign_full": null,
+        "foreign_part": 61520,
+        "note": "В приказе 2026/27 указана заочная форма; в проекте набора 2027/28 планируется очная."
+      },
+      "passing_history": [
+        {
+          "year": 2023,
+          "score": 141
+        },
+        {
+          "year": 2025,
+          "score": 165
+        }
+      ]
+    },
+    "mag-5104-06": {
+      "places_2027": {
+        "budget_full": 1,
+        "budget_part": 1,
+        "paid_full": 5,
+        "paid_part": 5
+      },
+      "cost_2026": {
+        "rf_full": 69725,
+        "rf_part": 37697,
+        "foreign_full": 125687,
+        "foreign_part": 61520
+      },
+      "passing_history": [
+        {
+          "year": 2022,
+          "score": 102
+        },
+        {
+          "year": 2024,
+          "score": 90
+        },
+        {
+          "year": 2025,
+          "score": 96
+        },
+        {
+          "year": 2026,
+          "score": 95
+        }
+      ]
+    },
+    "mag-5104-skd": {
+      "places_2027": {
+        "budget_full": 2,
+        "budget_part": 2,
+        "paid_full": 10,
+        "paid_part": 15
+      },
+      "cost_2026": {
+        "rf_full": 69725,
+        "rf_part": 37697,
+        "foreign_full": 125687,
+        "foreign_part": 61520
+      },
+      "passing_history": [
+        {
+          "year": 2022,
+          "score": 100
+        },
+        {
+          "year": 2023,
+          "score": 110
+        },
+        {
+          "year": 2024,
+          "score": 100
+        },
+        {
+          "year": 2025,
+          "score": 100
+        },
+        {
+          "year": 2026,
+          "score": 99
+        }
+      ]
+    },
+    "mag-5104-skd-project": {
+      "places_2027": {
+        "budget_full": 2,
+        "budget_part": 2,
+        "paid_full": 10,
+        "paid_part": 15
+      },
+      "cost_2026": {
+        "rf_full": 69725,
+        "rf_part": 37697,
+        "foreign_full": 125687,
+        "foreign_part": 61520
+      },
+      "passing_history": [
+        {
+          "year": 2024,
+          "score": 98
+        },
+        {
+          "year": 2025,
+          "score": 100
+        },
+        {
+          "year": 2026,
+          "score": 96
+        }
+      ]
+    },
+    "mag-4404-hs": {
+      "places_2027": {
+        "budget_full": 1,
+        "budget_part": 1,
+        "paid_full": 5,
+        "paid_part": 5
+      },
+      "cost_2026": {
+        "rf_full": 80705,
+        "rf_part": 39201,
+        "foreign_full": 108579,
+        "foreign_part": 61520
+      },
+      "passing_history": [
+        {
+          "year": 2022,
+          "score": 99
+        },
+        {
+          "year": 2023,
+          "score": 107
+        },
+        {
+          "year": 2024,
+          "score": 98
+        },
+        {
+          "year": 2025,
+          "score": 98
+        },
+        {
+          "year": 2026,
+          "score": 98
+        }
+      ]
+    },
+    "mag-4604": {
+      "places_2027": {
+        "budget_full": 0,
+        "budget_part": 3,
+        "paid_full": 0,
+        "paid_part": 5
+      },
+      "cost_2026": {
+        "rf_full": 80705,
+        "rf_part": null,
+        "foreign_full": 108579,
+        "foreign_part": null
+      },
+      "passing_history": [
+        {
+          "year": 2022,
+          "score": 95
+        },
+        {
+          "year": 2024,
+          "score": 96
+        },
+        {
+          "year": 2026,
+          "score": 93
+        }
+      ]
+    },
+    "asp-5104": {
+      "places_2027": {
+        "budget_full": 2,
+        "budget_part": 0,
+        "paid_full": 3,
+        "paid_part": 0
+      },
+      "cost_2026": {
+        "rf_full": 95400,
+        "rf_part": null,
+        "note": "По сведениям рабочего файла навигатора"
+      },
+      "passing_history": []
+    },
+    "asp-5807": {
+      "places_2027": {
+        "budget_full": 4,
+        "budget_part": 0,
+        "paid_full": 2,
+        "paid_part": 0
+      },
+      "cost_2026": {
+        "rf_full": 95400,
+        "rf_part": null,
+        "note": "По сведениям рабочего файла навигатора"
+      },
+      "passing_history": []
+    },
+    "asp-5101": {
+      "places_2027": {
+        "budget_full": 3,
+        "budget_part": 0,
+        "paid_full": 2,
+        "paid_part": 0
+      },
+      "cost_2026": {
+        "rf_full": 95400,
+        "rf_part": null,
+        "note": "По сведениям рабочего файла навигатора"
+      },
+      "passing_history": []
+    },
+    "asp-5101-arts": {
+      "places_2027": {
+        "budget_full": 1,
+        "budget_part": 0,
+        "paid_full": 2,
+        "paid_part": 0
+      },
+      "cost_2026": {
+        "rf_full": 95400,
+        "rf_part": null,
+        "note": "По сведениям рабочего файла навигатора"
+      },
+      "passing_history": []
+    }
+  }
+}

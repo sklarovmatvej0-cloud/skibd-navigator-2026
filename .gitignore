@@ -1,0 +1,11 @@
+# Raw official documents and intermediate extraction dumps (kept local)
+sources/
+extracted/
+
+# Python / OS / IDE artifacts
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
