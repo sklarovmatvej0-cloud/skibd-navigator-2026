@@ -825,3 +825,113 @@ h1, h2, h3, h4 {
   .timeline-row { grid-template-columns: 1fr; gap: 6px; }
   .dept-card { grid-template-columns: 1fr; }
 }
+
+
+/* ── High-Contrast Full-Bleed Alternating Bands (Anti-Washout) ───────────── */
+.portal-main {
+  padding: 0 0 60px;
+}
+
+.view-pane:not([data-view="overview"]) {
+  padding-top: 28px;
+}
+
+.band-hero {
+  background: linear-gradient(135deg, #271720 0%, #4e1f2d 58%, #6d2a3a 100%);
+  color: #faf7f2;
+  padding: 36px 0 40px;
+}
+
+.band-hero .eyebrow-dark {
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffd6b0;
+}
+
+.band-hero h1 {
+  color: #ffffff;
+}
+
+.band-hero h1 span {
+  color: #ffb074;
+}
+
+.band-hero .hero-bullets li {
+  color: rgba(250, 247, 242, 0.86);
+}
+
+.band-hero .hero-bullets strong {
+  color: #ffffff;
+}
+
+.band-hero .hero-visual {
+  background: radial-gradient(circle at 50% 50%, rgba(255, 214, 176, 0.22) 0%, rgba(255, 255, 255, 0) 70%);
+}
+
+.band-hero .audience-tile {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(8px);
+}
+
+.band-hero .audience-tile:nth-child(even) {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.band-hero .audience-tile b {
+  color: #ffb074;
+}
+
+.band-hero .audience-tile span {
+  color: rgba(250, 247, 242, 0.88);
+}
+
+.btn-amber {
+  background: var(--amber);
+  color: #fff;
+  box-shadow: 0 10px 24px rgba(232, 119, 46, 0.35);
+}
+.btn-amber:hover { filter: brightness(1.06); transform: translateY(-1px); }
+
+.btn-outline-light {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+}
+.btn-outline-light:hover { background: rgba(255, 255, 255, 0.22); }
+
+.band-white {
+  background: #ffffff;
+  padding: 46px 0;
+}
+
+.band-white .about-story {
+  background: var(--paper);
+}
+
+.band-warm {
+  background: #f3ece2;
+  padding: 46px 0 54px;
+}
+
+.faq-split {
+  display: grid;
+  grid-template-columns: 0.75fr 1.25fr;
+  gap: 28px;
+  align-items: start;
+}
+
+.faq-aside {
+  position: sticky;
+  top: 90px;
+}
+
+.faq-aside h2 {
+  font-size: clamp(24px, 3vw, 34px);
+  font-weight: 800;
+}
+
+.faq-aside h2 span { color: var(--wine); }
+
+@media (max-width: 900px) {
+  .faq-split { grid-template-columns: 1fr; }
+  .faq-aside { position: static; }
+}
