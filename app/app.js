@@ -303,6 +303,19 @@
       </div>`;
   }
 
+  function extractExamBadges(p) {
+    const items = (DATA.admissions && DATA.admissions.min_scores_bgiik && DATA.admissions.min_scores_bgiik.items) || [];
+    const text = [...(p.admission_school || []), p.admission_raw || ""].join(" ").toLowerCase();
+    const matched = [];
+    items.forEach((it) => {
+      const key = it.subject.toLowerCase().slice(0, 6);
+      if (text.includes(key)) {
+        matched.push({ subject: it.subject, min: it.min });
+      }
+    });
+    return matched;
+  }
+
   function openProgramDrawer(id) {
     const p = (DATA.programs || []).find((x) => x.id === id);
     if (!p) return;
@@ -325,21 +338,26 @@
       if (cost.foreign_full) costLines.push(`Иностранные граждане (очно): <strong>${formatMoneyShort(cost.foreign_full)}/год</strong>`);
       if (cost.foreign_part) costLines.push(`Иностранные граждане (заочно): <strong>${formatMoneyShort(cost.foreign_part)}/год</strong>`);
 
-      const passLines = (adm.passing_history || []).map((h) =>
-        `${h.year}: бюджет — ${h.budget ?? "—"}, платно — ${h.paid ?? "—"}`
-      );
-
       admHtml = `
         <div class="drawer-block">
-          <h4>Места и стоимость</h4>
-          <p style="margin:0 0 6px;">Бюджет (план 2027): <strong>${kpi.budget}</strong>${p27.budget_full || p27.budget_part ? ` (очно: ${p27.budget_full ?? 0}, заочно: ${p27.budget_part ?? 0})` : ""}</p>
-          <p style="margin:0 0 6px;">Платное (план 2027): <strong>${kpi.paid}</strong>${p27.paid_full || p27.paid_part ? ` (очно: ${p27.paid_full ?? 0}, заочно: ${p27.paid_part ?? 0})` : ""}</p>
-          ${k26.budget_full !== undefined || k26.paid_full !== undefined ? `<p style="margin:0 0 6px; color:var(--muted); font-size:13px;">КЦП 2026: бюджет — ${k26.budget_full ?? 0}, платно — ${k26.paid_full ?? 0}</p>` : ""}
-          ${costLines.length ? `<div style="margin-top:8px; font-size:13.5px; display:grid; gap:3px;">${costLines.map((l) => `<div>${l}</div>`).join("")}</div>` : ""}
-          ${passLines.length ? `<div style="margin-top:8px; font-size:13px; color:var(--muted);">Проходные баллы прошлых лет: ${passLines.join("; ")}</div>` : ""}
+          <h4>Варианты поступления</h4>
+          <div class="seg-tabs" role="tablist">
+            <button class="seg-btn is-active" type="button" data-adm-tab="budget">На бюджет</button>
+            <button class="seg-btn" type="button" data-adm-tab="paid">По договору</button>
+          </div>
+          <div data-adm-pane="budget">
+            <p style="margin:0 0 6px;">Бюджет (план 2027): <strong>${kpi.budget}</strong>${p27.budget_full || p27.budget_part ? ` (очно: ${p27.budget_full ?? 0}, заочно: ${p27.budget_part ?? 0})` : ""}</p>
+            ${k26.budget_full !== undefined ? `<p style="margin:0; color:var(--muted); font-size:13px;">КЦП 2026: ${k26.budget_full} мест</p>` : ""}
+          </div>
+          <div data-adm-pane="paid" hidden>
+            <p style="margin:0 0 6px;">Платное (план 2027): <strong>${kpi.paid}</strong>${p27.paid_full || p27.paid_part ? ` (очно: ${p27.paid_full ?? 0}, заочно: ${p27.paid_part ?? 0})` : ""}</p>
+            ${k26.paid_full !== undefined ? `<p style="margin:0 0 6px; color:var(--muted); font-size:13px;">КЦП 2026 (платно): ${k26.paid_full} мест</p>` : ""}
+            ${costLines.length ? `<div style="margin-top:8px; font-size:13.5px; display:grid; gap:3px;">${costLines.map((l) => `<div>${l}</div>`).join("")}</div>` : ""}
+          </div>
         </div>`;
     }
 
+    const examBadges = extractExamBadges(p);
     const examsParts = [];
     if (p.admission_school && p.admission_school.length) {
       examsParts.push(`<div><strong>После школы (ЕГЭ):</strong><ul style="margin:4px 0 0; padding-left:18px;">${p.admission_school.map((x) => `<li>${x}</li>`).join("")}</ul></div>`);
@@ -351,6 +369,14 @@
       examsParts.push(`<div style="margin-top:6px;">${p.admission_raw}</div>`);
     }
 
+    const hasRoles = p.roles && p.roles.length;
+    const hasWorkplaces = p.workplaces && p.workplaces.length;
+    const careerHtml = (hasRoles || hasWorkplaces) ? `
+      <div class="career-grid">
+        ${hasRoles ? `<div class="drawer-block" style="margin:0;"><h4>Кем работать</h4><div class="tag-cloud">${p.roles.map((r) => `<span class="tag-pill">${r}</span>`).join("")}</div></div>` : ""}
+        ${hasWorkplaces ? `<div class="drawer-block" style="margin:0;"><h4>Где работать</h4><div class="tag-cloud">${p.workplaces.map((w) => `<span class="tag-pill">${w}</span>`).join("")}</div></div>` : ""}
+      </div>` : "";
+
     document.getElementById("drawerBody").innerHTML = `
       <div class="drawer-block">
         <span class="dept-pill ${deptClass(p.dept)}">${dept ? dept.name : getDeptName(p.dept)}</span>
@@ -360,14 +386,25 @@
         </p>
       </div>
 
-      ${p.duration_raw ? `<div class="drawer-block"><h4>Формы и сроки обучения</h4><p style="margin:0;">${p.duration_raw}</p></div>` : ""}
+      <div class="drawer-kpi">
+        <div class="kpi-tile"><small>Бюджет</small><b>${kpi.budget}</b></div>
+        <div class="kpi-tile"><small>Платное</small><b>${kpi.paid}</b></div>
+        <div class="kpi-tile"><small>Стоимость</small><b>${kpi.cost}</b></div>
+        <div class="kpi-tile"><small>Срок</small><b>${getShortDuration(p.duration_raw)}</b></div>
+      </div>
+
+      ${p.duration_raw ? `<div class="drawer-block"><h4>Формы и сроки обучения</h4><p style="margin:0; font-size:14px;">${p.duration_raw}</p></div>` : ""}
       ${admHtml}
-      ${examsParts.length ? `<div class="drawer-block"><h4>Вступительные испытания</h4><div style="font-size:14px;">${examsParts.join("")}</div></div>` : ""}
+      ${(examBadges.length || examsParts.length) ? `
+        <div class="drawer-block">
+          <h4>Вступительные испытания</h4>
+          ${examBadges.length ? `<div class="exam-pills" style="margin-bottom:10px;">${examBadges.map((b) => `<span class="exam-pill">${b.subject} <b>≥ ${b.min}</b></span>`).join("")}</div>` : ""}
+          <div style="font-size:14px;">${examsParts.join("")}</div>
+        </div>` : ""}
       ${p.desc ? `<div class="drawer-block"><h4>О программе</h4><p style="margin:0; font-size:14px;">${p.desc}</p></div>` : ""}
       ${renderListBlock("Особенности программы", p.features)}
       ${renderListBlock("Чему научат", p.learn)}
-      ${renderListBlock("Кем можно работать", p.roles)}
-      ${renderListBlock("Где можно работать", p.workplaces)}
+      ${careerHtml}
 
       ${(p.practice_prep || (p.practice_places && p.practice_places.length)) ? `
         <div class="drawer-block">
@@ -397,6 +434,16 @@
         ${saved ? "♥ Убрать из моего плана" : "+ Добавить в мой план"}
       </button>
     `;
+
+    document.querySelectorAll("[data-adm-tab]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const mode = btn.getAttribute("data-adm-tab");
+        document.querySelectorAll("[data-adm-tab]").forEach((b) => b.classList.toggle("is-active", b === btn));
+        document.querySelectorAll("[data-adm-pane]").forEach((pane) => {
+          pane.hidden = pane.getAttribute("data-adm-pane") !== mode;
+        });
+      });
+    });
 
     document.getElementById("drawerSaveBtn").addEventListener("click", () => {
       togglePlan(p.id);
