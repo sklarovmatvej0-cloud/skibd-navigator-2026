@@ -54,29 +54,7 @@
         "rf_part": null,
         "foreign_full": 56854,
         "foreign_part": null
-      },
-      "passing_history": [
-        {
-          "year": 2022,
-          "att": "4,28"
-        },
-        {
-          "year": 2023,
-          "att": "4,63"
-        },
-        {
-          "year": 2024,
-          "att": "4,35"
-        },
-        {
-          "year": 2025,
-          "att": "4,67"
-        },
-        {
-          "year": 2026,
-          "att": "4,65"
-        }
-      ]
+      }
     },
     "spo-5102-01": {
       "places_2027": {
@@ -94,14 +72,7 @@
         "rf_part": null,
         "foreign_full": 56854,
         "foreign_part": null
-      },
-      "passing_history": [
-        {
-          "year": 2026,
-          "vi": 75,
-          "att": "3,55"
-        }
-      ]
+      }
     },
     "bak-5103": {
       "places_2027": {
@@ -119,29 +90,7 @@
         "rf_part": 38853,
         "foreign_full": 123264,
         "foreign_part": 61520
-      },
-      "passing_history": [
-        {
-          "year": 2022,
-          "score": 228
-        },
-        {
-          "year": 2023,
-          "score": 162
-        },
-        {
-          "year": 2024,
-          "score": 186
-        },
-        {
-          "year": 2025,
-          "score": 224
-        },
-        {
-          "year": 2026,
-          "score": 145
-        }
-      ]
+      }
     },
     "bak-4203": {
       "places_2027": {
@@ -159,25 +108,7 @@
         "rf_part": 44286,
         "foreign_full": 105807,
         "foreign_part": 61520
-      },
-      "passing_history": [
-        {
-          "year": 2023,
-          "score": 224
-        },
-        {
-          "year": 2024,
-          "score": 257
-        },
-        {
-          "year": 2025,
-          "score": 250
-        },
-        {
-          "year": 2026,
-          "score": 234
-        }
-      ]
+      }
     },
     "bak-5103-sk-m": {
       "places_2027": {
@@ -195,29 +126,7 @@
         "rf_part": 40929,
         "foreign_full": 123264,
         "foreign_part": 61520
-      },
-      "passing_history": [
-        {
-          "year": 2022,
-          "score": 155
-        },
-        {
-          "year": 2023,
-          "score": 131
-        },
-        {
-          "year": 2024,
-          "score": 176
-        },
-        {
-          "year": 2025,
-          "score": 238
-        },
-        {
-          "year": 2026,
-          "score": 232
-        }
-      ]
+      }
     },
     "bak-5103-sk-project": {
       "places_2027": {
@@ -235,8 +144,7 @@
         "rf_part": 40929,
         "foreign_full": null,
         "foreign_part": 61520
-      },
-      "passing_history": []
+      }
     },
     "bak-4303": {
       "places_2027": {
@@ -254,29 +162,7 @@
         "rf_part": 51112,
         "foreign_full": 99790,
         "foreign_part": 61520
-      },
-      "passing_history": [
-        {
-          "year": 2022,
-          "score": 224
-        },
-        {
-          "year": 2023,
-          "score": 256
-        },
-        {
-          "year": 2024,
-          "score": 211
-        },
-        {
-          "year": 2025,
-          "score": 171
-        },
-        {
-          "year": 2026,
-          "score": 197
-        }
-      ]
+      }
     },
     "bak-4403": {
       "places_2027": {
@@ -294,13 +180,7 @@
         "rf_part": 44286,
         "foreign_full": 99790,
         "foreign_part": 61520
-      },
-      "passing_history": [
-        {
-          "year": 2026,
-          "score": 273
-        }
-      ]
+      }
     },
     "bak-5103-02": {
       "places_2027": {
@@ -318,29 +198,7 @@
         "rf_part": 40929,
         "foreign_full": 123264,
         "foreign_part": 61520
-      },
-      "passing_history": [
-        {
-          "year": 2022,
-          "score": 205
-        },
-        {
-          "year": 2023,
-          "score": 290
-        },
-        {
-          "year": 2024,
-          "score": 259
-        },
-        {
-          "year": 2025,
-          "score": 218
-        },
-        {
-          "year": 2026,
-          "score": 224
-        }
-      ]
+      }
     },
     "bak-5103-04": {
       "places_2027": {
@@ -358,8 +216,7 @@
         "rf_part": 42086,
         "foreign_full": null,
         "foreign_part": 61520
-      },
-      "passing_history": []
+      }
     },
     "bak-5003-01": {
       "places_2027": {
@@ -378,17 +235,7 @@
         "foreign_full": null,
         "foreign_part": 61520,
         "note": "В приказе 2026/27 указана заочная форма; в проекте набора 2027/28 планируется очная."
-      },
-      "passing_history": [
-        {
-          "year": 2023,
-          "score": 141
-        },
-        {
-          "year": 2025,
-          "score": 165
-        }
-      ]
+      }
     },
     "mag-5104-06": {
       "places_2027": {
@@ -402,25 +249,7 @@
         "rf_part": 37697,
         "foreign_full": 125687,
         "foreign_part": 61520
-      },
-      "passing_history": [
-        {
-          "year": 2022,
-          "score": 102
-        },
-        {
-          "year": 2024,
-          "score": 90
-        },
-        {
-          "year": 2025,
-          "score": 96
-        },
-        {
-          "year": 2026,
-          "score": 95
-        }
-      ]
+      }
     },
     "mag-5104-skd": {
       "places_2027": {
@@ -434,29 +263,7 @@
         "rf_part": 37697,
         "foreign_full": 125687,
         "foreign_part": 61520
-      },
-      "passing_history": [
-        {
-          "year": 2022,
-          "score": 100
-        },
-        {
-          "year": 2023,
-          "score": 110
-        },
-        {
-          "year": 2024,
-          "score": 100
-        },
-        {
-          "year": 2025,
-          "score": 100
-        },
-        {
-          "year": 2026,
-          "score": 99
-        }
-      ]
+      }
     },
     "mag-5104-skd-project": {
       "places_2027": {
@@ -470,21 +277,7 @@
         "rf_part": 37697,
         "foreign_full": 125687,
         "foreign_part": 61520
-      },
-      "passing_history": [
-        {
-          "year": 2024,
-          "score": 98
-        },
-        {
-          "year": 2025,
-          "score": 100
-        },
-        {
-          "year": 2026,
-          "score": 96
-        }
-      ]
+      }
     },
     "mag-4404-hs": {
       "places_2027": {
@@ -498,29 +291,7 @@
         "rf_part": 39201,
         "foreign_full": 108579,
         "foreign_part": 61520
-      },
-      "passing_history": [
-        {
-          "year": 2022,
-          "score": 99
-        },
-        {
-          "year": 2023,
-          "score": 107
-        },
-        {
-          "year": 2024,
-          "score": 98
-        },
-        {
-          "year": 2025,
-          "score": 98
-        },
-        {
-          "year": 2026,
-          "score": 98
-        }
-      ]
+      }
     },
     "mag-4604": {
       "places_2027": {
@@ -534,21 +305,7 @@
         "rf_part": null,
         "foreign_full": 108579,
         "foreign_part": null
-      },
-      "passing_history": [
-        {
-          "year": 2022,
-          "score": 95
-        },
-        {
-          "year": 2024,
-          "score": 96
-        },
-        {
-          "year": 2026,
-          "score": 93
-        }
-      ]
+      }
     },
     "asp-5104": {
       "places_2027": {
@@ -561,8 +318,7 @@
         "rf_full": 95400,
         "rf_part": null,
         "note": "По сведениям рабочего файла навигатора"
-      },
-      "passing_history": []
+      }
     },
     "asp-5807": {
       "places_2027": {
@@ -575,8 +331,7 @@
         "rf_full": 95400,
         "rf_part": null,
         "note": "По сведениям рабочего файла навигатора"
-      },
-      "passing_history": []
+      }
     },
     "asp-5101": {
       "places_2027": {
@@ -589,8 +344,7 @@
         "rf_full": 95400,
         "rf_part": null,
         "note": "По сведениям рабочего файла навигатора"
-      },
-      "passing_history": []
+      }
     },
     "asp-5101-arts": {
       "places_2027": {
@@ -603,8 +357,7 @@
         "rf_full": 95400,
         "rf_part": null,
         "note": "По сведениям рабочего файла навигатора"
-      },
-      "passing_history": []
+      }
     }
   }
 }

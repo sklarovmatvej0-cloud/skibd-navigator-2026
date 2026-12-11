@@ -23,10 +23,11 @@
         </span>
       </a>
       <nav class="nav-links" aria-label="Разделы">
-        <a href="#finder">Подбор</a>
         <a href="#catalog">Программы</a>
-        <a href="#calendar">Календарь</a>
-        <a href="#departments">Кафедры и FAQ</a>
+        <a href="#about">О факультете</a>
+        <a href="#how-to-apply">Как поступить</a>
+        <a href="#prepare">Подготовка и жильё</a>
+        <a href="#departments">Кафедры и контакты</a>
       </nav>
       <button class="nav-plan-btn" type="button" id="openPlanBtn">
         ♥ Мой план <span class="plan-badge" id="planBadge">0</span>
@@ -126,8 +127,61 @@
       </div>
     </section>
 
-    <!-- 3. КАЛЕНДАРЬ ПРИЁМА -->
-    <section class="section section-tinted" id="calendar">
+    <!-- 3. О ФАКУЛЬТЕТЕ -->
+    <section class="section section-tinted" id="about">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Белгородский государственный институт искусств и культуры</p>
+            <h2>О факультете СКИБД</h2>
+            <p id="aboutLead"></p>
+          </div>
+        </div>
+        <div id="aboutPanel"></div>
+      </div>
+    </section>
+
+    <!-- 4. КАК ПОСТУПИТЬ, ЦЕЛЕВОЕ, ОВЗ -->
+    <section class="section" id="how-to-apply">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Порядок поступления</p>
+            <h2>Как поступить, целевое и особые условия</h2>
+            <p>Выберите вашу ситуацию, чтобы увидеть 5 шагов поступления, условия целевого обучения и доступной среды.</p>
+          </div>
+        </div>
+        <div class="chip-group" id="routeTabs" style="margin-bottom:18px;">
+          <button class="chip-btn is-active" type="button" data-route="nine">После 9 класса</button>
+          <button class="chip-btn" type="button" data-route="eleven">После 11 класса</button>
+          <button class="chip-btn" type="button" data-route="college">После колледжа</button>
+          <button class="chip-btn" type="button" data-route="higher">Магистратура / аспирантура</button>
+        </div>
+        <div id="routePanel"></div>
+        <div id="specialConditionsPanel" style="margin-top:20px;"></div>
+      </div>
+    </section>
+
+    <!-- 5. ДОКУМЕНТЫ, ПОДАЧА ЗАЯВЛЕНИЯ И ДОСТИЖЕНИЯ -->
+    <section class="section section-tinted" id="documents">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Шаг перед подачей</p>
+            <h2>Документы, подача заявления и достижения</h2>
+            <p>Полный перечень документов по уровням образования, способы подачи (включая Госуслуги) и учёт индивидуальных достижений.</p>
+          </div>
+        </div>
+        <div id="documentsPanel"></div>
+        <h3 style="margin:26px 0 12px; font-family:var(--font-serif); font-size:21px;">Подать заявление</h3>
+        <div id="applyMethodsPanel"></div>
+        <h3 style="margin:26px 0 12px; font-family:var(--font-serif); font-size:21px;">Индивидуальные достижения</h3>
+        <div id="achievementsPanel"></div>
+      </div>
+    </section>
+
+    <!-- 6. КАЛЕНДАРЬ ПРИЁМА -->
+    <section class="section" id="calendar">
       <div class="wrap">
         <div class="section-banner">
           <div>
@@ -147,7 +201,24 @@
       </div>
     </section>
 
-    <!-- 4. КАФЕДРЫ СКИБД -->
+    <!-- 7. ПОДГОТОВКА И ПРОЖИВАНИЕ -->
+    <section class="section section-tinted" id="prepare">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">До поступления и во время учёбы</p>
+            <h2>Подготовка, общежитие и поддержка</h2>
+            <p>Подготовительные курсы, Дни открытых дверей, «Студент на один день», общежития, стипендии и образовательный кредит.</p>
+          </div>
+        </div>
+        <h3 style="margin:0 0 12px; font-family:var(--font-serif); font-size:21px;">Подготовиться к поступлению</h3>
+        <div id="preparePanel"></div>
+        <h3 style="margin:26px 0 12px; font-family:var(--font-serif); font-size:21px;">Проживание и студенческие возможности</h3>
+        <div id="supportPanel"></div>
+      </div>
+    </section>
+
+    <!-- 8. КАФЕДРЫ СКИБД -->
     <section class="section" id="departments">
       <div class="wrap">
         <div class="section-head">
@@ -161,18 +232,19 @@
       </div>
     </section>
 
-    <!-- 5. ВОПРОСЫ И КОНТАКТЫ -->
+    <!-- 9. ВОПРОСЫ И КОНТАКТЫ -->
     <section class="section section-tinted" id="faq">
       <div class="wrap">
         <div class="section-banner">
           <div>
             <p class="eyebrow">Полезно знать</p>
             <h2>Частые вопросы и контакты</h2>
-            <p class="section-sub">Короткие ответы на главные вопросы абитуриентов и родителей — по документам, экзаменам, общежитию и кредиту.</p>
+            <p class="section-sub">Короткие ответы на главные вопросы абитуриентов и родителей, а также контакты приёмной комиссии и деканата.</p>
           </div>
           <img class="section-sticker" id="stickerFaq" alt="Частые вопросы" />
         </div>
         <div id="faqPanel" style="margin-top:20px;"></div>
+        <div id="contactsPanel" style="margin-top:24px;"></div>
       </div>
     </section>
   </main>
