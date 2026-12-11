@@ -7,7 +7,7 @@
   <meta name="description" content="Навигатор абитуриента факультета СКИБД БГИИК: обзор факультета, 5 кафедр, 20 программ, условия поступления, документы, календарь, подготовка, общежитие и контакты." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <!-- {{FAVICON_TAG}} -->
   <script src="https://st.max.ru/js/max-web-app.js" async></script>
   <!-- {{STYLES_BLOCK}} -->
@@ -42,14 +42,22 @@
   </header>
 
   <main class="portal-main">
-    <!-- ══ ЭКРАН 1: ОБЗОР (ЧИСТЫЙ СОВРЕМЕННЫЙ УНИВЕРСИТЕТСКИЙ СТИЛЬ) ════ -->
+    <!-- ══ ЭКРАН 1: ОБЗОР (РИСОВАННЫЙ СКЕТЧБУК-СТИЛЬ) ═══════════════════ -->
     <section class="view-pane" data-view="overview">
       <div class="band-hero">
         <div class="wrap">
           <div class="hero-stage">
             <div>
-              <span class="eyebrow-pill eyebrow-bright">БГИИК · Факультет СКИБД · Набор 2026/27</span>
-              <h1>ПОСТУПАЙ <span class="accent-pill">ПРАВИЛЬНО!</span></h1>
+              <span class="eyebrow-pill">БГИИК · Факультет СКИБД · Набор 2026/27</span>
+              <h1>
+                ПОСТУПАЙ
+                <span class="sketch-highlight">
+                  ПРАВИЛЬНО!
+                  <svg class="sketch-underline" viewBox="0 0 260 14" fill="none" preserveAspectRatio="none" aria-hidden="true">
+                    <path d="M3 10C58 3 195 2 257 9" stroke="#e54b5f" stroke-width="4" stroke-linecap="round"/>
+                  </svg>
+                </span>
+              </h1>
               <p class="hero-lead">Выбираешь будущую профессию? Познакомься с факультетом, посмотри образовательные программы и узнай, как подготовиться к поступлению.</p>
               <div class="hero-actions">
                 <button class="btn btn-primary" type="button" data-view-btn="programs">Подобрать программу →</button>
@@ -57,7 +65,8 @@
               </div>
             </div>
 
-            <div class="hero-visual" aria-hidden="true">
+            <div class="hero-art-card" aria-hidden="true">
+              <div class="hero-tape">твой факультет СКИБД ✎</div>
               <img id="stickerHero" alt="Талисманы кафедр СКИБД" />
               <div class="hero-meta-chips">
                 <span>5 кафедр</span>
@@ -71,7 +80,7 @@
             <div class="audience-tile"><b>1960</b><span>год основания БГИИК</span></div>
             <div class="audience-tile"><b>2000</b><span>год создания факультета СКИБД</span></div>
             <div class="audience-tile"><b>5</b><span>выпускающих кафедр</span></div>
-            <div class="audience-tile"><b>20</b><span>программ: СПО, бакалавриат, магистратура, аспирантура</span></div>
+            <div class="audience-tile"><b>20</b><span>программ подготовки</span></div>
           </div>
         </div>
       </div>
@@ -79,25 +88,26 @@
       <div class="band-surface">
         <div class="wrap">
           <div class="about-split" style="margin-top:0;">
-            <div class="about-story-dark">
+            <div class="about-story-sketch">
               <span class="eyebrow-pill eyebrow-on-dark">О факультете</span>
               <h2>Культура, <span>креатив</span> и гуманитарные науки</h2>
               <p id="aboutLead"></p>
-              <a class="btn btn-olive" href="https://bgiik.ru/103" target="_blank" rel="noopener">Официальные документы БГИИК ↗</a>
+              <a class="btn btn-marker" href="https://bgiik.ru/103" target="_blank" rel="noopener">Официальные документы БГИИК ↗</a>
             </div>
             <div class="num-rows" id="aboutPanel"></div>
           </div>
         </div>
       </div>
 
-      <div class="band-white">
+      <div class="band-sketch">
         <div class="wrap">
           <div class="section-head">
             <div>
               <span class="eyebrow-pill">Структура факультета</span>
-              <h2>Пять кафедр <span class="accent-blue">СКИБД</span></h2>
-              <p>У каждой кафедры свой профиль, талисман и базы практики. Нажмите «Программы кафедры», чтобы открыть её направления.</p>
+              <h2>Пять кафедр <span>СКИБД</span></h2>
+              <p>У каждой кафедры свой характер, талисман и базы практики. Нажмите «Программы кафедры», чтобы открыть её направления.</p>
             </div>
+            <span class="hand-note">выбирай свою команду ↓</span>
           </div>
           <div id="departmentsPanel"></div>
         </div>

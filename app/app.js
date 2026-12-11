@@ -88,6 +88,15 @@
     return (Number(full) || 0) + (Number(part) || 0);
   }
 
+  function pluralPlaces(n) {
+    const abs = Math.abs(Number(n)) % 100;
+    const n1 = abs % 10;
+    if (abs > 10 && abs < 20) return `${n} мест`;
+    if (n1 === 1) return `${n} место`;
+    if (n1 >= 2 && n1 <= 4) return `${n} места`;
+    return `${n} мест`;
+  }
+
   function getProgramKpi(p) {
     const adm = getAdmission(p.id);
     if (!adm) {
@@ -100,16 +109,22 @@
     const minCost = costObj.rf_full || costObj.rf_part || null;
     return {
       budgetNum: b || 0,
-      budget: b !== null ? `${b} мест` : "уточняется",
-      paid: paid !== null ? `${paid} мест` : "уточняется",
+      budget: b !== null ? pluralPlaces(b) : "уточняется",
+      paid: paid !== null ? pluralPlaces(paid) : "уточняется",
       cost: minCost ? formatMoneyShort(minCost) + "/год" : "уточняется",
     };
   }
 
   function getShortDuration(raw) {
     if (!raw) return "уточняется";
-    const s = String(raw).split("(")[0].trim();
-    return s.length > 36 ? s.slice(0, 34) + "…" : s;
+    const str = String(raw);
+    const matches = str.match(/\d+\s*(?:г\.?\s*\d+\s*мес\.?|год[а]?|лет|мес\.)/gi);
+    if (matches && matches.length) {
+      const uniq = Array.from(new Set(matches.map((m) => m.replace(/\s+/g, " ").trim())));
+      return uniq.slice(0, 2).join(" / ");
+    }
+    const s = str.split("(")[0].trim();
+    return s.length > 26 ? s.slice(0, 24) + "…" : s;
   }
 
   function getShortExams(p) {
@@ -302,7 +317,7 @@
     return `
       <div class="drawer-block">
         <h4>${title}</h4>
-        <ul style="margin:0; padding-left:18px; display:grid; gap:6px; font-size:14px;">
+        <ul class="drawer-checklist">
           ${items.map((x) => `<li>${x}</li>`).join("")}
         </ul>
       </div>`;
@@ -384,14 +399,17 @@
 
     const hasProfile = Boolean(p.qualifier && p.qualifier.trim() && p.qualifier.trim().toLowerCase() !== (p.title || "").trim().toLowerCase());
     document.getElementById("drawerBody").innerHTML = `
-      <div class="drawer-block">
-        <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:10px;">
-          <span class="level-badge lvl-${p.lvl}">${getLevelLabel(p.lvl)}</span>
-          <span class="dept-pill ${deptClass(p.dept)}">${dept ? dept.name : getDeptName(p.dept)}</span>
+      <div class="drawer-hero">
+        <div>
+          <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin-bottom:8px;">
+            <span class="level-badge lvl-${p.lvl}">${getLevelLabel(p.lvl)}</span>
+            <span class="dept-pill ${deptClass(p.dept)}">${dept ? dept.short : getDeptName(p.dept)}</span>
+          </div>
+          ${hasProfile ? `<p class="prog-kicker" style="margin:0 0 3px;">Направление ${p.code || ""} · ${p.title}</p>` : (p.code ? `<p class="prog-kicker" style="margin:0 0 3px;">Код ${p.code}</p>` : "")}
+          <h2>${hasProfile ? p.qualifier : p.title}</h2>
+          ${p.qualification ? `<p style="margin:0; color:var(--muted); font-size:13px;">Квалификация: <strong>${p.qualification}</strong></p>` : ""}
         </div>
-        ${hasProfile ? `<p class="prog-kicker" style="margin:0 0 4px;">Направление ${p.code || ""} · ${p.title}</p>` : (p.code ? `<p class="prog-kicker" style="margin:0 0 4px;">Код ${p.code}</p>` : "")}
-        <h2 style="margin:0 0 8px; font-size:21px; line-height:1.25;">${hasProfile ? p.qualifier : p.title}</h2>
-        ${p.qualification ? `<p style="margin:0; color:var(--muted); font-size:13.5px;">Квалификация: <strong>${p.qualification}</strong></p>` : ""}
+        ${deptSticker ? `<img class="drawer-hero-sticker" src="${deptSticker}" alt="${dept ? dept.short : ""}" />` : ""}
       </div>
 
       <div class="drawer-kpi">
@@ -401,47 +419,73 @@
         <div class="kpi-tile"><small>Срок</small><b>${getShortDuration(p.duration_raw)}</b></div>
       </div>
 
-      ${p.duration_raw ? `<div class="drawer-block"><h4>Формы и сроки обучения</h4><p style="margin:0; font-size:14px;">${p.duration_raw}</p></div>` : ""}
-      ${admHtml}
-      ${(examBadges.length || examsParts.length) ? `
-        <div class="drawer-block">
-          <h4>Вступительные испытания</h4>
-          ${examBadges.length ? `<div class="exam-pills" style="margin-bottom:10px;">${examBadges.map((b) => `<span class="exam-pill">${b.subject} <b>≥ ${b.min}</b></span>`).join("")}</div>` : ""}
-          <div style="font-size:14px;">${examsParts.join("")}</div>
-        </div>` : ""}
-      ${p.desc ? `<div class="drawer-block"><h4>О программе</h4><p style="margin:0; font-size:14px;">${p.desc}</p></div>` : ""}
-      ${renderListBlock("Особенности программы", p.features)}
-      ${renderListBlock("Чему научат", p.learn)}
-      ${careerHtml}
+      <div class="drawer-tabs" role="tablist">
+        <button class="drawer-tab is-active" type="button" data-dtab="about">О программе</button>
+        <button class="drawer-tab" type="button" data-dtab="entry">Поступление</button>
+        <button class="drawer-tab" type="button" data-dtab="career">Карьера и практика</button>
+        <button class="drawer-tab" type="button" data-dtab="dept">Кафедра</button>
+      </div>
 
-      ${(p.practice_prep || (p.practice_places && p.practice_places.length)) ? `
-        <div class="drawer-block">
-          <h4>Практика и подготовка</h4>
-          ${p.practice_prep ? `<p style="margin:0 0 8px; font-size:14px;">${p.practice_prep}</p>` : ""}
-          ${p.practice_places && p.practice_places.length ? `<ul style="margin:0; padding-left:18px; display:grid; gap:4px; font-size:14px;">${p.practice_places.map((x) => `<li>${x}</li>`).join("")}</ul>` : ""}
-        </div>` : ""}
+      <div class="drawer-pane" data-dpane="about">
+        ${p.desc ? `<div class="drawer-block"><h4>О программе</h4><p style="margin:0; font-size:14.5px; line-height:1.6;">${p.desc}</p></div>` : ""}
+        ${renderListBlock("Особенности программы", p.features)}
+        ${renderListBlock("Чему научат", p.learn)}
+      </div>
 
-      ${dept ? `
-        <div class="drawer-block" style="display:flex; gap:14px; align-items:center;">
-          <div style="flex:1;">
-            <h4>Контакты кафедры (${dept.short})</h4>
-            <p style="margin:0 0 4px; font-size:13.5px;"><strong>Зав. кафедрой:</strong> ${dept.head}</p>
-            <p style="margin:0 0 4px; font-size:13.5px;"><strong>Адрес:</strong> ${dept.address}</p>
-            <p style="margin:0 0 4px; font-size:13.5px;"><strong>Телефон:</strong> ${dept.phone} · <strong>Email:</strong> ${dept.email}</p>
-            <p style="margin:0; font-size:13.5px;">
-              <a href="${dept.url}" target="_blank" rel="noopener">Страница кафедры</a>
-              ${dept.vk ? ` · <a href="${dept.vk}" target="_blank" rel="noopener">ВКонтакте</a>` : ""}
-            </p>
-          </div>
-          ${deptSticker ? `<img src="${deptSticker}" alt="${dept.short}" style="width:76px; flex-shrink:0;" />` : ""}
-        </div>` : ""}
+      <div class="drawer-pane" data-dpane="entry" hidden>
+        ${p.duration_raw ? `<div class="drawer-block"><h4>Формы и сроки обучения</h4><p style="margin:0; font-size:14px;">${p.duration_raw}</p></div>` : ""}
+        ${admHtml}
+        ${(examBadges.length || examsParts.length) ? `
+          <div class="drawer-block">
+            <h4>Вступительные испытания</h4>
+            ${examBadges.length ? `<div class="exam-pills" style="margin-bottom:10px;">${examBadges.map((b) => `<span class="exam-pill">${b.subject} <b>≥ ${b.min}</b></span>`).join("")}</div>` : ""}
+            <div style="font-size:14px; line-height:1.55;">${examsParts.join("")}</div>
+          </div>` : ""}
+      </div>
 
-      ${p.source ? `<p style="margin:0 0 12px; font-size:12px; color:var(--muted);">Источник: ${p.source}</p>` : ""}
+      <div class="drawer-pane" data-dpane="career" hidden>
+        ${careerHtml}
+        ${(p.practice_prep || (p.practice_places && p.practice_places.length)) ? `
+          <div class="drawer-block">
+            <h4>Практика и подготовка</h4>
+            ${p.practice_prep ? `<p style="margin:0 0 10px; font-size:14px;">${p.practice_prep}</p>` : ""}
+            ${p.practice_places && p.practice_places.length ? `<ul class="drawer-checklist">${p.practice_places.map((x) => `<li>${x}</li>`).join("")}</ul>` : ""}
+          </div>` : ""}
+      </div>
 
-      <button class="btn btn-primary" type="button" id="drawerSaveBtn" style="width:100%;">
-        ${saved ? "♥ Убрать из моего плана" : "+ Добавить в мой план"}
-      </button>
+      <div class="drawer-pane" data-dpane="dept" hidden>
+        ${dept ? `
+          <div class="drawer-block" style="display:flex; gap:16px; align-items:center;">
+            <div style="flex:1;">
+              <h4>${dept.name}</h4>
+              <p style="margin:0 0 6px; font-size:14px;"><strong>Зав. кафедрой:</strong> ${dept.head}</p>
+              <p style="margin:0 0 6px; font-size:14px;"><strong>Адрес:</strong> ${dept.address}</p>
+              <p style="margin:0 0 10px; font-size:14px;"><strong>Телефон:</strong> ${dept.phone}<br/><strong>Email:</strong> ${dept.email}</p>
+              <div class="info-links">
+                <a href="${dept.url}" target="_blank" rel="noopener">Страница кафедры ↗</a>
+                ${dept.vk ? `<a href="${dept.vk}" target="_blank" rel="noopener">ВКонтакте ↗</a>` : ""}
+              </div>
+            </div>
+            ${deptSticker ? `<img src="${deptSticker}" alt="${dept.short}" style="width:92px; flex-shrink:0;" />` : ""}
+          </div>` : ""}
+      </div>
+
+      <div class="drawer-sticky-foot">
+        <button class="btn btn-primary" type="button" id="drawerSaveBtn" style="width:100%;">
+          ${saved ? "♥ Убрать из моего плана" : "+ Добавить в мой план"}
+        </button>
+      </div>
     `;
+
+    document.querySelectorAll("[data-dtab]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const key = btn.getAttribute("data-dtab");
+        document.querySelectorAll("[data-dtab]").forEach((b) => b.classList.toggle("is-active", b === btn));
+        document.querySelectorAll("[data-dpane]").forEach((pane) => {
+          pane.hidden = pane.getAttribute("data-dpane") !== key;
+        });
+      });
+    });
 
     document.querySelectorAll("[data-adm-tab]").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -458,6 +502,7 @@
       openProgramDrawer(p.id);
     });
     document.getElementById("drawerBackdrop").hidden = false;
+    document.body.style.overflow = "hidden";
   }
 
   function openPlanDrawer() {
@@ -514,6 +559,7 @@
       });
     }
     document.getElementById("drawerBackdrop").hidden = false;
+    document.body.style.overflow = "hidden";
   }
 
   function renderCalendar() {
@@ -691,11 +737,16 @@
 
     document.getElementById("openPlanBtn").addEventListener("click", openPlanDrawer);
     document.getElementById("openCompareBtn").addEventListener("click", openPlanDrawer);
-    document.getElementById("drawerCloseBtn").addEventListener("click", () => {
+    const closeDrawer = () => {
       document.getElementById("drawerBackdrop").hidden = true;
-    });
+      document.body.style.overflow = "";
+    };
+    document.getElementById("drawerCloseBtn").addEventListener("click", closeDrawer);
     document.getElementById("drawerBackdrop").addEventListener("click", (e) => {
-      if (e.target.id === "drawerBackdrop") document.getElementById("drawerBackdrop").hidden = true;
+      if (e.target.id === "drawerBackdrop") closeDrawer();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !document.getElementById("drawerBackdrop").hidden) closeDrawer();
     });
 
     renderPrograms();
