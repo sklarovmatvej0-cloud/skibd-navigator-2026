@@ -42,57 +42,51 @@
   </header>
 
   <main class="portal-main">
-    <!-- ══ ЭКРАН 1: ОБЗОР (HERO BENTO + О ФАКУЛЬТЕТЕ + 5 КАФЕДР) ══════════ -->
+    <!-- ══ ЭКРАН 1: ОБЗОР (ОТКРЫТЫЙ HERO + ПЛИТКИ + 01-04 + 5 КАФЕДР) ══════ -->
     <section class="view-pane" data-view="overview">
       <div class="wrap">
-        <div class="bento-hero">
-          <div class="bento-hero-main">
-            <span class="eyebrow-pill">БГИИК · Набор 2026/27</span>
-            <h1>Факультет <span>СКИБД</span>: культура, медиа, туризм и образование</h1>
-            <p class="hero-lead">
-              Полноценный гид для абитуриента: познакомься с факультетом и 5 кафедрами, подбери программу под свои ЕГЭ или после 9 класса и узнай все шаги до зачисления.
-            </p>
+        <div class="hero-stage">
+          <div>
+            <span class="eyebrow-pill">БГИИК · Факультет СКИБД · Набор 2026/27</span>
+            <h1>Поступай на <span>СКИБД</span> осознанно и без суеты</h1>
+            <ul class="hero-bullets">
+              <li><span><strong>20 программ от колледжа до аспирантуры:</strong> продюсирование, медиа, туризм, музеи, педагогика и культурология.</span></li>
+              <li><span><strong>Всё в одном месте:</strong> бюджетные и платные места, стоимость, экзамены, целевое, общежитие и календарь дат.</span></li>
+            </ul>
             <div class="hero-actions">
-              <button class="btn btn-dark" type="button" data-view-btn="programs">Подобрать программу →</button>
+              <button class="btn btn-primary" type="button" data-view-btn="programs">Подобрать программу →</button>
               <button class="btn btn-secondary" type="button" data-view-btn="admission">Как поступить</button>
             </div>
           </div>
 
-          <div class="bento-hero-side">
-            <div class="bento-mascot-card">
-              <img id="stickerHero" alt="Талисманы кафедр СКИБД" />
-            </div>
-            <div class="bento-kpi-grid">
-              <div class="bento-kpi"><b>1960</b><span>основан БГИИК</span></div>
-              <div class="bento-kpi"><b>2000</b><span>создан СКИБД</span></div>
-              <div class="bento-kpi"><b>5</b><span>кафедр</span></div>
-              <div class="bento-kpi"><b>20</b><span>программ</span></div>
-            </div>
+          <div class="hero-visual" aria-hidden="true">
+            <img id="stickerHero" alt="Талисманы кафедр СКИБД" />
           </div>
         </div>
 
-        <!-- О факультете (Bento 2 колонки) -->
-        <div class="bento-block" style="margin-top:22px;">
-          <div class="about-layout">
-            <div class="about-main">
-              <p class="eyebrow">О факультете</p>
-              <h2>История, наука и студенческая жизнь</h2>
-              <p class="about-history" id="aboutLead"></p>
-              <div class="hero-actions">
-                <a class="btn btn-secondary" href="https://bgiik.ru/103" target="_blank" rel="noopener">Официальные документы БГИИК ↗</a>
-              </div>
-            </div>
-            <div class="about-details" id="aboutPanel"></div>
-          </div>
+        <div class="hero-audience-strip">
+          <div class="audience-tile"><b>1960</b><span>год основания БГИИК</span></div>
+          <div class="audience-tile"><b>2000</b><span>год создания СКИБД</span></div>
+          <div class="audience-tile"><b>5</b><span>выпускающих кафедр</span></div>
+          <div class="audience-tile"><b>20</b><span>программ подготовки</span></div>
         </div>
 
-        <!-- 5 кафедр СКИБД -->
-        <div style="margin-top:30px;">
+        <div class="about-split">
+          <div class="about-story">
+            <span class="eyebrow-pill">О факультете</span>
+            <h2>Культура, <span>креатив</span> и гуманитарные науки</h2>
+            <p id="aboutLead"></p>
+            <a class="btn btn-secondary" href="https://bgiik.ru/103" target="_blank" rel="noopener">Официальные документы БГИИК ↗</a>
+          </div>
+          <div class="num-rows" id="aboutPanel"></div>
+        </div>
+
+        <div style="margin-top:42px;">
           <div class="section-head">
             <div>
-              <p class="eyebrow">Структура факультета</p>
-              <h2>Пять кафедр СКИБД</h2>
-              <p>Нажмите «Программы кафедры», чтобы сразу открыть её направления на вкладке программ.</p>
+              <span class="eyebrow-pill">Структура факультета</span>
+              <h2>Пять кафедр <span>СКИБД</span></h2>
+              <p>У каждой кафедры свой характер, талисман и базы практики. Нажмите «Программы кафедры», чтобы открыть её направления.</p>
             </div>
           </div>
           <div id="departmentsPanel"></div>

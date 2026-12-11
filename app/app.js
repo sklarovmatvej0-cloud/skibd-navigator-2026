@@ -559,8 +559,8 @@
     });
 
     const faq = document.getElementById("faqPanel");
-    faq.innerHTML = `<div class="faq-list">${(DATA.faq || []).map((f) => `
-      <details class="faq-item">
+    faq.innerHTML = `<div class="faq-list">${(DATA.faq || []).map((f, idx) => `
+      <details class="faq-item"${idx === 0 ? " open" : ""}>
         <summary>${f.q || f.question}</summary>
         <p>${f.a || f.answer}</p>
       </details>`).join("")}</div>`;
@@ -739,11 +739,14 @@
     const aboutPanel = document.getElementById("aboutPanel");
     if (aboutPanel && portal.about) {
       aboutPanel.innerHTML = (portal.about.cards || []).map((c, idx) => `
-        <details class="about-acc"${idx === 0 ? " open" : ""}>
-          <summary>${c.title}</summary>
-          <p>${c.text}</p>
-          ${c.link_url ? `<div class="info-links"><a class="card-link" href="${c.link_url}" target="_blank" rel="noopener">${c.link_label}</a></div>` : ""}
-        </details>`).join("");
+        <div class="num-row">
+          <div class="num-badge">0${idx + 1}</div>
+          <div>
+            <h3>${c.title}</h3>
+            <p>${c.text}</p>
+            ${c.link_url ? `<div class="info-links"><a class="card-link" href="${c.link_url}" target="_blank" rel="noopener">${c.link_label}</a></div>` : ""}
+          </div>
+        </div>`).join("");
     }
 
     // Special conditions (Target in pine, OVZ in wine)
