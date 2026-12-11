@@ -201,15 +201,20 @@
       const saved = state.plan.includes(p.id);
       const kpi = getProgramKpi(p);
       const dName = getDeptName(p.dept);
+      const hasProfile = Boolean(p.qualifier && p.qualifier.trim() && p.qualifier.trim().toLowerCase() !== (p.title || "").trim().toLowerCase());
+      const cardHeadline = hasProfile ? p.qualifier : p.title;
+      const cardKicker = hasProfile
+        ? `${p.code ? p.code + " · " : ""}${p.title}`
+        : (p.code ? `Код ${p.code}` : "");
       return `
         <article class="prog-card border-${p.dept}" data-prog-id="${p.id}">
           <div>
             <div class="prog-top">
-              <span class="level-badge">${getLevelLabel(p.lvl)}${p.is_new ? " · Новая" : ""}</span>
+              <span class="level-badge lvl-${p.lvl}">${getLevelLabel(p.lvl)}${p.is_new ? " · Новая" : ""}</span>
               <span class="dept-pill ${deptClass(p.dept)}">${dName}</span>
             </div>
-            <h3 class="prog-title">${p.title}</h3>
-            <p class="prog-code">${p.code || ""}${p.qualifier ? " · " + p.qualifier : ""}</p>
+            ${cardKicker ? `<p class="prog-kicker">${cardKicker}</p>` : ""}
+            <h3 class="prog-title">${cardHeadline}</h3>
           </div>
 
           <div class="kpi-row">
@@ -377,13 +382,16 @@
         ${hasWorkplaces ? `<div class="drawer-block" style="margin:0;"><h4>Где работать</h4><div class="tag-cloud">${p.workplaces.map((w) => `<span class="tag-pill">${w}</span>`).join("")}</div></div>` : ""}
       </div>` : "";
 
+    const hasProfile = Boolean(p.qualifier && p.qualifier.trim() && p.qualifier.trim().toLowerCase() !== (p.title || "").trim().toLowerCase());
     document.getElementById("drawerBody").innerHTML = `
       <div class="drawer-block">
-        <span class="dept-pill ${deptClass(p.dept)}">${dept ? dept.name : getDeptName(p.dept)}</span>
-        <h2 style="margin:10px 0 6px; font-size:21px;">${p.title}</h2>
-        <p style="margin:0; color:var(--muted); font-size:13.5px;">
-          ${p.code || ""}${p.qualifier ? " · " + p.qualifier : ""}${p.qualification ? " · Квалификация: " + p.qualification : ""}
-        </p>
+        <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:10px;">
+          <span class="level-badge lvl-${p.lvl}">${getLevelLabel(p.lvl)}</span>
+          <span class="dept-pill ${deptClass(p.dept)}">${dept ? dept.name : getDeptName(p.dept)}</span>
+        </div>
+        ${hasProfile ? `<p class="prog-kicker" style="margin:0 0 4px;">Направление ${p.code || ""} · ${p.title}</p>` : (p.code ? `<p class="prog-kicker" style="margin:0 0 4px;">Код ${p.code}</p>` : "")}
+        <h2 style="margin:0 0 8px; font-size:21px; line-height:1.25;">${hasProfile ? p.qualifier : p.title}</h2>
+        ${p.qualification ? `<p style="margin:0; color:var(--muted); font-size:13.5px;">Квалификация: <strong>${p.qualification}</strong></p>` : ""}
       </div>
 
       <div class="drawer-kpi">
