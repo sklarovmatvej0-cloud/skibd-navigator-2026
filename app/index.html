@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Навигатор абитуриента СКИБД · БГИИК (набор 2026/27)</title>
-  <meta name="description" content="Навигатор абитуриента факультета СКИБД БГИИК: о факультете, 5 кафедр, 20 программ, условия поступления, документы, календарь, подготовка, общежитие и контакты." />
+  <meta name="description" content="Навигатор абитуриента факультета СКИБД БГИИК: обзор факультета, 5 кафедр, 20 программ, условия поступления, документы, календарь, подготовка, общежитие и контакты." />
   <!-- {{FAVICON_TAG}} -->
   <script src="https://st.max.ru/js/max-web-app.js" async></script>
   <!-- {{STYLES_BLOCK}} -->
@@ -12,96 +12,98 @@
 <body>
   <header class="topbar">
     <div class="wrap topbar-in">
-      <a class="brand" href="#top">
+      <a class="brand" href="#overview" data-nav-view="overview">
         <span class="brand-logos">
           <!-- {{LOGO_BGIIK_IMG}} -->
           <!-- {{LOGO_SKIBD_IMG}} -->
         </span>
         <span class="brand-text">
-          <b>БГИИК · Факультет СКИБД</b>
-          <small>Навигатор абитуриента · 2026/27</small>
+          <b>СКИБД · БГИИК</b>
+          <small>Навигатор 2026/27</small>
         </span>
       </a>
-      <nav class="nav-links" aria-label="Разделы">
-        <a href="#about">О факультете</a>
-        <a href="#departments">Кафедры</a>
-        <a href="#catalog">Программы</a>
-        <a href="#how-to-apply">Поступление</a>
-        <a href="#prepare">Подготовка и жильё</a>
-        <a href="#faq">Контакты</a>
+
+      <nav class="nav-pills" aria-label="Разделы портала">
+        <button class="nav-pill is-active" type="button" data-view-btn="overview">Обзор</button>
+        <button class="nav-pill" type="button" data-view-btn="programs">Программы <span class="nav-count">20</span></button>
+        <button class="nav-pill" type="button" data-view-btn="admission">Поступление</button>
+        <button class="nav-pill" type="button" data-view-btn="campus">Подготовка и кампус</button>
+        <button class="nav-pill" type="button" data-view-btn="contacts">Вопросы и контакты</button>
       </nav>
+
       <button class="nav-plan-btn" type="button" id="openPlanBtn">
         ♥ Мой план <span class="plan-badge" id="planBadge">0</span>
       </button>
     </div>
   </header>
 
-  <main>
-    <!-- 1. ПЕРВЫЙ ЭКРАН -->
-    <section class="hero" id="top">
+  <main class="portal-main">
+    <!-- ══ ЭКРАН 1: ОБЗОР (HERO BENTO + О ФАКУЛЬТЕТЕ + 5 КАФЕДР) ══════════ -->
+    <section class="view-pane" data-view="overview">
       <div class="wrap">
-        <div class="hero-split">
-          <div class="hero-copy">
-            <p class="eyebrow">Белгородский государственный институт искусств и культуры</p>
-            <h1>Факультет <span>СКИБД</span>: твой навигатор поступления</h1>
+        <div class="bento-hero">
+          <div class="bento-hero-main">
+            <span class="eyebrow-pill">БГИИК · Набор 2026/27</span>
+            <h1>Факультет <span>СКИБД</span>: культура, медиа, туризм и образование</h1>
             <p class="hero-lead">
-              Всё о факультете, 5 кафедрах и 20 программах — от колледжа до аспирантуры. Познакомься с направлениями, подбери программу под свои ЕГЭ и узнай все шаги до зачисления.
+              Полноценный гид для абитуриента: познакомься с факультетом и 5 кафедрами, подбери программу под свои ЕГЭ или после 9 класса и узнай все шаги до зачисления.
             </p>
             <div class="hero-actions">
-              <a class="btn btn-primary" href="#finder">Подобрать программу ↓</a>
-              <a class="btn btn-secondary" href="#about">О факультете</a>
-              <a class="btn btn-secondary" href="#how-to-apply">Как поступить</a>
+              <button class="btn btn-dark" type="button" data-view-btn="programs">Подобрать программу →</button>
+              <button class="btn btn-secondary" type="button" data-view-btn="admission">Как поступить</button>
             </div>
           </div>
-          <div class="hero-mascot" aria-hidden="true">
-            <img id="stickerHero" alt="Талисманы кафедр СКИБД" />
+
+          <div class="bento-hero-side">
+            <div class="bento-mascot-card">
+              <img id="stickerHero" alt="Талисманы кафедр СКИБД" />
+            </div>
+            <div class="bento-kpi-grid">
+              <div class="bento-kpi"><b>1960</b><span>основан БГИИК</span></div>
+              <div class="bento-kpi"><b>2000</b><span>создан СКИБД</span></div>
+              <div class="bento-kpi"><b>5</b><span>кафедр</span></div>
+              <div class="bento-kpi"><b>20</b><span>программ</span></div>
+            </div>
           </div>
+        </div>
+
+        <!-- О факультете (Bento 2 колонки) -->
+        <div class="bento-block" style="margin-top:22px;">
+          <div class="about-layout">
+            <div class="about-main">
+              <p class="eyebrow">О факультете</p>
+              <h2>История, наука и студенческая жизнь</h2>
+              <p class="about-history" id="aboutLead"></p>
+              <div class="hero-actions">
+                <a class="btn btn-secondary" href="https://bgiik.ru/103" target="_blank" rel="noopener">Официальные документы БГИИК ↗</a>
+              </div>
+            </div>
+            <div class="about-details" id="aboutPanel"></div>
+          </div>
+        </div>
+
+        <!-- 5 кафедр СКИБД -->
+        <div style="margin-top:30px;">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Структура факультета</p>
+              <h2>Пять кафедр СКИБД</h2>
+              <p>Нажмите «Программы кафедры», чтобы сразу открыть её направления на вкладке программ.</p>
+            </div>
+          </div>
+          <div id="departmentsPanel"></div>
         </div>
       </div>
     </section>
 
-    <!-- 2. О ФАКУЛЬТЕТЕ (ЖУРНАЛЬНЫЙ БЛОК С ЦИФРАМИ И АККОРДЕОНОМ) -->
-    <section class="section section-tinted" id="about">
-      <div class="wrap">
-        <div class="about-layout">
-          <div class="about-main">
-            <p class="eyebrow">Знакомство с факультетом</p>
-            <h2>О факультете СКИБД</h2>
-            <p class="about-history" id="aboutLead"></p>
-            <div class="about-metrics">
-              <div class="metric-box"><b>1960</b><span>год основания БГИИК</span></div>
-              <div class="metric-box"><b>2000</b><span>год создания СКИБД</span></div>
-              <div class="metric-box"><b>5</b><span>выпускающих кафедр</span></div>
-              <div class="metric-box"><b>20</b><span>программ подготовки</span></div>
-            </div>
-          </div>
-          <div class="about-details" id="aboutPanel"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3. 5 КАФЕДР СКИБД -->
-    <section class="section" id="departments">
+    <!-- ══ ЭКРАН 2: ПРОГРАММЫ И ПОДБОР ══════════════════════════════════════ -->
+    <section class="view-pane" data-view="programs" hidden>
       <div class="wrap">
         <div class="section-head">
           <div>
-            <p class="eyebrow">Структура факультета</p>
-            <h2>Пять кафедр СКИБД</h2>
-            <p>У каждой кафедры свой профиль, талисман и базы практики. Нажмите «Программы кафедры», чтобы сразу отфильтровать каталог ниже.</p>
-          </div>
-        </div>
-        <div id="departmentsPanel"></div>
-      </div>
-    </section>
-
-    <!-- 4. ПОДБОР И КАТАЛОГ ПРОГРАММ -->
-    <section class="section section-tinted" id="catalog">
-      <div class="wrap">
-        <div class="section-head">
-          <div>
-            <p class="eyebrow">Выбор направления</p>
+            <p class="eyebrow">Образовательные программы</p>
             <h2>Подбор и каталог программ <span id="resultsCount"></span></h2>
-            <p>Отметьте траекторию, предметы ЕГЭ или кафедру — либо нажмите на любую карточку, чтобы открыть места, стоимость, экзамены и профессии.</p>
+            <p>Отметьте траекторию, предметы ЕГЭ или кафедру — список обновится мгновенно. Нажмите на карточку для подробностей.</p>
           </div>
           <button class="btn btn-secondary" type="button" id="openCompareBtn" hidden>Сравнить выбранное</button>
         </div>
@@ -161,101 +163,102 @@
       </div>
     </section>
 
-    <!-- 5. КАК ПОСТУПИТЬ, ЦЕЛЕВОЕ, ОВЗ -->
-    <section class="section" id="how-to-apply">
+    <!-- ══ ЭКРАН 3: ПОСТУПЛЕНИЕ (ШАГИ, ЦЕЛЕВОЕ, ОВЗ, ДОКУМЕНТЫ, КАЛЕНДАРЬ) ═ -->
+    <section class="view-pane" data-view="admission" hidden>
       <div class="wrap">
         <div class="section-head">
           <div>
-            <p class="eyebrow">Порядок поступления</p>
-            <h2>Как поступить: 5 шагов и особые условия</h2>
-            <p>Выберите вашу базу образования, чтобы увидеть пошаговый маршрут, а также условия целевого обучения и доступной среды.</p>
-          </div>
-        </div>
-        <div class="chip-group" id="routeTabs" style="margin-bottom:18px;">
-          <button class="chip-btn is-active" type="button" data-route="nine">После 9 класса</button>
-          <button class="chip-btn" type="button" data-route="eleven">После 11 класса</button>
-          <button class="chip-btn" type="button" data-route="college">После колледжа</button>
-          <button class="chip-btn" type="button" data-route="higher">Магистратура / аспирантура</button>
-        </div>
-        <div id="routePanel"></div>
-        <div id="specialConditionsPanel" style="margin-top:22px;"></div>
-      </div>
-    </section>
-
-    <!-- 6. ДОКУМЕНТЫ, ПОДАЧА ЗАЯВЛЕНИЯ И ДОСТИЖЕНИЯ -->
-    <section class="section section-tinted" id="documents">
-      <div class="wrap">
-        <div class="section-head">
-          <div>
-            <p class="eyebrow">Шаг перед подачей</p>
-            <h2>Документы, подача заявления и достижения</h2>
-            <p>Переключите уровень образования для списка документов и выберите удобный способ подачи заявления.</p>
+            <p class="eyebrow">Порядок приёма 2026/27</p>
+            <h2>Всё для поступления</h2>
+            <p>Переключайте внутренние разделы ниже, чтобы посмотреть маршрут, документы, подачу через Госуслуги, достижения или календарь дат.</p>
           </div>
         </div>
 
-        <div class="doc-tabs-panel">
-          <div class="chip-group" id="docTabs" style="margin-bottom:14px;">
-            <button class="chip-btn is-active" type="button" data-doc="0">СПО</button>
-            <button class="chip-btn" type="button" data-doc="1">Бакалавриат</button>
-            <button class="chip-btn" type="button" data-doc="2">Магистратура</button>
-            <button class="chip-btn" type="button" data-doc="3">Аспирантура</button>
-          </div>
-          <div id="documentsPanel"></div>
+        <div class="sub-tabs" id="admSubTabs">
+          <button class="sub-tab is-active" type="button" data-adm-sub="route">5 шагов, целевое и ОВЗ</button>
+          <button class="sub-tab" type="button" data-adm-sub="docs">Документы и подача заявления</button>
+          <button class="sub-tab" type="button" data-adm-sub="calendar">Календарь дат</button>
+          <button class="sub-tab" type="button" data-adm-sub="achievements">Индивидуальные достижения</button>
         </div>
 
-        <h3 class="sub-heading">Способы подачи заявления</h3>
-        <div id="applyMethodsPanel"></div>
+        <!-- Подвкладка 1: Маршрут + Целевое + ОВЗ -->
+        <div class="adm-subpane" data-adm-subpane="route">
+          <div class="chip-group" id="routeTabs" style="margin-bottom:16px;">
+            <button class="chip-btn is-active" type="button" data-route="nine">После 9 класса</button>
+            <button class="chip-btn" type="button" data-route="eleven">После 11 класса</button>
+            <button class="chip-btn" type="button" data-route="college">После колледжа</button>
+            <button class="chip-btn" type="button" data-route="higher">Магистратура / аспирантура</button>
+          </div>
+          <div id="routePanel"></div>
+          <div id="specialConditionsPanel" style="margin-top:22px;"></div>
+        </div>
 
-        <h3 class="sub-heading">Индивидуальные достижения</h3>
-        <div id="achievementsPanel"></div>
-      </div>
-    </section>
-
-    <!-- 7. КАЛЕНДАРЬ ПРИЁМА (ТАЙМЛАЙН) -->
-    <section class="section" id="calendar">
-      <div class="wrap">
-        <div class="section-banner">
-          <div>
-            <p class="eyebrow">Сроки приёмной кампании</p>
-            <h2>Календарь поступления 2026/27</h2>
-            <p class="section-sub">Выберите уровень образования, чтобы увидеть все ключевые даты подачи документов и зачисления.</p>
-            <div class="chip-group" id="calTabs" style="margin-top:14px;">
-              <button class="chip-btn is-active" type="button" data-cal="bak">Бакалавриат</button>
-              <button class="chip-btn" type="button" data-cal="spo">Колледж (СПО)</button>
-              <button class="chip-btn" type="button" data-cal="mag">Магистратура</button>
-              <button class="chip-btn" type="button" data-cal="asp">Аспирантура</button>
+        <!-- Подвкладка 2: Документы и Подача -->
+        <div class="adm-subpane" data-adm-subpane="docs" hidden>
+          <div class="doc-tabs-panel">
+            <h3 style="margin:0 0 12px; font-size:17px;">Документы для поступления</h3>
+            <div class="chip-group" id="docTabs" style="margin-bottom:14px;">
+              <button class="chip-btn is-active" type="button" data-doc="0">СПО</button>
+              <button class="chip-btn" type="button" data-doc="1">Бакалавриат</button>
+              <button class="chip-btn" type="button" data-doc="2">Магистратура</button>
+              <button class="chip-btn" type="button" data-doc="3">Аспирантура</button>
             </div>
+            <div id="documentsPanel"></div>
           </div>
-          <img class="section-sticker" id="stickerCalendar" alt="Напоминаю о сроках" />
+          <h3 class="sub-heading">Способы подачи заявления</h3>
+          <div id="applyMethodsPanel"></div>
         </div>
-        <div id="calendarPanel" style="margin-top:20px;"></div>
+
+        <!-- Подвкладка 3: Календарь -->
+        <div class="adm-subpane" data-adm-subpane="calendar" hidden>
+          <div class="section-banner" style="margin-bottom:18px;">
+            <div>
+              <div class="chip-group" id="calTabs">
+                <button class="chip-btn is-active" type="button" data-cal="bak">Бакалавриат</button>
+                <button class="chip-btn" type="button" data-cal="spo">Колледж (СПО)</button>
+                <button class="chip-btn" type="button" data-cal="mag">Магистратура</button>
+                <button class="chip-btn" type="button" data-cal="asp">Аспирантура</button>
+              </div>
+            </div>
+            <img class="section-sticker" id="stickerCalendar" alt="Напоминаю о сроках" />
+          </div>
+          <div id="calendarPanel"></div>
+        </div>
+
+        <!-- Подвкладка 4: Достижения -->
+        <div class="adm-subpane" data-adm-subpane="achievements" hidden>
+          <div id="achievementsPanel"></div>
+        </div>
       </div>
     </section>
 
-    <!-- 8. ПОДГОТОВКА И ПРОЖИВАНИЕ -->
-    <section class="section section-tinted" id="prepare">
+    <!-- ══ ЭКРАН 4: ПОДГОТОВКА И КАМПУС ══════════════════════════════════════ -->
+    <section class="view-pane" data-view="campus" hidden>
       <div class="wrap">
         <div class="section-head">
           <div>
             <p class="eyebrow">До поступления и во время учёбы</p>
-            <h2>Подготовка к поступлению и жизнь в вузе</h2>
-            <p>Подготовительные курсы, Дни открытых дверей, «Студент на один день», общежития, стипендии и образовательный кредит.</p>
+            <h2>Подготовка, общежитие и поддержка</h2>
+            <p>Подготовительные курсы, Дни открытых дверей, проект «Студент на один день», общежития, стипендии и образовательный кредит 3%.</p>
           </div>
         </div>
+
+        <h3 class="sub-heading" style="margin-top:0;">Подготовиться к поступлению</h3>
         <div id="preparePanel"></div>
-        <h3 class="sub-heading">Общежитие, стипендии и поддержка</h3>
+
+        <h3 class="sub-heading">Проживание и студенческие возможности</h3>
         <div id="supportPanel"></div>
       </div>
     </section>
 
-    <!-- 9. ВОПРОСЫ И КОНТАКТЫ -->
-    <section class="section" id="faq">
+    <!-- ══ ЭКРАН 5: ВОПРОСЫ И КОНТАКТЫ ══════════════════════════════════════ -->
+    <section class="view-pane" data-view="contacts" hidden>
       <div class="wrap">
         <div class="section-banner">
           <div>
             <p class="eyebrow">Полезно знать</p>
             <h2>Частые вопросы и контакты</h2>
-            <p class="section-sub">Ответы на главные вопросы абитуриентов и родителей, а также прямые контакты приёмной комиссии и деканата.</p>
+            <p class="section-sub">Ответы на главные вопросы абитуриентов и родителей, а также прямые контакты приёмной комиссии и деканата СКИБД.</p>
           </div>
           <img class="section-sticker" id="stickerFaq" alt="Частые вопросы" />
         </div>

@@ -554,7 +554,7 @@
         state.dept = btn.getAttribute("data-filter-dept");
         document.querySelectorAll("[data-dept]").forEach((b) => b.classList.toggle("is-active", b.getAttribute("data-dept") === state.dept));
         renderPrograms();
-        document.getElementById("catalog").scrollIntoView({ behavior: "smooth" });
+        setView("programs");
       });
     });
 
@@ -575,9 +575,39 @@
     if (faqImg && STICKERS.faq) faqImg.src = STICKERS.faq;
   }
 
+  function setView(viewName) {
+    document.querySelectorAll("[data-view]").forEach((pane) => {
+      pane.hidden = pane.getAttribute("data-view") !== viewName;
+    });
+    document.querySelectorAll(".nav-pill[data-view-btn]").forEach((btn) => {
+      btn.classList.toggle("is-active", btn.getAttribute("data-view-btn") === viewName);
+    });
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
   function init() {
     applyStickers();
     updatePlanBadge();
+
+    document.querySelectorAll("[data-view-btn]").forEach((btn) => {
+      btn.addEventListener("click", () => setView(btn.getAttribute("data-view-btn")));
+    });
+    document.querySelectorAll("[data-nav-view]").forEach((a) => {
+      a.addEventListener("click", (e) => {
+        e.preventDefault();
+        setView(a.getAttribute("data-nav-view"));
+      });
+    });
+
+    document.querySelectorAll("[data-adm-sub]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const sub = btn.getAttribute("data-adm-sub");
+        document.querySelectorAll("[data-adm-sub]").forEach((b) => b.classList.toggle("is-active", b === btn));
+        document.querySelectorAll("[data-adm-subpane]").forEach((p) => {
+          p.hidden = p.getAttribute("data-adm-subpane") !== sub;
+        });
+      });
+    });
 
     // Populate department filter chips
     const deptChips = document.getElementById("deptChips");
