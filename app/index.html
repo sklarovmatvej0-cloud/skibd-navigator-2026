@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Навигатор абитуриента СКИБД · БГИИК (набор 2026/27)</title>
   <meta name="description" content="Навигатор абитуриента факультета СКИБД БГИИК: обзор факультета, 5 кафедр, 20 программ, условия поступления, документы, календарь, подготовка, общежитие и контакты." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <!-- {{FAVICON_TAG}} -->
   <script src="https://st.max.ru/js/max-web-app.js" async></script>
   <!-- {{STYLES_BLOCK}} -->
@@ -27,8 +30,9 @@
         <button class="nav-pill is-active" type="button" data-view-btn="overview">Обзор</button>
         <button class="nav-pill" type="button" data-view-btn="programs">Программы <span class="nav-count">20</span></button>
         <button class="nav-pill" type="button" data-view-btn="admission">Поступление</button>
-        <button class="nav-pill" type="button" data-view-btn="campus">Подготовка и кампус</button>
-        <button class="nav-pill" type="button" data-view-btn="contacts">Вопросы и контакты</button>
+        <button class="nav-pill" type="button" data-view-btn="campus">Подготовка</button>
+        <button class="nav-pill" type="button" data-view-btn="faq">Вопросы</button>
+        <button class="nav-pill" type="button" data-view-btn="contacts">Контакты</button>
       </nav>
 
       <button class="nav-plan-btn" type="button" id="openPlanBtn">
@@ -251,21 +255,32 @@
       </div>
     </section>
 
-    <!-- ══ ЭКРАН 5: ВОПРОСЫ И КОНТАКТЫ ══════════════════════════════════════ -->
-    <section class="view-pane" data-view="contacts" hidden>
+    <!-- ══ ЭКРАН 5: ЧАСТЫЕ ВОПРОСЫ (ОТДЕЛЬНО) ═════════════════════════════ -->
+    <section class="view-pane" data-view="faq" hidden>
       <div class="wrap">
         <div class="section-banner">
           <div>
             <p class="eyebrow">Полезно знать</p>
-            <h2>Частые вопросы и контакты</h2>
-            <p class="section-sub">Ответы на главные вопросы абитуриентов и родителей, а также прямые контакты приёмной комиссии и деканата СКИБД.</p>
+            <h2>Частые вопросы</h2>
+            <p class="section-sub">Ответы на главные вопросы абитуриентов и родителей — про поступление после 9 класса, ЕГЭ, документы, общежитие и образовательный кредит.</p>
           </div>
           <img class="section-sticker" id="stickerFaq" alt="Частые вопросы" />
         </div>
-        <div class="faq-contacts-grid" style="margin-top:22px;">
-          <div id="faqPanel"></div>
-          <div id="contactsPanel"></div>
+        <div id="faqPanel" style="margin-top:22px;"></div>
+      </div>
+    </section>
+
+    <!-- ══ ЭКРАН 6: КОНТАКТЫ (ОТДЕЛЬНО) ═══════════════════════════════════ -->
+    <section class="view-pane" data-view="contacts" hidden>
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Связь с нами</p>
+            <h2>Контакты приёмной комиссии и деканата</h2>
+            <p>Официальные телефоны, адреса, электронная почта и сообщества факультета СКИБД.</p>
+          </div>
         </div>
+        <div id="contactsPanel"></div>
       </div>
     </section>
   </main>

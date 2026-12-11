@@ -815,26 +815,27 @@
         </div>`).join("")}</div>`;
     }
 
-    // Contacts (Dark accent card beside FAQ)
+    // Contacts (Separate clean 2-col view)
     const contEl = document.getElementById("contactsPanel");
     if (contEl && portal.contacts) {
       const adm = portal.contacts.admissions || {};
       const fac = portal.contacts.faculty || {};
       contEl.innerHTML = `
-        <div class="contact-accent-card">
-          <div>
+        <div class="contacts-grid">
+          <div class="contact-card-light">
+            <span class="level-badge" style="margin-bottom:10px; display:inline-block;">Поступление</span>
             <h3>${adm.title || "Приёмная комиссия"}</h3>
-            <p><strong>Адрес:</strong> ${adm.address || ""}</p>
-            <p><strong>Телефоны:</strong> ${(adm.phones || []).join(", ")}</p>
-            <p><strong>Email:</strong> ${adm.email || ""}</p>
-            ${adm.url ? `<div class="info-links"><a href="${adm.url}" target="_blank" rel="noopener">Официальные сведения о поступлении ↗</a></div>` : ""}
+            <p style="margin:0 0 8px; font-size:14.5px;"><strong>Адрес:</strong> ${adm.address || ""}</p>
+            <p style="margin:0 0 8px; font-size:14.5px;"><strong>Телефоны:</strong> ${(adm.phones || []).join(", ")}</p>
+            <p style="margin:0 0 12px; font-size:14.5px;"><strong>Email:</strong> ${adm.email || ""}</p>
+            ${adm.url ? `<div class="info-links"><a class="card-link" href="${adm.url}" target="_blank" rel="noopener">Официальные сведения о поступлении ↗</a></div>` : ""}
           </div>
-          <div class="contact-divider"></div>
-          <div>
+          <div class="contact-card-dark">
+            <span class="level-badge" style="margin-bottom:10px; display:inline-block; background:rgba(255,255,255,0.14); border-color:transparent; color:#fff;">Факультет</span>
             <h3>${fac.title || "Деканат факультета СКИБД"}</h3>
-            <p><strong>Декан:</strong> ${fac.dean || ""}</p>
-            <p><strong>Адрес:</strong> ${fac.address || ""}</p>
-            <p><strong>Телефон:</strong> ${fac.phone || ""} · <strong>Email:</strong> ${fac.email || ""}</p>
+            <p style="margin:0 0 8px; font-size:14.5px;"><strong>Декан:</strong> ${fac.dean || ""}</p>
+            <p style="margin:0 0 8px; font-size:14.5px;"><strong>Адрес:</strong> ${fac.address || ""}</p>
+            <p style="margin:0 0 12px; font-size:14.5px;"><strong>Телефон:</strong> ${fac.phone || ""} · <strong>Email:</strong> ${fac.email || ""}</p>
             <div class="info-links">
               ${fac.vk ? `<a href="${fac.vk}" target="_blank" rel="noopener">Факультет ВКонтакте ↗</a>` : ""}
               ${fac.max ? `<a href="${fac.max}" target="_blank" rel="noopener">Канал в MAX ↗</a>` : ""}
