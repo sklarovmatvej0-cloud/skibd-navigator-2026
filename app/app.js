@@ -514,12 +514,14 @@
     if (!block) return;
     calEl.innerHTML = `
       ${block.reference_note ? `<p style="margin:0 0 14px; color:var(--muted); font-size:13.5px;">${block.reference_note}</p>` : ""}
-      <div class="info-grid">
+      <div class="timeline">
         ${(block.stages || []).map((s) => `
-          <div class="info-card">
-            <span class="level-badge" style="margin-bottom:8px; display:inline-block;">${s.num} · ${s.dates}</span>
-            <h3>${s.title}</h3>
-            <p>${s.detail || ""}</p>
+          <div class="timeline-row">
+            <div class="timeline-date"><span>${s.num}</span>${s.dates}</div>
+            <div class="timeline-body">
+              <h4>${s.title}</h4>
+              <p>${s.detail || ""}</p>
+            </div>
           </div>`).join("")}
       </div>`;
   }
@@ -686,29 +688,39 @@
       </div>`;
   }
 
+  function renderDocTab(idx) {
+    const portal = DATA.portal || {};
+    const docsEl = document.getElementById("documentsPanel");
+    const d = (portal.documents || [])[idx];
+    if (!docsEl || !d) return;
+    docsEl.innerHTML = `
+      <p style="margin:0; font-size:14.5px; color:var(--ink); line-height:1.6;">${d.text}</p>
+      ${d.link_url ? `<div class="info-links"><a class="card-link" href="${d.link_url}" target="_blank" rel="noopener">${d.link_label}</a></div>` : ""}`;
+  }
+
   function renderPortalSections() {
     const portal = DATA.portal || {};
 
-    // About Faculty
+    // About Faculty (Editorial layout + accordions)
     const aboutLead = document.getElementById("aboutLead");
     if (aboutLead && portal.about) {
       aboutLead.textContent = portal.about.history || portal.about.lead || "";
     }
     const aboutPanel = document.getElementById("aboutPanel");
     if (aboutPanel && portal.about) {
-      aboutPanel.innerHTML = `<div class="info-grid-2">${(portal.about.cards || []).map((c) => `
-        <div class="info-card">
-          <h3>${c.title}</h3>
+      aboutPanel.innerHTML = (portal.about.cards || []).map((c, idx) => `
+        <details class="about-acc"${idx === 0 ? " open" : ""}>
+          <summary>${c.title}</summary>
           <p>${c.text}</p>
           ${c.link_url ? `<div class="info-links"><a class="card-link" href="${c.link_url}" target="_blank" rel="noopener">${c.link_label}</a></div>` : ""}
-        </div>`).join("")}</div>`;
+        </details>`).join("");
     }
 
-    // Special conditions (Target & OVZ)
+    // Special conditions (Target in pine, OVZ in wine)
     const specEl = document.getElementById("specialConditionsPanel");
     if (specEl && portal.special_conditions) {
-      specEl.innerHTML = `<div class="info-grid-2">${portal.special_conditions.map((s) => `
-        <div class="info-card">
+      specEl.innerHTML = `<div class="info-grid-2">${portal.special_conditions.map((s, idx) => `
+        <div class="${idx === 0 ? "special-card-pine" : "special-card-wine"}">
           <span class="level-badge" style="margin-bottom:8px; display:inline-block;">${s.badge}</span>
           <h3>${s.title}</h3>
           <p>${s.text}</p>
@@ -716,22 +728,21 @@
         </div>`).join("")}</div>`;
     }
 
-    // Documents
-    const docsEl = document.getElementById("documentsPanel");
-    if (docsEl && portal.documents) {
-      docsEl.innerHTML = `<div class="info-grid-2">${portal.documents.map((d) => `
-        <div class="info-card">
-          <span class="level-badge" style="margin-bottom:8px; display:inline-block;">${d.level}</span>
-          <p>${d.text}</p>
-          ${d.link_url ? `<div class="info-links"><a class="card-link" href="${d.link_url}" target="_blank" rel="noopener">${d.link_label}</a></div>` : ""}
-        </div>`).join("")}</div>`;
-    }
+    // Documents (Tabbed single panel)
+    renderDocTab(0);
+    document.querySelectorAll("[data-doc]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const idx = Number(btn.getAttribute("data-doc"));
+        document.querySelectorAll("[data-doc]").forEach((b) => b.classList.toggle("is-active", b === btn));
+        renderDocTab(idx);
+      });
+    });
 
-    // Apply methods
+    // Apply methods (Gosuslugi featured)
     const applyEl = document.getElementById("applyMethodsPanel");
     if (applyEl && portal.apply_methods) {
-      applyEl.innerHTML = `<div class="info-grid">${portal.apply_methods.map((a) => `
-        <div class="info-card">
+      applyEl.innerHTML = `<div class="info-grid">${portal.apply_methods.map((a, idx) => `
+        <div class="${idx === 0 ? "apply-card-featured" : "info-card"}">
           <span class="level-badge" style="margin-bottom:8px; display:inline-block;">${a.badge}</span>
           <h3>${a.title}</h3>
           <p>${a.text}</p>
@@ -750,11 +761,11 @@
         </div>`).join("")}</div>`;
     }
 
-    // Prepare
+    // Prepare (Top pine stripe cards)
     const prepEl = document.getElementById("preparePanel");
     if (prepEl && portal.prepare) {
       prepEl.innerHTML = `<div class="info-grid">${portal.prepare.map((p) => `
-        <div class="info-card">
+        <div class="prep-card">
           <span class="level-badge" style="margin-bottom:8px; display:inline-block;">${p.badge}</span>
           <h3>${p.title}</h3>
           <p>${p.text}</p>
@@ -774,28 +785,29 @@
         </div>`).join("")}</div>`;
     }
 
-    // Contacts
+    // Contacts (Dark accent card beside FAQ)
     const contEl = document.getElementById("contactsPanel");
     if (contEl && portal.contacts) {
       const adm = portal.contacts.admissions || {};
       const fac = portal.contacts.faculty || {};
       contEl.innerHTML = `
-        <div class="info-grid-2">
-          <div class="info-card">
+        <div class="contact-accent-card">
+          <div>
             <h3>${adm.title || "Приёмная комиссия"}</h3>
-            <p style="margin-bottom:6px;"><strong>Адрес:</strong> ${adm.address || ""}</p>
-            <p style="margin-bottom:6px;"><strong>Телефоны:</strong> ${(adm.phones || []).join(", ")}</p>
+            <p><strong>Адрес:</strong> ${adm.address || ""}</p>
+            <p><strong>Телефоны:</strong> ${(adm.phones || []).join(", ")}</p>
             <p><strong>Email:</strong> ${adm.email || ""}</p>
-            ${adm.url ? `<div class="info-links"><a class="card-link" href="${adm.url}" target="_blank" rel="noopener">Официальные сведения о поступлении ↗</a></div>` : ""}
+            ${adm.url ? `<div class="info-links"><a href="${adm.url}" target="_blank" rel="noopener">Официальные сведения о поступлении ↗</a></div>` : ""}
           </div>
-          <div class="info-card">
+          <div class="contact-divider"></div>
+          <div>
             <h3>${fac.title || "Деканат факультета СКИБД"}</h3>
-            <p style="margin-bottom:6px;"><strong>Декан:</strong> ${fac.dean || ""}</p>
-            <p style="margin-bottom:6px;"><strong>Адрес:</strong> ${fac.address || ""}</p>
+            <p><strong>Декан:</strong> ${fac.dean || ""}</p>
+            <p><strong>Адрес:</strong> ${fac.address || ""}</p>
             <p><strong>Телефон:</strong> ${fac.phone || ""} · <strong>Email:</strong> ${fac.email || ""}</p>
             <div class="info-links">
-              ${fac.vk ? `<a class="card-link" href="${fac.vk}" target="_blank" rel="noopener">Факультет ВКонтакте ↗</a>` : ""}
-              ${fac.max ? `<a class="card-link" href="${fac.max}" target="_blank" rel="noopener">Канал абитуриентов в MAX ↗</a>` : ""}
+              ${fac.vk ? `<a href="${fac.vk}" target="_blank" rel="noopener">Факультет ВКонтакте ↗</a>` : ""}
+              ${fac.max ? `<a href="${fac.max}" target="_blank" rel="noopener">Канал в MAX ↗</a>` : ""}
             </div>
           </div>
         </div>`;

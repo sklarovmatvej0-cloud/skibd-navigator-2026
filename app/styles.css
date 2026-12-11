@@ -896,3 +896,216 @@ button, input, select { font-family: inherit; }
 @media (max-width: 680px) {
   .info-grid-2, .route-steps { grid-template-columns: 1fr; }
 }
+
+
+/* ── Visual Variety & Editorial Rhythm ───────────────────────────────────── */
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.sub-heading {
+  margin: 28px 0 12px;
+  font-family: var(--font-serif);
+  font-size: 21px;
+}
+
+/* About editorial layout */
+.about-layout {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 28px;
+  align-items: start;
+}
+
+.about-main h2 {
+  margin: 0 0 12px;
+  font-family: var(--font-serif);
+  font-size: clamp(24px, 3vw, 30px);
+}
+
+.about-history {
+  margin: 0 0 18px;
+  font-size: 15px;
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+.about-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.metric-box {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+}
+
+.metric-box b {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 24px;
+  color: var(--wine);
+  line-height: 1.1;
+}
+
+.metric-box span {
+  display: block;
+  margin-top: 4px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.about-details {
+  display: grid;
+  gap: 10px;
+}
+
+.about-acc {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 14px 18px;
+}
+
+.about-acc summary {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 15px;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.about-acc summary::-webkit-details-marker { display: none; }
+.about-acc summary::after { content: "+"; color: var(--wine); font-size: 18px; }
+.about-acc[open] summary::after { content: "−"; }
+.about-acc p { margin: 10px 0 0; font-size: 14px; color: var(--muted); }
+
+/* Special highlight cards (Target & OVZ) */
+.special-card-pine {
+  background: var(--pine-soft);
+  border: 1px solid rgba(63, 114, 89, 0.28);
+  border-radius: var(--radius-md);
+  padding: 20px;
+}
+
+.special-card-wine {
+  background: var(--wine-soft);
+  border: 1px solid rgba(164, 59, 75, 0.25);
+  border-radius: var(--radius-md);
+  padding: 20px;
+}
+
+.special-card-pine h3, .special-card-wine h3 { margin: 0 0 8px; font-size: 17px; }
+.special-card-pine p, .special-card-wine p { margin: 0; font-size: 14px; color: var(--ink); }
+
+/* Documents tabbed panel */
+.doc-tabs-panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 20px 22px;
+  box-shadow: var(--shadow-sm);
+}
+
+/* Featured Gosuslugi card */
+.apply-card-featured {
+  background: var(--wine);
+  color: #fff;
+  border-radius: var(--radius-md);
+  padding: 20px;
+  box-shadow: var(--shadow-md);
+}
+
+.apply-card-featured .level-badge {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: transparent;
+  color: #fff;
+}
+
+.apply-card-featured h3 { margin: 0 0 8px; font-size: 17px; color: #fff; }
+.apply-card-featured p { margin: 0; font-size: 13.5px; color: rgba(255, 255, 255, 0.9); }
+.apply-card-featured .card-link { color: #fff; text-decoration: underline; }
+
+/* Calendar timeline */
+.timeline {
+  display: grid;
+  gap: 10px;
+}
+
+.timeline-row {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 16px;
+  align-items: center;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 14px 18px;
+}
+
+.timeline-date {
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--wine);
+}
+
+.timeline-date span {
+  display: inline-block;
+  font-size: 11.5px;
+  color: var(--muted);
+  margin-right: 6px;
+}
+
+.timeline-body h4 { margin: 0 0 4px; font-size: 15.5px; }
+.timeline-body p { margin: 0; font-size: 13.5px; color: var(--muted); }
+
+/* Prepare cards with top accent stripe */
+.prep-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--pine);
+  border-radius: var(--radius-md);
+  padding: 18px;
+  box-shadow: var(--shadow-sm);
+}
+
+.prep-card h3 { margin: 0 0 6px; font-size: 16.5px; }
+.prep-card p { margin: 0; font-size: 13.5px; color: var(--muted); }
+
+/* FAQ + Accent Contacts split */
+.faq-contacts-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.contact-accent-card {
+  background: #27211d;
+  color: #f8f6f1;
+  border-radius: var(--radius-lg);
+  padding: 22px;
+  display: grid;
+  gap: 16px;
+}
+
+.contact-accent-card h3 { margin: 0 0 6px; font-size: 16.5px; color: #fff; }
+.contact-accent-card p { margin: 0 0 4px; font-size: 13.5px; color: rgba(248, 246, 241, 0.85); }
+.contact-accent-card a { color: #f7c59f; font-weight: 600; text-decoration: none; }
+.contact-accent-card a:hover { text-decoration: underline; }
+.contact-divider { height: 1px; background: rgba(248, 246, 241, 0.16); }
+
+@media (max-width: 900px) {
+  .about-layout, .faq-contacts-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 680px) {
+  .timeline-row { grid-template-columns: 1fr; gap: 6px; }
+}
