@@ -20,6 +20,7 @@ def main():
         "admissions": load_json("admissions.json"),
         "calendar": load_json("calendar.json"),
         "faq": load_json("faq.json"),
+        "stickers": load_json("stickers.json"),
     }
 
     template = (APP_DIR / "index.html").read_text(encoding="utf-8")

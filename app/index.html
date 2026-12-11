@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Навигатор абитуриента СКИБД · БГИИК (набор 2026/27)</title>
-  <meta name="description" content="Лёгкий пошаговый навигатор абитуриента факультета СКИБД БГИИК: подбор программ по ЕГЭ и после 9 класса, места, стоимость, календарь и контакты." />
+  <meta name="description" content="Навигатор абитуриента факультета СКИБД БГИИК: подбор программ по ЕГЭ и после 9 класса, бюджетные и платные места, стоимость, сравнение программ, календарь и контакты." />
   <!-- {{FAVICON_TAG}} -->
   <script src="https://st.max.ru/js/max-web-app.js" async></script>
   <!-- {{STYLES_BLOCK}} -->
@@ -23,9 +23,10 @@
         </span>
       </a>
       <nav class="nav-links" aria-label="Разделы">
-        <a href="#wizard">Подбор</a>
+        <a href="#finder">Подбор</a>
         <a href="#catalog">Программы</a>
-        <a href="#info">Поступление и контакты</a>
+        <a href="#calendar">Календарь</a>
+        <a href="#departments">Кафедры и FAQ</a>
       </nav>
       <button class="nav-plan-btn" type="button" id="openPlanBtn">
         ♥ Мой план <span class="plan-badge" id="planBadge">0</span>
@@ -34,106 +35,78 @@
   </header>
 
   <main>
-    <!-- 1. ЛЁГКИЙ ПОШАГОВЫЙ ВХОД -->
+    <!-- 1. HERO + ОТКРЫТЫЙ ПОДБОР НА ОДНОМ ЭКРАНЕ -->
     <section class="hero" id="top">
       <div class="wrap">
-        <div class="hero-head">
-          <p class="eyebrow">Белгородский государственный институт искусств и культуры</p>
-          <h1>Навигатор абитуриента <span>СКИБД</span></h1>
-          <p class="hero-lead">
-            20 программ от колледжа до аспирантуры: продюсирование и ивенты, медиа, туризм, библиотеки, педагогика и культурные проекты.
-            Ответьте на пару вопросов — оставим только то, что подходит именно вам.
-          </p>
+        <div class="hero-split">
+          <div class="hero-copy">
+            <p class="eyebrow">Белгородский государственный институт искусств и культуры</p>
+            <h1>Навигатор абитуриента <span>СКИБД</span></h1>
+            <p class="hero-lead">
+              20 программ от колледжа до аспирантуры: продюсирование и ивенты, медиа и библиотеки, туризм, музеи, педагогика и культурология.
+              Отмечайте только то, что важно вам — список обновится сразу.
+            </p>
+            <div class="hero-stats">
+              <span class="stat-pill"><b>20</b> программ</span>
+              <span class="stat-pill"><b>5</b> кафедр</span>
+              <span class="stat-pill"><b>4</b> уровня образования</span>
+            </div>
+          </div>
+          <div class="hero-mascot" aria-hidden="true">
+            <img id="stickerHero" alt="Талисманы кафедр СКИБД" />
+          </div>
         </div>
 
-        <div class="wizard-card" id="wizard">
-          <div class="wizard-top">
-            <div class="wizard-steps" role="tablist" aria-label="Шаги подбора">
-              <button class="step-pill is-active" type="button" data-step-btn="1">1. Кто вы?</button>
-              <button class="step-pill" type="button" data-step-btn="2">2. Что ближе?</button>
-              <button class="step-pill" type="button" data-step-btn="3">3. ЕГЭ и формат</button>
+        <div class="finder-card" id="finder">
+          <div class="finder-top">
+            <div class="finder-search-wrap">
+              <input class="search-input" type="search" id="searchInput" placeholder="Поиск по названию, коду (например, 51.03.03) или профессии..." aria-label="Поиск программ" />
             </div>
-            <button class="wizard-skip" type="button" id="skipWizardBtn">Показать все 20 программ ↓</button>
-          </div>
-
-          <!-- Шаг 1 -->
-          <div class="wizard-pane" data-step="1">
-            <h2 class="wizard-q">Кто вы сейчас и с чем поступаете?</h2>
-            <p class="wizard-sub">Подстроим уровень образования, правила приёма и календарь под вашу траекторию.</p>
-            <div class="choice-grid">
-              <button class="choice-btn" type="button" data-situation="nine" aria-pressed="false">
-                <strong>Выпускник 9 класса</strong>
-                <span>Колледж (СПО) без ЕГЭ — по среднему баллу аттестата</span>
-              </button>
-              <button class="choice-btn" type="button" data-situation="eleven" aria-pressed="false">
-                <strong>Выпускник 11 класса</strong>
-                <span>Бакалавриат по результатам ЕГЭ (очно или заочно)</span>
-              </button>
-              <button class="choice-btn" type="button" data-situation="college" aria-pressed="false">
-                <strong>После колледжа / СПО</strong>
-                <span>Бакалавриат по внутренним испытаниям или ЕГЭ</span>
-              </button>
-              <button class="choice-btn" type="button" data-situation="higher" aria-pressed="false">
-                <strong>Уже есть высшее образование</strong>
-                <span>Магистратура или аспирантура для следующего шага</span>
-              </button>
+            <div class="finder-meta">
+              <span class="finder-count" id="finderCount">Показано: 20 из 20</span>
+              <button class="wizard-skip" type="button" id="resetAllBtn">Сбросить фильтры</button>
             </div>
           </div>
 
-          <!-- Шаг 2 -->
-          <div class="wizard-pane" data-step="2" hidden>
-            <h2 class="wizard-q">Какая сфера звучит как ваша?</h2>
-            <p class="wizard-sub">Можно выбрать конкретное направление или посмотреть все сразу.</p>
-            <div class="choice-grid choice-grid-3">
-              <button class="choice-btn" type="button" data-sphere="events" aria-pressed="false">
-                <strong>События и продюсирование</strong>
-                <span>Фестивали, концерты, арт-проекты, ДК</span>
-              </button>
-              <button class="choice-btn" type="button" data-sphere="media" aria-pressed="false">
-                <strong>Медиа, текст и цифра</strong>
-                <span>Библиотеки нового типа, данные, контент</span>
-              </button>
-              <button class="choice-btn" type="button" data-sphere="tourism" aria-pressed="false">
-                <strong>Туризм и гостеприимство</strong>
-                <span>Маршруты, ивент-туризм, сервис</span>
-              </button>
-              <button class="choice-btn" type="button" data-sphere="heritage" aria-pressed="false">
-                <strong>Наследие и этнокультура</strong>
-                <span>Музеи, традиции, народное творчество</span>
-              </button>
-              <button class="choice-btn" type="button" data-sphere="pedagogy" aria-pressed="false">
-                <strong>Педагогика и работа с людьми</strong>
-                <span>Преподавание, наставничество, психология</span>
-              </button>
-              <button class="choice-btn" type="button" data-sphere="all" aria-pressed="false">
-                <strong>Пока присматриваюсь</strong>
-                <span>Показать все направления без фильтра</span>
-              </button>
+          <div class="filter-rows">
+            <div class="filter-row">
+              <span class="filter-label">Кто вы:</span>
+              <div class="chip-group" id="situationChips">
+                <button class="chip-btn is-active" type="button" data-situation="all">Все траектории</button>
+                <button class="chip-btn" type="button" data-situation="nine">После 9 класса (СПО)</button>
+                <button class="chip-btn" type="button" data-situation="eleven">После 11 класса</button>
+                <button class="chip-btn" type="button" data-situation="college">После колледжа</button>
+                <button class="chip-btn" type="button" data-situation="higher">Высшее (Маг / Асп)</button>
+              </div>
             </div>
-            <div class="wizard-foot">
-              <button class="btn btn-ghost" type="button" data-prev="1">← Назад</button>
-              <button class="btn btn-primary" type="button" data-next="3">Дальше →</button>
+
+            <div class="filter-row">
+              <span class="filter-label">ЕГЭ:</span>
+              <div class="chip-group" id="egeChips">
+                <button class="chip-btn" type="button" data-ege="Русский язык" aria-pressed="false">Русский язык</button>
+                <button class="chip-btn" type="button" data-ege="Обществознание" aria-pressed="false">Обществознание</button>
+                <button class="chip-btn" type="button" data-ege="Литература" aria-pressed="false">Литература</button>
+                <button class="chip-btn" type="button" data-ege="История" aria-pressed="false">История</button>
+                <button class="chip-btn" type="button" data-ege="Иностранный язык" aria-pressed="false">Иностранный язык</button>
+                <button class="chip-btn" type="button" data-ege="Биология" aria-pressed="false">Биология</button>
+                <button class="chip-btn" type="button" data-ege="География" aria-pressed="false">География</button>
+              </div>
+            </div>
+
+            <div class="filter-row">
+              <span class="filter-label">Кафедра и формат:</span>
+              <div class="chip-group" id="deptChips">
+                <button class="chip-btn is-active" type="button" data-dept="all">Все кафедры</button>
+                <!-- заполняется из departments.json -->
+              </div>
+              <div class="chip-group" style="margin-left:auto;">
+                <button class="chip-btn" type="button" id="budgetOnlyBtn" aria-pressed="false">Есть бюджет</button>
+                <button class="chip-btn" type="button" id="fullTimeOnlyBtn" aria-pressed="false">Очная форма</button>
+              </div>
             </div>
           </div>
 
-          <!-- Шаг 3 -->
-          <div class="wizard-pane" data-step="3" hidden>
-            <h2 class="wizard-q">Какие предметы ЕГЭ у вас есть (или планируются)?</h2>
-            <p class="wizard-sub">Если поступаете после 9 класса или в магистратуру — просто нажмите «Показать подборку».</p>
-            <div class="ege-chips" id="egeChips">
-              <button class="chip-btn" type="button" data-ege="Русский язык" aria-pressed="false">Русский язык</button>
-              <button class="chip-btn" type="button" data-ege="Обществознание" aria-pressed="false">Обществознание</button>
-              <button class="chip-btn" type="button" data-ege="Литература" aria-pressed="false">Литература</button>
-              <button class="chip-btn" type="button" data-ege="История" aria-pressed="false">История</button>
-              <button class="chip-btn" type="button" data-ege="Иностранный язык" aria-pressed="false">Иностранный язык</button>
-              <button class="chip-btn" type="button" data-ege="Биология" aria-pressed="false">Биология</button>
-              <button class="chip-btn" type="button" data-ege="География" aria-pressed="false">География</button>
-            </div>
-            <div class="wizard-foot">
-              <button class="btn btn-ghost" type="button" data-prev="2">← Назад</button>
-              <button class="btn btn-primary" type="button" id="finishWizardBtn">Показать подборку ↓</button>
-            </div>
-          </div>
+          <div class="active-filters" id="activeFilters" hidden></div>
         </div>
       </div>
     </section>
@@ -141,53 +114,89 @@
     <!-- 2. КАТАЛОГ ПРОГРАММ -->
     <section class="section" id="catalog">
       <div class="wrap">
-        <div class="toolbar">
-          <div class="toolbar-left">
-            <h2>Подходящие программы <span id="resultsCount"></span></h2>
-            <p>Нажмите на любую карточку, чтобы открыть детали, места, стоимость и контакты кафедры.</p>
+        <div class="section-head">
+          <div>
+            <h2>Программы факультета <span id="resultsCount"></span></h2>
+            <p>Нажмите на карточку, чтобы открыть программу полностью: места, стоимость, вступительные, практику и контакты кафедры.</p>
           </div>
-          <div class="toolbar-controls">
-            <input class="search-input" type="search" id="searchInput" placeholder="Поиск по названию или коду..." aria-label="Поиск программ" />
-            <select class="filter-select" id="levelSelect" aria-label="Уровень образования">
-              <option value="all">Все уровни</option>
-              <option value="СПО">Колледж (СПО)</option>
-              <option value="Бакалавриат">Бакалавриат</option>
-              <option value="Магистратура">Магистратура</option>
-              <option value="Аспирантура">Аспирантура</option>
-            </select>
-            <select class="filter-select" id="deptSelect" aria-label="Кафедра">
-              <option value="all">Все кафедры</option>
-            </select>
-          </div>
+          <button class="btn btn-secondary" type="button" id="openCompareBtn" hidden>Сравнить выбранное</button>
         </div>
 
-        <div class="active-filters" id="activeFilters" hidden></div>
         <div class="programs-grid" id="programsGrid"></div>
       </div>
     </section>
 
-    <!-- 3. КОМПАКТНЫЕ ВКЛАДКИ: ПОСТУПЛЕНИЕ, КАФЕДРЫ, FAQ -->
-    <section class="info-section" id="info">
+    <!-- 3. КАЛЕНДАРЬ ПРИЁМА -->
+    <section class="section section-tinted" id="calendar">
       <div class="wrap">
-        <div class="tabs-bar" role="tablist" aria-label="Справочная информация">
-          <button class="tab-btn" type="button" role="tab" aria-selected="true" data-tab="calendar">Календарь 2026</button>
-          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="departments">5 кафедр СКИБД</button>
-          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="faq">Вопросы и контакты</button>
+        <div class="section-banner">
+          <div>
+            <p class="eyebrow">Сроки приёмной кампании</p>
+            <h2>Календарь поступления 2026/27</h2>
+            <p class="section-sub">Выберите ваш уровень образования, чтобы не пропустить даты подачи документов и зачисления.</p>
+            <div class="chip-group" id="calTabs" style="margin-top:14px;">
+              <button class="chip-btn is-active" type="button" data-cal="bak">Бакалавриат</button>
+              <button class="chip-btn" type="button" data-cal="spo">Колледж (СПО)</button>
+              <button class="chip-btn" type="button" data-cal="mag">Магистратура</button>
+              <button class="chip-btn" type="button" data-cal="asp">Аспирантура</button>
+            </div>
+          </div>
+          <img class="section-sticker" id="stickerCalendar" alt="Напоминаю о сроках" />
         </div>
+        <div id="calendarPanel" style="margin-top:20px;"></div>
+      </div>
+    </section>
 
-        <div class="tab-panel" data-panel="calendar" id="calendarPanel"></div>
-        <div class="tab-panel" data-panel="departments" id="departmentsPanel" hidden></div>
-        <div class="tab-panel" data-panel="faq" id="faqPanel" hidden></div>
+    <!-- 4. КАФЕДРЫ СКИБД -->
+    <section class="section" id="departments">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Структура факультета</p>
+            <h2>5 кафедр СКИБД</h2>
+            <p>Нажмите на кнопку кафедры, чтобы отфильтровать только её программы или связаться напрямую.</p>
+          </div>
+        </div>
+        <div id="departmentsPanel"></div>
+      </div>
+    </section>
+
+    <!-- 5. ВОПРОСЫ И КОНТАКТЫ -->
+    <section class="section section-tinted" id="faq">
+      <div class="wrap">
+        <div class="section-banner">
+          <div>
+            <p class="eyebrow">Полезно знать</p>
+            <h2>Частые вопросы и контакты</h2>
+            <p class="section-sub">Короткие ответы на главные вопросы абитуриентов и родителей — по документам, экзаменам, общежитию и кредиту.</p>
+          </div>
+          <img class="section-sticker" id="stickerFaq" alt="Частые вопросы" />
+        </div>
+        <div id="faqPanel" style="margin-top:20px;"></div>
       </div>
     </section>
   </main>
 
-  <!-- БОКОВАЯ ПАНЕЛЬ (ДЕТАЛИ ПРОГРАММЫ / МОЙ ПЛАН) -->
+  <footer class="footer">
+    <div class="wrap footer-in">
+      <div>
+        <strong>Факультет СКИБД · БГИИК</strong>
+        <p>308000, г. Белгород, ул. Королёва, 7 · Приёмная комиссия: +7 (919) 436-02-20, cstv@bgiik.ru</p>
+      </div>
+      <div class="footer-links">
+        <a href="https://bgiik.ru" target="_blank" rel="noopener">Сайт БГИИК</a>
+        <a href="https://vk.ru/club149740492" target="_blank" rel="noopener">СКИБД ВКонтакте</a>
+        <a href="https://max.ru/join/xONX8hCIs8Z_SvGcZQH46wB6dMRAVy81VSpkJwLVnsg" target="_blank" rel="noopener">Канал в MAX</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Шторка деталей программы / Мой план и сравнение -->
   <div class="drawer-backdrop" id="drawerBackdrop" hidden>
     <aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
       <div class="drawer-head">
-        <strong id="drawerTitle">Детали</strong>
-        <button class="drawer-close" type="button" id="drawerCloseBtn" aria-label="Закрыть">×</button>
+        <h3 id="drawerTitle">Программа</h3>
+        <button class="drawer-close" type="button" id="drawerCloseBtn" aria-label="Закрыть">✕</button>
       </div>
       <div class="drawer-body" id="drawerBody"></div>
     </aside>

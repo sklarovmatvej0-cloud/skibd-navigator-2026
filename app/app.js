@@ -1,5 +1,6 @@
 (function () {
-  const DATA = window.SKIBD_DATA || { departments: [], programs: [], admissions: {}, calendar: {}, faq: [] };
+  const DATA = window.SKIBD_DATA || { departments: [], programs: [], admissions: {}, calendar: {}, faq: [], stickers: {} };
+  const STICKERS = DATA.stickers || {};
   const STORAGE_KEY = "skibd_plan_v2";
 
   const LVL_LABELS = {
@@ -9,21 +10,14 @@
     asp: "Аспирантура",
   };
 
-  const LVL_FILTER_MAP = {
-    "СПО": "spo",
-    "Бакалавриат": "bak",
-    "Магистратура": "mag",
-    "Аспирантура": "asp",
-  };
-
   const state = {
-    step: 1,
-    situation: null,   // nine | eleven | college | higher
-    sphere: "all",     // events | media | tourism | heritage | pedagogy | all
+    situation: "all",   // all | nine | eleven | college | higher
     ege: new Set(),
-    search: "",
-    level: "all",
     dept: "all",
+    budgetOnly: false,
+    fullTimeOnly: false,
+    search: "",
+    calLevel: "bak",
     plan: loadPlan(),
   };
 
@@ -46,12 +40,16 @@
   function updatePlanBadge() {
     const badge = document.getElementById("planBadge");
     if (badge) badge.textContent = String(state.plan.length);
+    const cmpBtn = document.getElementById("openCompareBtn");
+    if (cmpBtn) {
+      cmpBtn.hidden = state.plan.length < 2;
+      cmpBtn.textContent = `Сравнить выбранное (${state.plan.length})`;
+    }
   }
 
   function deptClass(deptId) {
     const map = {
       sk: "dept-skdt",
-      skdit: "dept-skdt",
       bid: "dept-bit",
       hum: "dept-knk",
       phil: "dept-rkd",
@@ -77,9 +75,9 @@
     return (DATA.admissions && DATA.admissions.programs && DATA.admissions.programs[progId]) || null;
   }
 
-  function formatMoney(val) {
-    if (val === null || val === undefined) return null;
-    return Number(val).toLocaleString("ru-RU") + " ₽/год";
+  function formatMoneyShort(val) {
+    if (val === null || val === undefined) return "уточняется";
+    return Number(val).toLocaleString("ru-RU") + " ₽";
   }
 
   function sumPlaces(obj, prefix) {
@@ -87,50 +85,49 @@
     const full = obj[prefix + "_full"];
     const part = obj[prefix + "_part"];
     if (full === undefined && part === undefined) return null;
-    const total = (Number(full) || 0) + (Number(part) || 0);
-    return total;
+    return (Number(full) || 0) + (Number(part) || 0);
   }
 
-  function formatPlacesSummary(adm) {
-    if (!adm) return { budget: "уточняется", paid: "уточняется" };
+  function getProgramKpi(p) {
+    const adm = getAdmission(p.id);
+    if (!adm) {
+      return { budgetNum: 0, budget: "уточняется", paid: "уточняется", cost: "уточняется" };
+    }
     const p27 = adm.places_2027 || adm.kcp_2026 || {};
     const b = sumPlaces(p27, "budget");
-    const p = sumPlaces(p27, "paid");
+    const paid = sumPlaces(p27, "paid");
+    const costObj = adm.cost_2026 || {};
+    const minCost = costObj.rf_full || costObj.rf_part || null;
     return {
-      budget: b !== null ? String(b) : "уточняется",
-      paid: p !== null ? String(p) : "уточняется",
+      budgetNum: b || 0,
+      budget: b !== null ? `${b} мест` : "уточняется",
+      paid: paid !== null ? `${paid} мест` : "уточняется",
+      cost: minCost ? formatMoneyShort(minCost) + "/год" : "уточняется",
     };
+  }
+
+  function getShortDuration(raw) {
+    if (!raw) return "уточняется";
+    const s = String(raw).split("(")[0].trim();
+    return s.length > 36 ? s.slice(0, 34) + "…" : s;
+  }
+
+  function getShortExams(p) {
+    if (p.admission_school && p.admission_school.length) {
+      return p.admission_school[0];
+    }
+    if (p.admission_raw) {
+      return p.admission_raw.replace(/^[•\s]+/, "");
+    }
+    return "По правилам приёма БГИИК";
   }
 
   function matchesSituation(p) {
-    if (!state.situation) return true;
-    const lvl = p.lvl || "";
-    if (state.situation === "nine") return lvl === "spo";
-    if (state.situation === "eleven" || state.situation === "college") return lvl === "bak";
-    if (state.situation === "higher") return lvl === "mag" || lvl === "asp";
+    if (!state.situation || state.situation === "all") return true;
+    if (state.situation === "nine") return p.lvl === "spo";
+    if (state.situation === "eleven" || state.situation === "college") return p.lvl === "bak";
+    if (state.situation === "higher") return p.lvl === "mag" || p.lvl === "asp";
     return true;
-  }
-
-  function matchesSphere(p) {
-    if (!state.sphere || state.sphere === "all") return true;
-    const text = [
-      p.title,
-      p.qualifier,
-      p.sphere,
-      p.desc,
-      ...(p.learn || []),
-      ...(p.roles || []),
-    ].filter(Boolean).join(" ").toLowerCase();
-
-    const keywords = {
-      events: ["событ", "продюс", "социально-культур", "досуг", "скд", "сценари", "ивент", "арт"],
-      media: ["библиот", "информац", "издатель", "медиа", "цифр", "документ", "книг"],
-      tourism: ["туризм", "гостеприим", "рекреац", "маршрут", "сервис", "экскурс"],
-      heritage: ["наслед", "музе", "этно", "народн", "краевед", "традиц", "искусств", "гуманитар", "культуролог", "антрополог", "философ", "science"],
-      pedagogy: ["педагог", "психолог", "воспита", "образова", "учител", "преподава"],
-    };
-    const list = keywords[state.sphere] || [];
-    return list.some((k) => text.includes(k));
   }
 
   function matchesEge(p) {
@@ -148,13 +145,18 @@
 
   function getFilteredPrograms() {
     const q = state.search.trim().toLowerCase();
-    const levelCode = LVL_FILTER_MAP[state.level] || state.level;
     return (DATA.programs || []).filter((p) => {
       if (!matchesSituation(p)) return false;
-      if (!matchesSphere(p)) return false;
       if (!matchesEge(p)) return false;
-      if (levelCode !== "all" && p.lvl !== levelCode) return false;
       if (state.dept !== "all" && p.dept !== state.dept) return false;
+      if (state.budgetOnly) {
+        const kpi = getProgramKpi(p);
+        if (kpi.budgetNum <= 0) return false;
+      }
+      if (state.fullTimeOnly) {
+        const d = (p.duration_raw || "").toLowerCase();
+        if (!d.includes("очн") || d.startsWith("заоч") || d.startsWith("очно-заоч")) return false;
+      }
       if (q) {
         const hay = [
           p.title,
@@ -163,6 +165,7 @@
           getLevelLabel(p.lvl),
           getDeptName(p.dept),
           p.desc,
+          ...(p.roles || []),
         ].filter(Boolean).join(" ").toLowerCase();
         if (!hay.includes(q)) return false;
       }
@@ -173,8 +176,12 @@
   function renderPrograms() {
     const grid = document.getElementById("programsGrid");
     const countEl = document.getElementById("resultsCount");
+    const finderCount = document.getElementById("finderCount");
+    const total = (DATA.programs || []).length;
     const list = getFilteredPrograms();
+
     if (countEl) countEl.textContent = `(${list.length})`;
+    if (finderCount) finderCount.textContent = `Показано: ${list.length} из ${total}`;
 
     renderActiveFilters();
 
@@ -182,42 +189,43 @@
       grid.innerHTML = `
         <div class="empty-state" style="grid-column: 1 / -1;">
           <p><strong>По выбранным параметрам программ не нашлось.</strong></p>
-          <p>Попробуйте снять часть фильтров или посмотреть все ${(DATA.programs || []).length} программ факультета.</p>
-          <button class="btn btn-secondary" type="button" id="resetAllBtn" style="margin-top:10px;">Сбросить фильтры</button>
+          <p>Снимите часть фильтров или посмотрите все ${total} программ факультета.</p>
+          <button class="btn btn-secondary" type="button" id="emptyResetBtn" style="margin-top:10px;">Сбросить фильтры</button>
         </div>`;
-      const rb = document.getElementById("resetAllBtn");
+      const rb = document.getElementById("emptyResetBtn");
       if (rb) rb.addEventListener("click", resetAllFilters);
       return;
     }
 
     grid.innerHTML = list.map((p) => {
       const saved = state.plan.includes(p.id);
-      const adm = getAdmission(p.id);
-      const places = formatPlacesSummary(adm);
+      const kpi = getProgramKpi(p);
       const dName = getDeptName(p.dept);
       return `
-        <article class="prog-card" data-prog-id="${p.id}">
+        <article class="prog-card border-${p.dept}" data-prog-id="${p.id}">
           <div>
             <div class="prog-top">
               <span class="level-badge">${getLevelLabel(p.lvl)}${p.is_new ? " · Новая" : ""}</span>
               <span class="dept-pill ${deptClass(p.dept)}">${dName}</span>
             </div>
-            <h3 class="prog-title" style="margin-top:12px;">${p.title}</h3>
+            <h3 class="prog-title">${p.title}</h3>
             <p class="prog-code">${p.code || ""}${p.qualifier ? " · " + p.qualifier : ""}</p>
-            ${p.duration_raw ? `<p class="prog-code" style="margin-top:6px;">${p.duration_raw}</p>` : ""}
           </div>
-          <div>
-            <div class="prog-stats">
-              <span>Бюджет: <b>${places.budget}</b></span>
-              <span>·</span>
-              <span>Платное: <b>${places.paid}</b></span>
-            </div>
-            <div class="prog-foot" style="margin-top:12px;">
-              <span class="prog-more">Подробнее →</span>
-              <button class="save-mini-btn ${saved ? "is-saved" : ""}" type="button" data-save-id="${p.id}">
-                ${saved ? "♥ В плане" : "+ В план"}
-              </button>
-            </div>
+
+          <div class="kpi-row">
+            <div class="kpi-tile"><small>Бюджет</small><b>${kpi.budget}</b></div>
+            <div class="kpi-tile"><small>Платное</small><b>${kpi.paid}</b></div>
+            <div class="kpi-tile"><small>Стоимость</small><b>${kpi.cost}</b></div>
+            <div class="kpi-tile"><small>Срок</small><b>${getShortDuration(p.duration_raw)}</b></div>
+          </div>
+
+          <div class="prog-exams">${getShortExams(p)}</div>
+
+          <div class="prog-foot">
+            <span class="prog-more">Подробнее →</span>
+            <button class="save-mini-btn ${saved ? "is-saved" : ""}" type="button" data-save-id="${p.id}">
+              ${saved ? "♥ В плане" : "+ В план"}
+            </button>
           </div>
         </article>`;
     }).join("");
@@ -239,23 +247,17 @@
     const box = document.getElementById("activeFilters");
     const tags = [];
     const sitLabels = {
-      nine: "После 9 класса",
+      nine: "После 9 класса (СПО)",
       eleven: "После 11 класса",
       college: "После колледжа",
-      higher: "Магистратура / Аспирантура",
+      higher: "Высшее (Маг / Асп)",
     };
-    const sphereLabels = {
-      events: "События и продюсирование",
-      media: "Медиа, текст и цифра",
-      tourism: "Туризм и гостеприимство",
-      heritage: "Наследие и этнокультура",
-      pedagogy: "Педагогика и работа с людьми",
-    };
-    if (state.situation) tags.push(sitLabels[state.situation]);
-    if (state.sphere && state.sphere !== "all") tags.push("Сфера: " + (sphereLabels[state.sphere] || state.sphere));
+    if (state.situation !== "all") tags.push(sitLabels[state.situation]);
     if (state.ege.size > 0) tags.push("ЕГЭ: " + Array.from(state.ege).join(", "));
-    if (state.level !== "all") tags.push("Уровень: " + state.level);
     if (state.dept !== "all") tags.push("Кафедра: " + getDeptName(state.dept));
+    if (state.budgetOnly) tags.push("Только с бюджетом");
+    if (state.fullTimeOnly) tags.push("Очная форма");
+    if (state.search.trim()) tags.push(`Поиск: «${state.search.trim()}»`);
 
     if (!tags.length) {
       box.hidden = true;
@@ -263,22 +265,22 @@
       return;
     }
     box.hidden = false;
-    box.innerHTML = tags.map((t) => `<span class="filter-tag">${t}</span>`).join("") +
-      `<button class="wizard-skip" type="button" id="clearTagsBtn">Сбросить</button>`;
-    document.getElementById("clearTagsBtn").addEventListener("click", resetAllFilters);
+    box.innerHTML = tags.map((t) => `<span class="filter-tag">${t}</span>`).join("");
   }
 
   function resetAllFilters() {
-    state.situation = null;
-    state.sphere = "all";
+    state.situation = "all";
     state.ege.clear();
-    state.search = "";
-    state.level = "all";
     state.dept = "all";
+    state.budgetOnly = false;
+    state.fullTimeOnly = false;
+    state.search = "";
     document.getElementById("searchInput").value = "";
-    document.getElementById("levelSelect").value = "all";
-    document.getElementById("deptSelect").value = "all";
-    document.querySelectorAll("[data-situation], [data-sphere], [data-ege]").forEach((b) => b.setAttribute("aria-pressed", "false"));
+    document.querySelectorAll("[data-situation]").forEach((b) => b.classList.toggle("is-active", b.getAttribute("data-situation") === "all"));
+    document.querySelectorAll("[data-dept]").forEach((b) => b.classList.toggle("is-active", b.getAttribute("data-dept") === "all"));
+    document.querySelectorAll("[data-ege]").forEach((b) => b.setAttribute("aria-pressed", "false"));
+    document.getElementById("budgetOnlyBtn").setAttribute("aria-pressed", "false");
+    document.getElementById("fullTimeOnlyBtn").setAttribute("aria-pressed", "false");
     renderPrograms();
   }
 
@@ -307,21 +309,21 @@
     const saved = state.plan.includes(p.id);
     const dept = getDept(p.dept);
     const adm = getAdmission(p.id);
-    const places = formatPlacesSummary(adm);
+    const kpi = getProgramKpi(p);
+    const deptSticker = STICKERS["dept_" + p.dept] || "";
 
     document.getElementById("drawerTitle").textContent = getLevelLabel(p.lvl);
 
-    // Places & Cost block
     let admHtml = "";
     if (adm) {
       const p27 = adm.places_2027 || {};
       const k26 = adm.kcp_2026 || {};
       const cost = adm.cost_2026 || {};
       const costLines = [];
-      if (cost.rf_full) costLines.push(`РФ (очно): <strong>${formatMoney(cost.rf_full)}</strong>`);
-      if (cost.rf_part) costLines.push(`РФ (заочно): <strong>${formatMoney(cost.rf_part)}</strong>`);
-      if (cost.foreign_full) costLines.push(`Иностранные граждане (очно): <strong>${formatMoney(cost.foreign_full)}</strong>`);
-      if (cost.foreign_part) costLines.push(`Иностранные граждане (заочно): <strong>${formatMoney(cost.foreign_part)}</strong>`);
+      if (cost.rf_full) costLines.push(`РФ (очно): <strong>${formatMoneyShort(cost.rf_full)}/год</strong>`);
+      if (cost.rf_part) costLines.push(`РФ (заочно): <strong>${formatMoneyShort(cost.rf_part)}/год</strong>`);
+      if (cost.foreign_full) costLines.push(`Иностранные граждане (очно): <strong>${formatMoneyShort(cost.foreign_full)}/год</strong>`);
+      if (cost.foreign_part) costLines.push(`Иностранные граждане (заочно): <strong>${formatMoneyShort(cost.foreign_part)}/год</strong>`);
 
       const passLines = (adm.passing_history || []).map((h) =>
         `${h.year}: бюджет — ${h.budget ?? "—"}, платно — ${h.paid ?? "—"}`
@@ -330,15 +332,14 @@
       admHtml = `
         <div class="drawer-block">
           <h4>Места и стоимость</h4>
-          <p style="margin:0 0 6px;">Бюджет (план 2027): <strong>${places.budget}</strong>${p27.budget_full || p27.budget_part ? ` (очно: ${p27.budget_full ?? 0}, заочно: ${p27.budget_part ?? 0})` : ""}</p>
-          <p style="margin:0 0 6px;">Платное (план 2027): <strong>${places.paid}</strong>${p27.paid_full || p27.paid_part ? ` (очно: ${p27.paid_full ?? 0}, заочно: ${p27.paid_part ?? 0})` : ""}</p>
+          <p style="margin:0 0 6px;">Бюджет (план 2027): <strong>${kpi.budget}</strong>${p27.budget_full || p27.budget_part ? ` (очно: ${p27.budget_full ?? 0}, заочно: ${p27.budget_part ?? 0})` : ""}</p>
+          <p style="margin:0 0 6px;">Платное (план 2027): <strong>${kpi.paid}</strong>${p27.paid_full || p27.paid_part ? ` (очно: ${p27.paid_full ?? 0}, заочно: ${p27.paid_part ?? 0})` : ""}</p>
           ${k26.budget_full !== undefined || k26.paid_full !== undefined ? `<p style="margin:0 0 6px; color:var(--muted); font-size:13px;">КЦП 2026: бюджет — ${k26.budget_full ?? 0}, платно — ${k26.paid_full ?? 0}</p>` : ""}
           ${costLines.length ? `<div style="margin-top:8px; font-size:13.5px; display:grid; gap:3px;">${costLines.map((l) => `<div>${l}</div>`).join("")}</div>` : ""}
           ${passLines.length ? `<div style="margin-top:8px; font-size:13px; color:var(--muted);">Проходные баллы прошлых лет: ${passLines.join("; ")}</div>` : ""}
         </div>`;
     }
 
-    // Admission exams block
     const examsParts = [];
     if (p.admission_school && p.admission_school.length) {
       examsParts.push(`<div><strong>После школы (ЕГЭ):</strong><ul style="margin:4px 0 0; padding-left:18px;">${p.admission_school.map((x) => `<li>${x}</li>`).join("")}</ul></div>`);
@@ -360,11 +361,8 @@
       </div>
 
       ${p.duration_raw ? `<div class="drawer-block"><h4>Формы и сроки обучения</h4><p style="margin:0;">${p.duration_raw}</p></div>` : ""}
-
       ${admHtml}
-
       ${examsParts.length ? `<div class="drawer-block"><h4>Вступительные испытания</h4><div style="font-size:14px;">${examsParts.join("")}</div></div>` : ""}
-
       ${p.desc ? `<div class="drawer-block"><h4>О программе</h4><p style="margin:0; font-size:14px;">${p.desc}</p></div>` : ""}
       ${renderListBlock("Особенности программы", p.features)}
       ${renderListBlock("Чему научат", p.learn)}
@@ -379,15 +377,18 @@
         </div>` : ""}
 
       ${dept ? `
-        <div class="drawer-block">
-          <h4>Контакты кафедры (${dept.short})</h4>
-          <p style="margin:0 0 4px; font-size:13.5px;"><strong>Зав. кафедрой:</strong> ${dept.head}</p>
-          <p style="margin:0 0 4px; font-size:13.5px;"><strong>Адрес:</strong> ${dept.address}</p>
-          <p style="margin:0 0 4px; font-size:13.5px;"><strong>Телефон:</strong> ${dept.phone} · <strong>Email:</strong> ${dept.email}</p>
-          <p style="margin:0; font-size:13.5px;">
-            <a href="${dept.url}" target="_blank" rel="noopener">Страница кафедры</a>
-            ${dept.vk ? ` · <a href="${dept.vk}" target="_blank" rel="noopener">ВКонтакте</a>` : ""}
-          </p>
+        <div class="drawer-block" style="display:flex; gap:14px; align-items:center;">
+          <div style="flex:1;">
+            <h4>Контакты кафедры (${dept.short})</h4>
+            <p style="margin:0 0 4px; font-size:13.5px;"><strong>Зав. кафедрой:</strong> ${dept.head}</p>
+            <p style="margin:0 0 4px; font-size:13.5px;"><strong>Адрес:</strong> ${dept.address}</p>
+            <p style="margin:0 0 4px; font-size:13.5px;"><strong>Телефон:</strong> ${dept.phone} · <strong>Email:</strong> ${dept.email}</p>
+            <p style="margin:0; font-size:13.5px;">
+              <a href="${dept.url}" target="_blank" rel="noopener">Страница кафедры</a>
+              ${dept.vk ? ` · <a href="${dept.vk}" target="_blank" rel="noopener">ВКонтакте</a>` : ""}
+            </p>
+          </div>
+          ${deptSticker ? `<img src="${deptSticker}" alt="${dept.short}" style="width:76px; flex-shrink:0;" />` : ""}
         </div>` : ""}
 
       ${p.source ? `<p style="margin:0 0 12px; font-size:12px; color:var(--muted);">Источник: ${p.source}</p>` : ""}
@@ -410,18 +411,46 @@
     if (!items.length) {
       document.getElementById("drawerBody").innerHTML = `
         <div class="empty-state">
+          ${STICKERS.plan ? `<img src="${STICKERS.plan}" alt="План поступления" style="width:120px; margin:0 auto 12px;" />` : ""}
           <p><strong>Ваш план пока пуст.</strong></p>
-          <p>Добавляйте понравившиеся программы кнопкой «+ В план» — они сохранятся здесь для сравнения.</p>
+          <p>Нажимайте «+ В план» на карточках программ — здесь появится ваш личный список и таблица сравнения.</p>
         </div>`;
     } else {
-      document.getElementById("drawerBody").innerHTML = items.map((p) => `
+      const listHtml = items.map((p) => `
         <div class="drawer-block" style="display:flex; justify-content:space-between; align-items:center; gap:12px;">
           <div>
             <small style="color:var(--muted);">${getLevelLabel(p.lvl)} · ${getDeptName(p.dept)}</small>
-            <div style="font-weight:700; margin-top:2px;">${p.title}</div>
+            <div style="font-weight:700; margin-top:2px;">${p.code} ${p.title}</div>
           </div>
           <button class="save-mini-btn is-saved" type="button" data-remove-plan="${p.id}">Убрать</button>
         </div>`).join("");
+
+      const compareHtml = items.length >= 2 ? `
+        <div class="drawer-block">
+          <h4>Сравнение выбранных программ</h4>
+          <div class="compare-wrap">
+            <table class="compare-table">
+              <thead>
+                <tr>
+                  <th>Параметр</th>
+                  ${items.map((p) => `<td><strong>${p.title}</strong><br><small style="color:var(--muted);">${p.code}</small></td>`).join("")}
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th>Уровень</th>${items.map((p) => `<td>${getLevelLabel(p.lvl)}</td>`).join("")}</tr>
+                <tr><th>Кафедра</th>${items.map((p) => `<td>${getDeptName(p.dept)}</td>`).join("")}</tr>
+                <tr><th>Бюджет</th>${items.map((p) => `<td>${getProgramKpi(p).budget}</td>`).join("")}</tr>
+                <tr><th>Платное</th>${items.map((p) => `<td>${getProgramKpi(p).paid}</td>`).join("")}</tr>
+                <tr><th>Стоимость</th>${items.map((p) => `<td>${getProgramKpi(p).cost}</td>`).join("")}</tr>
+                <tr><th>Сроки</th>${items.map((p) => `<td>${getShortDuration(p.duration_raw)}</td>`).join("")}</tr>
+                <tr><th>Экзамены</th>${items.map((p) => `<td>${getShortExams(p)}</td>`).join("")}</tr>
+              </tbody>
+            </table>
+          </div>
+        </div>` : `<p style="font-size:13px; color:var(--muted);">Добавьте ещё хотя бы одну программу, чтобы сравнить их в таблице рядом.</p>`;
+
+      document.getElementById("drawerBody").innerHTML = listHtml + compareHtml;
+
       document.querySelectorAll("[data-remove-plan]").forEach((btn) => {
         btn.addEventListener("click", () => {
           togglePlan(btn.getAttribute("data-remove-plan"));
@@ -432,51 +461,53 @@
     document.getElementById("drawerBackdrop").hidden = false;
   }
 
-  function setStep(stepNum) {
-    state.step = stepNum;
-    document.querySelectorAll(".wizard-pane").forEach((pane) => {
-      pane.hidden = Number(pane.getAttribute("data-step")) !== stepNum;
-    });
-    document.querySelectorAll("[data-step-btn]").forEach((btn) => {
-      const n = Number(btn.getAttribute("data-step-btn"));
-      btn.classList.toggle("is-active", n === stepNum);
-      btn.classList.toggle("is-done", n < stepNum);
-    });
+  function renderCalendar() {
+    const calEl = document.getElementById("calendarPanel");
+    const block = (DATA.calendar || {})[state.calLevel];
+    if (!block) return;
+    calEl.innerHTML = `
+      ${block.reference_note ? `<p style="margin:0 0 14px; color:var(--muted); font-size:13.5px;">${block.reference_note}</p>` : ""}
+      <div class="info-grid">
+        ${(block.stages || []).map((s) => `
+          <div class="info-card">
+            <span class="level-badge" style="margin-bottom:8px; display:inline-block;">${s.num} · ${s.dates}</span>
+            <h3>${s.title}</h3>
+            <p>${s.detail || ""}</p>
+          </div>`).join("")}
+      </div>`;
   }
 
-  function renderInfoPanels() {
-    const calEl = document.getElementById("calendarPanel");
-    const calData = DATA.calendar || {};
-    const calKeys = ["spo", "bak", "mag", "asp"].filter((k) => calData[k]);
-    calEl.innerHTML = calKeys.map((k) => {
-      const block = calData[k];
-      return `
-        <div style="margin-bottom:24px;">
-          <h3 style="margin:0 0 6px;">${block.title}</h3>
-          ${block.reference_note ? `<p style="margin:0 0 12px; color:var(--muted); font-size:13.5px;">${block.reference_note}</p>` : ""}
-          <div class="info-grid">
-            ${(block.stages || []).map((s) => `
-              <div class="info-card">
-                <span class="level-badge" style="margin-bottom:8px; display:inline-block;">${s.num} · ${s.dates}</span>
-                <h3>${s.title}</h3>
-                <p>${s.detail || ""}</p>
-              </div>`).join("")}
-          </div>
-        </div>`;
-    }).join("");
-
+  function renderDepartmentsAndFaq() {
     const depts = document.getElementById("departmentsPanel");
-    depts.innerHTML = `<div class="info-grid">${(DATA.departments || []).map((d) => `
-      <div class="info-card">
-        <span class="dept-pill ${deptClass(d.id)}" style="margin-bottom:8px; display:inline-block;">${d.short || d.id}</span>
-        <h3>${d.name}</h3>
-        <p style="margin-bottom:8px;">${d.summary || ""}</p>
-        <p style="font-size:13px; color:var(--muted); margin:0;">
-          <strong>Зав. кафедрой:</strong> ${d.head || "—"}<br>
-          <strong>Адрес:</strong> ${d.address || "—"}<br>
-          <strong>Тел.:</strong> ${d.phone || "—"} · ${d.email || ""}
-        </p>
-      </div>`).join("")}</div>`;
+    depts.innerHTML = `<div class="dept-grid">${(DATA.departments || []).map((d) => {
+      const st = STICKERS["dept_" + d.id] || "";
+      return `
+        <div class="dept-card">
+          <div>
+            <span class="dept-pill ${deptClass(d.id)}" style="margin-bottom:8px; display:inline-block;">${d.short || d.id}</span>
+            <h3 style="margin:0 0 6px; font-size:17px;">${d.name}</h3>
+            <p style="margin:0 0 10px; font-size:13.5px; color:var(--muted);">${d.summary || ""}</p>
+            <p style="margin:0 0 12px; font-size:13px; color:var(--muted);">
+              <strong>Зав. кафедрой:</strong> ${d.head || "—"}<br>
+              <strong>Адрес:</strong> ${d.address || "—"}<br>
+              <strong>Тел.:</strong> ${d.phone || "—"} · ${d.email || ""}
+            </p>
+            <button class="btn btn-secondary" type="button" data-filter-dept="${d.id}" style="padding:7px 14px; font-size:13px;">
+              Программы кафедры →
+            </button>
+          </div>
+          ${st ? `<img class="dept-card-sticker" src="${st}" alt="${d.short}" />` : ""}
+        </div>`;
+    }).join("")}</div>`;
+
+    depts.querySelectorAll("[data-filter-dept]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.dept = btn.getAttribute("data-filter-dept");
+        document.querySelectorAll("[data-dept]").forEach((b) => b.classList.toggle("is-active", b.getAttribute("data-dept") === state.dept));
+        renderPrograms();
+        document.getElementById("catalog").scrollIntoView({ behavior: "smooth" });
+      });
+    });
 
     const faq = document.getElementById("faqPanel");
     faq.innerHTML = `<div class="faq-list">${(DATA.faq || []).map((f) => `
@@ -486,42 +517,35 @@
       </details>`).join("")}</div>`;
   }
 
+  function applyStickers() {
+    const heroImg = document.getElementById("stickerHero");
+    if (heroImg && STICKERS.hero) heroImg.src = STICKERS.hero;
+    const calImg = document.getElementById("stickerCalendar");
+    if (calImg && STICKERS.calendar) calImg.src = STICKERS.calendar;
+    const faqImg = document.getElementById("stickerFaq");
+    if (faqImg && STICKERS.faq) faqImg.src = STICKERS.faq;
+  }
+
   function init() {
+    applyStickers();
     updatePlanBadge();
 
-    const deptSelect = document.getElementById("deptSelect");
+    // Populate department filter chips
+    const deptChips = document.getElementById("deptChips");
     (DATA.departments || []).forEach((d) => {
-      const opt = document.createElement("option");
-      opt.value = d.id;
-      opt.textContent = d.short || d.name;
-      deptSelect.appendChild(opt);
-    });
-
-    document.querySelectorAll("[data-step-btn]").forEach((btn) => {
-      btn.addEventListener("click", () => setStep(Number(btn.getAttribute("data-step-btn"))));
-    });
-    document.querySelectorAll("[data-prev]").forEach((btn) => {
-      btn.addEventListener("click", () => setStep(Number(btn.getAttribute("data-prev"))));
-    });
-    document.querySelectorAll("[data-next]").forEach((btn) => {
-      btn.addEventListener("click", () => setStep(Number(btn.getAttribute("data-next"))));
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "chip-btn";
+      btn.setAttribute("data-dept", d.id);
+      btn.textContent = d.short || d.name;
+      deptChips.appendChild(btn);
     });
 
     document.querySelectorAll("[data-situation]").forEach((btn) => {
       btn.addEventListener("click", () => {
         state.situation = btn.getAttribute("data-situation");
-        document.querySelectorAll("[data-situation]").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+        document.querySelectorAll("[data-situation]").forEach((b) => b.classList.toggle("is-active", b === btn));
         renderPrograms();
-        setStep(2);
-      });
-    });
-
-    document.querySelectorAll("[data-sphere]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        state.sphere = btn.getAttribute("data-sphere");
-        document.querySelectorAll("[data-sphere]").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
-        renderPrograms();
-        setStep(3);
       });
     });
 
@@ -535,38 +559,43 @@
       });
     });
 
-    document.getElementById("finishWizardBtn").addEventListener("click", () => {
-      document.getElementById("catalog").scrollIntoView({ behavior: "smooth" });
+    deptChips.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-dept]");
+      if (!btn) return;
+      state.dept = btn.getAttribute("data-dept");
+      deptChips.querySelectorAll("[data-dept]").forEach((b) => b.classList.toggle("is-active", b === btn));
+      renderPrograms();
     });
-    document.getElementById("skipWizardBtn").addEventListener("click", () => {
-      resetAllFilters();
-      document.getElementById("catalog").scrollIntoView({ behavior: "smooth" });
+
+    document.getElementById("budgetOnlyBtn").addEventListener("click", (e) => {
+      state.budgetOnly = !state.budgetOnly;
+      e.currentTarget.setAttribute("aria-pressed", String(state.budgetOnly));
+      renderPrograms();
+    });
+
+    document.getElementById("fullTimeOnlyBtn").addEventListener("click", (e) => {
+      state.fullTimeOnly = !state.fullTimeOnly;
+      e.currentTarget.setAttribute("aria-pressed", String(state.fullTimeOnly));
+      renderPrograms();
     });
 
     document.getElementById("searchInput").addEventListener("input", (e) => {
       state.search = e.target.value;
       renderPrograms();
     });
-    document.getElementById("levelSelect").addEventListener("change", (e) => {
-      state.level = e.target.value;
-      renderPrograms();
-    });
-    deptSelect.addEventListener("change", (e) => {
-      state.dept = e.target.value;
-      renderPrograms();
-    });
 
-    document.querySelectorAll("[data-tab]").forEach((btn) => {
+    document.getElementById("resetAllBtn").addEventListener("click", resetAllFilters);
+
+    document.querySelectorAll("[data-cal]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        const tab = btn.getAttribute("data-tab");
-        document.querySelectorAll("[data-tab]").forEach((b) => b.setAttribute("aria-selected", String(b === btn)));
-        document.querySelectorAll("[data-panel]").forEach((p) => {
-          p.hidden = p.getAttribute("data-panel") !== tab;
-        });
+        state.calLevel = btn.getAttribute("data-cal");
+        document.querySelectorAll("[data-cal]").forEach((b) => b.classList.toggle("is-active", b === btn));
+        renderCalendar();
       });
     });
 
     document.getElementById("openPlanBtn").addEventListener("click", openPlanDrawer);
+    document.getElementById("openCompareBtn").addEventListener("click", openPlanDrawer);
     document.getElementById("drawerCloseBtn").addEventListener("click", () => {
       document.getElementById("drawerBackdrop").hidden = true;
     });
@@ -575,7 +604,8 @@
     });
 
     renderPrograms();
-    renderInfoPanels();
+    renderCalendar();
+    renderDepartmentsAndFaq();
   }
 
   document.addEventListener("DOMContentLoaded", init);
