@@ -635,7 +635,11 @@
       heroBg.style.backgroundImage = `url("${STICKERS.hero_bg}")`;
     }
     const map = [
-      ["stickerHero", "hero"],
+      ["castSk", "dept_sk"],
+      ["castPhil", "dept_phil"],
+      ["castBid", "dept_bid"],
+      ["castPed", "dept_ped"],
+      ["castHum", "dept_hum"],
       ["stickerCalendar", "calendar"],
       ["imgCoursesIco", "ico_courses"],
       ["imgDocsIco", "ico_docs"],
@@ -788,12 +792,16 @@
 
     const mm = gsap.matchMedia();
     mm.add("(prefers-reduced-motion: no-preference)", () => {
-      // 1. Плавный быстрый вход Hero без замирания прозрачности
+      // 1. Плавный быстрый вход Hero + поочерёдное появление маскотов в группе
       const tl = gsap.timeline({ defaults: { ease: "power2.out", clearProps: "opacity,transform" } });
       tl.fromTo(".hero-copy h1", { y: 10, opacity: 0.2 }, { y: 0, opacity: 1, duration: 0.35 })
         .fromTo(".hero-lead", { y: 8, opacity: 0.3 }, { y: 0, opacity: 1, duration: 0.3 }, "-=0.2")
-        .fromTo(".hero-card-finder", { y: 12, opacity: 0.3 }, { y: 0, opacity: 1, duration: 0.36 }, "-=0.2")
-        .fromTo(".hero-mascots-img", { scale: 0.98, opacity: 0.4 }, { scale: 1, opacity: 1, duration: 0.42 }, "-=0.3");
+        .fromTo(".hero-cast-item",
+          { y: 18, scale: 0.92, opacity: 0 },
+          { y: 0, scale: 1, opacity: 1, duration: 0.45, stagger: 0.08, ease: "back.out(1.4)" },
+          "-=0.28"
+        )
+        .fromTo(".hero-card-finder", { y: 12, opacity: 0.3 }, { y: 0, opacity: 1, duration: 0.36 }, "-=0.35");
 
       // 2. Плавное появление карточек кафедр и секции О факультете при скролле
       if (window.ScrollTrigger) {
