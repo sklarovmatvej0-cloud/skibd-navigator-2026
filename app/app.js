@@ -798,7 +798,7 @@
         .fromTo(".hero-lead", { y: 8, opacity: 0.3 }, { y: 0, opacity: 1, duration: 0.3 }, "-=0.2")
         .fromTo(".hero-cast-item",
           { y: 18, scale: 0.92, opacity: 0 },
-          { y: 0, scale: 1, opacity: 1, duration: 0.45, stagger: 0.08, ease: "back.out(1.4)" },
+          { y: 0, scale: 1, opacity: 1, duration: 0.45, stagger: 0.08, ease: "back.out(1.4)", clearProps: "transform" },
           "-=0.28"
         )
         .fromTo(".hero-card-finder", { y: 12, opacity: 0.3 }, { y: 0, opacity: 1, duration: 0.36 }, "-=0.35");
