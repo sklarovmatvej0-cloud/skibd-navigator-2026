@@ -758,6 +758,78 @@
     renderCalendar();
     renderDepartmentsAndFaq();
     initHeroFinder();
+    initAnimations();
+  }
+
+  function initAnimations() {
+    if (typeof window.gsap === "undefined") return;
+    const gsap = window.gsap;
+    if (window.ScrollTrigger) gsap.registerPlugin(window.ScrollTrigger);
+
+    const mm = gsap.matchMedia();
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
+      // 1. Вход Hero
+      const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
+      tl.from(".hero-kicker-pill", { y: 14, opacity: 0, duration: 0.45 })
+        .from(".hero-copy h1", { y: 20, opacity: 0, duration: 0.55 }, "-=0.25")
+        .from(".hero-lead", { y: 16, opacity: 0, duration: 0.45 }, "-=0.3")
+        .from(".hero-finder-box", { y: 18, opacity: 0, duration: 0.5 }, "-=0.28")
+        .from(".hero-mascots-img", { scale: 0.9, y: 24, opacity: 0, duration: 0.7, ease: "back.out(1.35)" }, "-=0.45")
+        .from(".hero-speech-bubble", { y: 12, scale: 0.94, opacity: 0, duration: 0.4 }, "-=0.35")
+        .from(".hero-stats-in > span", { y: 10, opacity: 0, duration: 0.35, stagger: 0.04 }, "-=0.25");
+
+      // 2. Постоянное мягкое парение команды маскотов + лёгкий параллакс мышью
+      gsap.to(".hero-mascots-img", {
+        y: -8,
+        duration: 2.6,
+        repeat: -1,
+        yoyo: true,
+        ease: "sine.inOut",
+        delay: 0.8
+      });
+
+      const heroEl = document.querySelector(".band-hero");
+      const mascotStage = document.querySelector(".hero-mascots-stage");
+      if (heroEl && mascotStage) {
+        heroEl.addEventListener("mousemove", (e) => {
+          const rect = heroEl.getBoundingClientRect();
+          const dx = (e.clientX - rect.left) / rect.width - 0.5;
+          const dy = (e.clientY - rect.top) / rect.height - 0.5;
+          gsap.to(mascotStage, { x: dx * 14, y: dy * 8, duration: 0.6, ease: "power2.out" });
+        });
+        heroEl.addEventListener("mouseleave", () => {
+          gsap.to(mascotStage, { x: 0, y: 0, duration: 0.7, ease: "power2.out" });
+        });
+      }
+
+      // 3. Появление 5 карточек хранителей и секции О факультете при скролле
+      if (window.ScrollTrigger) {
+        gsap.from(".keeper-card", {
+          scrollTrigger: { trigger: ".keepers-grid", start: "top 86%", once: true },
+          y: 26,
+          opacity: 0,
+          duration: 0.55,
+          stagger: 0.07,
+          ease: "power3.out",
+          clearProps: "transform"
+        });
+        gsap.from(".quick-nav-strip", {
+          scrollTrigger: { trigger: ".quick-nav-strip", start: "top 92%", once: true },
+          y: 16,
+          opacity: 0,
+          duration: 0.45,
+          ease: "power2.out"
+        });
+        gsap.from(".about-story-sketch, .num-row", {
+          scrollTrigger: { trigger: ".about-split", start: "top 86%", once: true },
+          y: 20,
+          opacity: 0,
+          duration: 0.5,
+          stagger: 0.07,
+          ease: "power2.out"
+        });
+      }
+    });
   }
 
   function applyQuickFilter({ q, situation, ege }) {
