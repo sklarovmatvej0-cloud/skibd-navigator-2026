@@ -288,6 +288,17 @@
     box.innerHTML = tags.map((t) => `<span class="filter-tag">${t}</span>`).join("");
   }
 
+  function updateEgeBadge() {
+    const badge = document.getElementById("egeCountBadge");
+    if (!badge) return;
+    if (state.ege.size > 0) {
+      badge.textContent = String(state.ege.size);
+      badge.hidden = false;
+    } else {
+      badge.hidden = true;
+    }
+  }
+
   function resetAllFilters() {
     state.situation = "all";
     state.ege.clear();
@@ -296,9 +307,14 @@
     state.fullTimeOnly = false;
     state.search = "";
     document.getElementById("searchInput").value = "";
+    const deptSel = document.getElementById("deptSelect");
+    if (deptSel) deptSel.value = "all";
     document.querySelectorAll("[data-situation]").forEach((b) => b.classList.toggle("is-active", b.getAttribute("data-situation") === "all"));
-    document.querySelectorAll("[data-dept]").forEach((b) => b.classList.toggle("is-active", b.getAttribute("data-dept") === "all"));
-    document.querySelectorAll("[data-ege]").forEach((b) => b.setAttribute("aria-pressed", "false"));
+    document.querySelectorAll("[data-ege]").forEach((b) => {
+      b.classList.remove("is-active");
+      b.setAttribute("aria-pressed", "false");
+    });
+    updateEgeBadge();
     document.getElementById("budgetOnlyBtn").setAttribute("aria-pressed", "false");
     document.getElementById("fullTimeOnlyBtn").setAttribute("aria-pressed", "false");
     renderPrograms();
@@ -565,14 +581,18 @@
   function renderCalendar() {
     const calEl = document.getElementById("calendarPanel");
     const block = (DATA.calendar || {})[state.calLevel];
-    if (!block) return;
+    if (!block || !calEl) return;
     calEl.innerHTML = `
-      ${block.reference_note ? `<p style="margin:0 0 14px; color:var(--muted); font-size:13.5px;">${block.reference_note}</p>` : ""}
-      <div class="timeline">
+      ${block.reference_note ? `<p class="cal-note">${block.reference_note}</p>` : ""}
+      <div class="cal-timeline">
         ${(block.stages || []).map((s) => `
-          <div class="timeline-row">
-            <div class="timeline-date"><span>${s.num}</span>${s.dates}</div>
-            <div class="timeline-body">
+          <div class="cal-item">
+            <div class="cal-date-box">
+              <span class="cal-stage-label">Этап ${s.num}</span>
+              <strong class="cal-date-text">${s.dates}</strong>
+            </div>
+            <div class="cal-rail" aria-hidden="true"><span class="cal-dot"></span></div>
+            <div class="cal-event-card">
               <h4>${s.title}</h4>
               <p>${s.detail || ""}</p>
             </div>
@@ -609,7 +629,8 @@
     depts.querySelectorAll("[data-filter-dept]").forEach((btn) => {
       btn.addEventListener("click", () => {
         state.dept = btn.getAttribute("data-filter-dept");
-        document.querySelectorAll("[data-dept]").forEach((b) => b.classList.toggle("is-active", b.getAttribute("data-dept") === state.dept));
+        const deptSel = document.getElementById("deptSelect");
+        if (deptSel) deptSel.value = state.dept;
         renderPrograms();
         setView("programs");
       });
@@ -639,7 +660,7 @@
     document.querySelectorAll(".nav-pill[data-view-btn]").forEach((btn) => {
       btn.classList.toggle("is-active", btn.getAttribute("data-view-btn") === viewName);
     });
-    window.scrollTo({ top: 0, behavior: "auto" });
+    window.scrollTo({ top: 0, behavior: "instant" });
   }
 
   function init() {
@@ -666,16 +687,20 @@
       });
     });
 
-    // Populate department filter chips
-    const deptChips = document.getElementById("deptChips");
-    (DATA.departments || []).forEach((d) => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "chip-btn";
-      btn.setAttribute("data-dept", d.id);
-      btn.textContent = d.short || d.name;
-      deptChips.appendChild(btn);
-    });
+    // Populate department select
+    const deptSelect = document.getElementById("deptSelect");
+    if (deptSelect) {
+      (DATA.departments || []).forEach((d) => {
+        const opt = document.createElement("option");
+        opt.value = d.id;
+        opt.textContent = d.short ? `${d.short} — ${d.name}` : d.name;
+        deptSelect.appendChild(opt);
+      });
+      deptSelect.addEventListener("change", (e) => {
+        state.dept = e.target.value;
+        renderPrograms();
+      });
+    }
 
     document.querySelectorAll("[data-situation]").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -690,17 +715,18 @@
         const subj = btn.getAttribute("data-ege");
         if (state.ege.has(subj)) state.ege.delete(subj);
         else state.ege.add(subj);
-        btn.setAttribute("aria-pressed", String(state.ege.has(subj)));
+        const active = state.ege.has(subj);
+        btn.classList.toggle("is-active", active);
+        btn.setAttribute("aria-pressed", String(active));
+        updateEgeBadge();
         renderPrograms();
       });
     });
 
-    deptChips.addEventListener("click", (e) => {
-      const btn = e.target.closest("[data-dept]");
-      if (!btn) return;
-      state.dept = btn.getAttribute("data-dept");
-      deptChips.querySelectorAll("[data-dept]").forEach((b) => b.classList.toggle("is-active", b === btn));
-      renderPrograms();
+    // Close ЕГЭ popover when clicking outside
+    document.addEventListener("click", (e) => {
+      const dd = document.getElementById("egeDropdown");
+      if (dd && dd.open && !dd.contains(e.target)) dd.open = false;
     });
 
     document.getElementById("budgetOnlyBtn").addEventListener("click", (e) => {
@@ -808,9 +834,9 @@
 
   function applyQuickFilter({ q, situation, ege }) {
     if (typeof q === "string") {
-      state.q = q.trim();
+      state.search = q.trim();
       const si = document.getElementById("searchInput");
-      if (si) si.value = state.q;
+      if (si) si.value = state.search;
     }
     if (situation) {
       state.situation = situation;
@@ -826,6 +852,7 @@
         b.classList.toggle("is-active", active);
         b.setAttribute("aria-pressed", active ? "true" : "false");
       });
+      updateEgeBadge();
     }
     renderPrograms();
     setView("programs");
@@ -930,10 +957,10 @@
       });
     });
 
-    // Apply methods (Gosuslugi featured)
+    // Apply methods (Vertical featured cards alongside documents)
     const applyEl = document.getElementById("applyMethodsPanel");
     if (applyEl && portal.apply_methods) {
-      applyEl.innerHTML = `<div class="info-grid">${portal.apply_methods.map((a, idx) => `
+      applyEl.innerHTML = `<div class="apply-list">${portal.apply_methods.map((a, idx) => `
         <div class="${idx === 0 ? "apply-card-featured" : "info-card"}">
           <span class="level-badge" style="margin-bottom:8px; display:inline-block;">${a.badge}</span>
           <h3>${a.title}</h3>

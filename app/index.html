@@ -162,37 +162,40 @@
           <div>
             <p class="eyebrow">Образовательные программы</p>
             <h2>Подбор и каталог программ <span id="resultsCount"></span></h2>
-            <p>Отметьте траекторию, предметы ЕГЭ или кафедру — список обновится мгновенно. Нажмите на карточку для подробностей.</p>
+            <p>Выберите вашу траекторию, уточните кафедру или предметы ЕГЭ — и нажмите на карточку программы для подробностей.</p>
           </div>
           <button class="btn btn-secondary" type="button" id="openCompareBtn" hidden>Сравнить выбранное</button>
         </div>
 
         <div class="finder-card" id="finder">
-          <div class="finder-top">
-            <div class="finder-search-wrap">
-              <input class="search-input" type="search" id="searchInput" placeholder="Поиск по названию, коду (например, 51.03.03) или профессии..." aria-label="Поиск программ" />
-            </div>
-            <div class="finder-meta">
-              <span class="finder-count" id="finderCount">Показано: 20 из 20</span>
-              <button class="wizard-skip" type="button" id="resetAllBtn">Сбросить фильтры</button>
+          <!-- Главный понятный переключатель траектории -->
+          <div class="finder-stage-bar">
+            <span class="finder-stage-label">Кто вы:</span>
+            <div class="seg-tabs finder-seg-tabs" id="situationChips">
+              <button class="seg-btn is-active" type="button" data-situation="all">Все траектории</button>
+              <button class="seg-btn" type="button" data-situation="nine">После 9 класса (СПО)</button>
+              <button class="seg-btn" type="button" data-situation="eleven">После 11 класса</button>
+              <button class="seg-btn" type="button" data-situation="college">После колледжа</button>
+              <button class="seg-btn" type="button" data-situation="higher">Магистратура / Асп.</button>
             </div>
           </div>
 
-          <div class="filter-rows">
-            <div class="filter-row">
-              <span class="filter-label">Кто вы:</span>
-              <div class="chip-group" id="situationChips">
-                <button class="chip-btn is-active" type="button" data-situation="all">Все траектории</button>
-                <button class="chip-btn" type="button" data-situation="nine">После 9 класса (СПО)</button>
-                <button class="chip-btn" type="button" data-situation="eleven">После 11 класса</button>
-                <button class="chip-btn" type="button" data-situation="college">После колледжа</button>
-                <button class="chip-btn" type="button" data-situation="higher">Высшее (Маг / Асп)</button>
-              </div>
+          <!-- Компактная строка поиска и уточнений без кучи одинаковых овалов -->
+          <div class="finder-controls-row">
+            <div class="finder-search-wrap">
+              <input class="search-input" type="search" id="searchInput" placeholder="Поиск по названию, коду (51.03.03) или профессии..." aria-label="Поиск программ" />
             </div>
 
-            <div class="filter-row">
-              <span class="filter-label">ЕГЭ:</span>
-              <div class="chip-group" id="egeChips">
+            <select class="finder-select" id="deptSelect" aria-label="Выбор кафедры">
+              <option value="all">Все 5 кафедр</option>
+            </select>
+
+            <details class="ege-dropdown" id="egeDropdown">
+              <summary class="ege-summary">
+                <span>Предметы ЕГЭ</span>
+                <span class="ege-badge" id="egeCountBadge" hidden>0</span>
+              </summary>
+              <div class="ege-popover" id="egeChips">
                 <button class="chip-btn" type="button" data-ege="Русский язык" aria-pressed="false">Русский язык</button>
                 <button class="chip-btn" type="button" data-ege="Обществознание" aria-pressed="false">Обществознание</button>
                 <button class="chip-btn" type="button" data-ege="Литература" aria-pressed="false">Литература</button>
@@ -201,85 +204,101 @@
                 <button class="chip-btn" type="button" data-ege="Биология" aria-pressed="false">Биология</button>
                 <button class="chip-btn" type="button" data-ege="География" aria-pressed="false">География</button>
               </div>
-            </div>
+            </details>
 
-            <div class="filter-row">
-              <span class="filter-label">Кафедра и формат:</span>
-              <div class="chip-group" id="deptChips">
-                <button class="chip-btn is-active" type="button" data-dept="all">Все кафедры</button>
-              </div>
-              <div class="chip-group" style="margin-left:auto;">
-                <button class="chip-btn" type="button" id="budgetOnlyBtn" aria-pressed="false">Есть бюджет</button>
-                <button class="chip-btn" type="button" id="fullTimeOnlyBtn" aria-pressed="false">Очная форма</button>
-              </div>
-            </div>
+            <button class="toggle-pill" type="button" id="budgetOnlyBtn" aria-pressed="false">Есть бюджет</button>
+            <button class="toggle-pill" type="button" id="fullTimeOnlyBtn" aria-pressed="false">Очная форма</button>
           </div>
 
-          <div class="active-filters" id="activeFilters" hidden></div>
+          <div class="finder-bottom-bar">
+            <span class="finder-count" id="finderCount">Показано: 20 из 20</span>
+            <div class="active-filters" id="activeFilters" hidden></div>
+            <button class="wizard-skip" type="button" id="resetAllBtn">Сбросить фильтры</button>
+          </div>
         </div>
 
-        <div class="programs-grid" id="programsGrid" style="margin-top:20px;"></div>
+        <div class="programs-grid" id="programsGrid" style="margin-top:22px;"></div>
       </div>
     </section>
 
-    <!-- ══ ЭКРАН 3: ПОСТУПЛЕНИЕ (ШАГИ, ЦЕЛЕВОЕ, ОВЗ, ДОКУМЕНТЫ, КАЛЕНДАРЬ) ═ -->
+    <!-- ══ ЭКРАН 3: ПОСТУПЛЕНИЕ (4 РАЗНЫХ ВИЗУАЛЬНЫХ ФОРМАТА) ═══════════════ -->
     <section class="view-pane" data-view="admission" hidden>
       <div class="wrap">
         <div class="section-head">
           <div>
             <p class="eyebrow">Порядок приёма 2026/27</p>
             <h2>Всё для поступления</h2>
-            <p>Переключайте внутренние разделы ниже, чтобы посмотреть маршрут, документы, подачу через Госуслуги, достижения или календарь дат.</p>
+            <p>Понятный маршрут по шагам, список документов с подачей онлайн, визуальный календарь дат и дополнительные баллы.</p>
           </div>
         </div>
 
         <div class="sub-tabs" id="admSubTabs">
-          <button class="sub-tab is-active" type="button" data-adm-sub="route">5 шагов, целевое и ОВЗ</button>
-          <button class="sub-tab" type="button" data-adm-sub="docs">Документы и подача заявления</button>
-          <button class="sub-tab" type="button" data-adm-sub="calendar">Календарь дат</button>
-          <button class="sub-tab" type="button" data-adm-sub="achievements">Индивидуальные достижения</button>
+          <button class="sub-tab is-active" type="button" data-adm-sub="route">1. Маршрут по шагам</button>
+          <button class="sub-tab" type="button" data-adm-sub="docs">2. Документы и подача</button>
+          <button class="sub-tab" type="button" data-adm-sub="calendar">3. Календарь приёма</button>
+          <button class="sub-tab" type="button" data-adm-sub="achievements">4. Достижения (+баллы)</button>
         </div>
 
-        <!-- Подвкладка 1: Маршрут + Целевое + ОВЗ -->
+        <!-- Подвкладка 1: Дорожная карта 5 шагов + Отдельно Особые условия -->
         <div class="adm-subpane" data-adm-subpane="route">
-          <div class="chip-group" id="routeTabs" style="margin-bottom:16px;">
-            <button class="chip-btn is-active" type="button" data-route="nine">После 9 класса</button>
-            <button class="chip-btn" type="button" data-route="eleven">После 11 класса</button>
-            <button class="chip-btn" type="button" data-route="college">После колледжа</button>
-            <button class="chip-btn" type="button" data-route="higher">Магистратура / аспирантура</button>
-          </div>
-          <div id="routePanel"></div>
-          <div id="specialConditionsPanel" style="margin-top:22px;"></div>
-        </div>
-
-        <!-- Подвкладка 2: Документы и Подача -->
-        <div class="adm-subpane" data-adm-subpane="docs" hidden>
-          <div class="doc-tabs-panel">
-            <h3 style="margin:0 0 12px; font-size:17px;">Документы для поступления</h3>
-            <div class="chip-group" id="docTabs" style="margin-bottom:14px;">
-              <button class="chip-btn is-active" type="button" data-doc="0">СПО</button>
-              <button class="chip-btn" type="button" data-doc="1">Бакалавриат</button>
-              <button class="chip-btn" type="button" data-doc="2">Магистратура</button>
-              <button class="chip-btn" type="button" data-doc="3">Аспирантура</button>
-            </div>
-            <div id="documentsPanel"></div>
-          </div>
-          <h3 class="sub-heading">Способы подачи заявления</h3>
-          <div id="applyMethodsPanel"></div>
-        </div>
-
-        <!-- Подвкладка 3: Календарь -->
-        <div class="adm-subpane" data-adm-subpane="calendar" hidden>
-          <div class="section-banner" style="margin-bottom:18px;">
-            <div>
-              <div class="chip-group" id="calTabs">
-                <button class="chip-btn is-active" type="button" data-cal="bak">Бакалавриат</button>
-                <button class="chip-btn" type="button" data-cal="spo">Колледж (СПО)</button>
-                <button class="chip-btn" type="button" data-cal="mag">Магистратура</button>
-                <button class="chip-btn" type="button" data-cal="asp">Аспирантура</button>
+          <div class="adm-panel-box">
+            <div class="adm-panel-head">
+              <div>
+                <h3 class="adm-block-title">Пять шагов к зачислению</h3>
+                <p class="adm-block-sub">Выберите вашу ситуацию, чтобы увидеть точный порядок действий:</p>
+              </div>
+              <div class="seg-tabs" id="routeTabs">
+                <button class="seg-btn is-active" type="button" data-route="nine">После 9 класса</button>
+                <button class="seg-btn" type="button" data-route="eleven">После 11 класса</button>
+                <button class="seg-btn" type="button" data-route="college">После колледжа</button>
+                <button class="seg-btn" type="button" data-route="higher">Маг / Асп</button>
               </div>
             </div>
-            <img class="section-sticker" id="stickerCalendar" alt="Напоминаю о сроках" />
+            <div id="routePanel"></div>
+          </div>
+
+          <div class="adm-special-section">
+            <h3 class="sub-heading">Особые условия: целевое обучение и квоты (ОВЗ)</h3>
+            <div id="specialConditionsPanel"></div>
+          </div>
+        </div>
+
+        <!-- Подвкладка 2: Сплит Документы слева + Способы подачи справа -->
+        <div class="adm-subpane" data-adm-subpane="docs" hidden>
+          <div class="docs-apply-split">
+            <div class="doc-tabs-panel">
+              <div class="adm-panel-head" style="margin-bottom:14px;">
+                <h3 class="adm-block-title">Пакет документов</h3>
+                <div class="seg-tabs" id="docTabs">
+                  <button class="seg-btn is-active" type="button" data-doc="0">СПО</button>
+                  <button class="seg-btn" type="button" data-doc="1">Бакалавриат</button>
+                  <button class="seg-btn" type="button" data-doc="2">Магистратура</button>
+                  <button class="seg-btn" type="button" data-doc="3">Аспирантура</button>
+                </div>
+              </div>
+              <div id="documentsPanel"></div>
+            </div>
+
+            <div class="apply-col">
+              <h3 class="adm-block-title" style="margin-bottom:12px;">Как подать заявление</h3>
+              <div id="applyMethodsPanel"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Подвкладка 3: Визуальный календарь -->
+        <div class="adm-subpane" data-adm-subpane="calendar" hidden>
+          <div class="cal-header-bar">
+            <div>
+              <h3 class="adm-block-title" style="margin-bottom:4px;">Визуальный календарь приёмной кампании</h3>
+              <p class="adm-block-sub" style="margin:0;">Ключевые даты приёма, экзаменов, согласий и зачисления от июня до сентября</p>
+            </div>
+            <div class="seg-tabs" id="calTabs">
+              <button class="seg-btn is-active" type="button" data-cal="bak">Бакалавриат</button>
+              <button class="seg-btn" type="button" data-cal="spo">Колледж (СПО)</button>
+              <button class="seg-btn" type="button" data-cal="mag">Магистратура</button>
+              <button class="seg-btn" type="button" data-cal="asp">Аспирантура</button>
+            </div>
           </div>
           <div id="calendarPanel"></div>
         </div>
@@ -291,22 +310,34 @@
       </div>
     </section>
 
-    <!-- ══ ЭКРАН 4: ПОДГОТОВКА И КАМПУС ══════════════════════════════════════ -->
+    <!-- ══ ЭКРАН 4: ПОДГОТОВКА И КАМПУС (ДВЕ РАЗНЫЕ ВИЗУАЛЬНЫЕ ЗОНЫ) ════════ -->
     <section class="view-pane" data-view="campus" hidden>
       <div class="wrap">
         <div class="section-head">
           <div>
             <p class="eyebrow">До поступления и во время учёбы</p>
-            <h2>Подготовка, общежитие и поддержка</h2>
-            <p>Подготовительные курсы, Дни открытых дверей, проект «Студент на один день», общежития, стипендии и образовательный кредит 3%.</p>
+            <h2>Подготовка и жизнь на факультете</h2>
+            <p>Две разные темы: как подготовиться к поступлению заранее и какая поддержка ждёт вас уже в статусе студента БГИИК.</p>
           </div>
         </div>
 
-        <h3 class="sub-heading" style="margin-top:0;">Подготовиться к поступлению</h3>
-        <div id="preparePanel"></div>
+        <!-- Зона 1: До поступления (тёплый акцент) -->
+        <div class="campus-zone campus-zone-prep">
+          <div class="campus-zone-head">
+            <span class="zone-pill zone-pill-amber">До поступления</span>
+            <h3>Курсы, Дни открытых дверей и знакомство с факультетом</h3>
+          </div>
+          <div id="preparePanel"></div>
+        </div>
 
-        <h3 class="sub-heading">Проживание и студенческие возможности</h3>
-        <div id="supportPanel"></div>
+        <!-- Зона 2: Во время учёбы (спокойный мятно-небесный блок) -->
+        <div class="campus-zone campus-zone-life">
+          <div class="campus-zone-head">
+            <span class="zone-pill zone-pill-mint">Студенческая жизнь</span>
+            <h3>Общежитие, стипендии и образовательный кредит</h3>
+          </div>
+          <div id="supportPanel"></div>
+        </div>
       </div>
     </section>
 
