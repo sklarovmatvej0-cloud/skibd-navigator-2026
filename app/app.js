@@ -232,11 +232,11 @@
             <h3 class="prog-title">${cardHeadline}</h3>
           </div>
 
-          <div class="kpi-row">
-            <div class="kpi-tile"><small>Бюджет</small><b>${kpi.budget}</b></div>
-            <div class="kpi-tile"><small>Платное</small><b>${kpi.paid}</b></div>
-            <div class="kpi-tile"><small>Стоимость</small><b>${kpi.cost}</b></div>
-            <div class="kpi-tile"><small>Срок</small><b>${getShortDuration(p.duration_raw)}</b></div>
+          <div class="prog-specs">
+            <div class="spec-cell"><span>Бюджет</span><b>${kpi.budget}</b></div>
+            <div class="spec-cell"><span>Платное</span><b>${kpi.paid}</b></div>
+            <div class="spec-cell"><span>Стоимость</span><b>${kpi.cost}</b></div>
+            <div class="spec-cell"><span>Срок</span><b>${getShortDuration(p.duration_raw)}</b></div>
           </div>
 
           <div class="prog-exams">${getShortExams(p)}</div>
@@ -244,7 +244,7 @@
           <div class="prog-foot">
             <span class="prog-more">Подробнее →</span>
             <button class="save-mini-btn ${saved ? "is-saved" : ""}" type="button" data-save-id="${p.id}">
-              ${saved ? "♥ В плане" : "+ В план"}
+              ${saved ? "✓ В плане" : "+ В план"}
             </button>
           </div>
         </article>`;
@@ -630,13 +630,18 @@
   }
 
   function applyStickers() {
+    const heroBg = document.getElementById("heroBgLayer");
+    if (heroBg && STICKERS.hero_bg) {
+      heroBg.style.backgroundImage = `url("${STICKERS.hero_bg}")`;
+    }
     const map = [
       ["stickerHero", "hero"],
       ["stickerCalendar", "calendar"],
       ["imgCoursesIco", "ico_courses"],
       ["imgDocsIco", "ico_docs"],
       ["imgCampusIco", "ico_campus"],
-      ["imgTargetIco", "ico_target"]
+      ["imgTargetIco", "ico_target"],
+      ["imgAboutArt", "about_art"]
     ];
     map.forEach(([id, key]) => {
       const el = document.getElementById(id);
@@ -783,28 +788,27 @@
 
     const mm = gsap.matchMedia();
     mm.add("(prefers-reduced-motion: no-preference)", () => {
-      // 1. Благородный плавный вход Hero (без дёрганья и качания)
-      const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
-      tl.from(".hero-copy h1", { y: 16, opacity: 0, duration: 0.48 })
-        .from(".hero-lead", { y: 12, opacity: 0, duration: 0.42 }, "-=0.28")
-        .from(".hero-card-finder", { y: 16, opacity: 0, duration: 0.5 }, "-=0.25")
-        .from(".hero-mascots-img", { scale: 0.96, opacity: 0, duration: 0.65, ease: "power2.out" }, "-=0.45")
-        .from(".hero-anchor-links", { y: 8, opacity: 0, duration: 0.35 }, "-=0.3");
+      // 1. Плавный быстрый вход Hero без замирания прозрачности
+      const tl = gsap.timeline({ defaults: { ease: "power2.out", clearProps: "opacity,transform" } });
+      tl.fromTo(".hero-copy h1", { y: 10, opacity: 0.2 }, { y: 0, opacity: 1, duration: 0.35 })
+        .fromTo(".hero-lead", { y: 8, opacity: 0.3 }, { y: 0, opacity: 1, duration: 0.3 }, "-=0.2")
+        .fromTo(".hero-card-finder", { y: 12, opacity: 0.3 }, { y: 0, opacity: 1, duration: 0.36 }, "-=0.2")
+        .fromTo(".hero-mascots-img", { scale: 0.98, opacity: 0.4 }, { scale: 1, opacity: 1, duration: 0.42 }, "-=0.3");
 
       // 2. Плавное появление карточек кафедр и секции О факультете при скролле
       if (window.ScrollTrigger) {
         gsap.fromTo(".keeper-card",
-          { y: 20, opacity: 0 },
-          {
-            y: 0, opacity: 1, duration: 0.55, stagger: 0.07, ease: "power3.out",
-            clearProps: "transform",
-            scrollTrigger: { trigger: ".keepers-grid", start: "top 92%", once: true }
-          }
-        );
-        gsap.fromTo(".about-story-sketch, .fan-card",
           { y: 16, opacity: 0 },
           {
-            y: 0, opacity: 1, duration: 0.5, stagger: 0.06, ease: "power2.out",
+            y: 0, opacity: 1, duration: 0.45, stagger: 0.05, ease: "power2.out",
+            clearProps: "transform",
+            scrollTrigger: { trigger: ".keepers-grid", start: "top 94%", once: true }
+          }
+        );
+        gsap.fromTo(".about-feature-card, .fan-card",
+          { y: 14, opacity: 0 },
+          {
+            y: 0, opacity: 1, duration: 0.45, stagger: 0.05, ease: "power2.out",
             clearProps: "transform",
             scrollTrigger: { trigger: ".about-split", start: "top 94%", once: true }
           }

@@ -42,13 +42,10 @@
   </header>
 
   <main class="portal-main">
-    <!-- ══ ЭКРАН 1: ОБЗОР (КОРАЛЛОВО-ЖЁЛТЫЙ HERO КАК НА РЕФЕРЕНСЕ + СВЕТЛЫЙ UI) ═ -->
+    <!-- ══ ЭКРАН 1: ОБЗОР (СВЕТЛЫЙ АРХИТЕКТУРНЫЙ HERO + NANO BANANA СТЕКЛО) ══ -->
     <section class="view-pane" data-view="overview">
       <div class="band-hero">
-        <!-- Органическая жёлтая волна справа как на макете SKIBD_Refresh -->
-        <svg class="hero-yellow-wave" viewBox="0 0 700 620" fill="none" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M295 48C172 98 64 218 42 364C22 496 112 608 265 620H700V0C562 0 404 3 295 48Z" fill="#F6CA44"/>
-        </svg>
+        <div class="hero-bg-layer" id="heroBgLayer" aria-hidden="true"></div>
 
         <div class="wrap">
           <div class="hero-stage">
@@ -56,12 +53,12 @@
               <h1>Поступай правильно!</h1>
               <p class="hero-lead">Факультет социально-культурной и библиотечно-информационной деятельности БГИИК</p>
 
-              <!-- Белая объёмная карточка быстрого подбора прямо в Hero -->
+              <!-- Белая архитектурная карточка быстрого подбора прямо в Hero -->
               <form class="hero-card-finder" id="heroFinderForm">
                 <div class="hero-card-tabs" role="tablist">
                   <button class="hero-tab is-active" type="button" data-htab="name">По названию</button>
                   <button class="hero-tab" type="button" data-htab="ege">По предметам ЕГЭ</button>
-                  <button class="hero-tab" type="button" data-htab="level">По траектории</button>
+                  <button class="hero-tab" type="button" data-htab="level">По направлению</button>
                 </div>
 
                 <div class="hero-tab-pane" data-hpane="name">
@@ -142,15 +139,20 @@
         </div>
       </div>
 
-      <!-- О факультете (чистый светлый блок без нумерации 01–04) -->
+      <!-- О факультете (светлый стеклянный блок с 3D-иллюстрацией Nano Banana) -->
       <div class="band-surface" id="aboutFacultyAnchor">
         <div class="wrap">
           <div class="about-split" style="margin-top:0;">
-            <div class="about-story-sketch">
-              <span class="eyebrow-pill eyebrow-on-dark">О факультете</span>
-              <h2>Культура, <span>креатив</span> и гуманитарные науки</h2>
-              <p id="aboutLead"></p>
-              <a class="btn btn-marker" href="https://bgiik.ru/103" target="_blank" rel="noopener">Официальные документы БГИИК ↗</a>
+            <div class="about-feature-card">
+              <div class="about-feature-top">
+                <span class="eyebrow-pill">О факультете</span>
+                <h2>Культура, <span>медиа</span> и гуманитарные науки</h2>
+                <p id="aboutLead"></p>
+                <a class="btn btn-primary" href="https://bgiik.ru/103" target="_blank" rel="noopener">Официальные документы БГИИК ↗</a>
+              </div>
+              <div class="about-feature-art">
+                <img class="glass-3d-img about-3d-art" id="imgAboutArt" alt="Факультет СКИБД БГИИК" />
+              </div>
             </div>
             <div class="fan-cards" id="aboutPanel"></div>
           </div>
