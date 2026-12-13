@@ -582,20 +582,24 @@
 
   function renderDepartmentsAndFaq() {
     const depts = document.getElementById("departmentsPanel");
-    depts.innerHTML = `<div class="dept-grid">${(DATA.departments || []).map((d) => {
+    depts.innerHTML = `<div class="dept-bento">${(DATA.departments || []).map((d, idx) => {
       const st = STICKERS["dept_" + d.id] || "";
+      const progCount = (DATA.programs || []).filter((p) => p.dept === d.id).length;
       return `
-        <div class="dept-card">
-          <div>
-            <span class="dept-pill ${deptClass(d.id)}" style="margin-bottom:8px; display:inline-block;">${d.short || d.id}</span>
-            <h3 style="margin:0 0 6px; font-size:17px;">${d.name}</h3>
-            <p style="margin:0 0 10px; font-size:13.5px; color:var(--muted);">${d.summary || ""}</p>
-            <p style="margin:0 0 12px; font-size:13px; color:var(--muted);">
+        <div class="dept-card${idx === 0 ? " dept-card-wide" : ""}">
+          <div class="dept-card-body">
+            <div class="dept-card-top">
+              <span class="dept-pill ${deptClass(d.id)}">${d.short || d.id}</span>
+              <span class="dept-count-tag">${progCount} прогр.</span>
+            </div>
+            <h3 class="dept-card-title">${d.name}</h3>
+            <p class="dept-card-summary">${d.summary || ""}</p>
+            <p class="dept-card-meta">
               <strong>Зав. кафедрой:</strong> ${d.head || "—"}<br>
               <strong>Адрес:</strong> ${d.address || "—"}<br>
               <strong>Тел.:</strong> ${d.phone || "—"} · ${d.email || ""}
             </p>
-            <button class="btn btn-secondary" type="button" data-filter-dept="${d.id}" style="padding:7px 14px; font-size:13px;">
+            <button class="btn btn-secondary btn-sm" type="button" data-filter-dept="${d.id}">
               Программы кафедры →
             </button>
           </div>
@@ -636,7 +640,7 @@
     document.querySelectorAll(".nav-pill[data-view-btn]").forEach((btn) => {
       btn.classList.toggle("is-active", btn.getAttribute("data-view-btn") === viewName);
     });
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo({ top: 0, behavior: "auto" });
   }
 
   function init() {
@@ -754,6 +758,70 @@
     renderRoute("nine");
     renderCalendar();
     renderDepartmentsAndFaq();
+    initDeck();
+  }
+
+  function initDeck() {
+    const tabs = document.querySelectorAll("#deckTabs [data-deck-idx]");
+    const card = document.getElementById("deckFrontCard");
+    if (!tabs.length || !card) return;
+    const slides = [
+      {
+        tag: "Творчество + практика",
+        tagClass: "tilt-lilac",
+        theme: "deck-theme-amber",
+        title: "Креатив и медиапроекты",
+        desc: "Студенты учатся не только теории: они ставят культурные события, запускают медиапроекты, работают с публикой и осваивают продюсирование.",
+        chips: ["Событийный менеджмент", "Арт-проекты", "Сцена и медиа"],
+        view: "programs"
+      },
+      {
+        tag: "Цифровая среда",
+        tagClass: "tilt-sky",
+        theme: "deck-theme-sky",
+        title: "IT и информационные ресурсы",
+        desc: "Современные библиотеки, информационно-аналитические центры, веб-проекты и цифровые архивы — гуманитарные профессии с сильным IT-инструментарием.",
+        chips: ["Цифровые библиотеки", "Аналитика данных", "Медиакоммуникации"],
+        view: "programs"
+      },
+      {
+        tag: "С первого курса",
+        tagClass: "tilt-gold",
+        theme: "deck-theme-mint",
+        title: "Практика с первых курсов",
+        desc: "Базы практики — музеи, театры, библиотеки, образовательные центры и медиаплощадки Белгорода и области. Портфолио собирается ещё во время учёбы.",
+        chips: ["Музеи и театры", "Школы и вузы", "Реальное портфолио"],
+        view: "campus"
+      },
+      {
+        tag: "Все уровни",
+        tagClass: "tilt-coral",
+        theme: "deck-theme-lilac",
+        title: "Непрерывная траектория",
+        desc: "На факультете СКИБД можно поступить после 9 класса в СПО, продолжить обучение в бакалавриате, поступить в магистратуру и защититься в аспирантуре.",
+        chips: ["СПО после 9 кл.", "Бакалавриат", "Магистратура и аспирантура"],
+        view: "admission"
+      }
+    ];
+    tabs.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const idx = Number(btn.getAttribute("data-deck-idx")) || 0;
+        const s = slides[idx] || slides[0];
+        tabs.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle("is-active", active);
+          b.setAttribute("aria-selected", active ? "true" : "false");
+        });
+        card.className = "deck-front-card " + s.theme;
+        const tagEl = document.getElementById("deckCardTag");
+        tagEl.className = "tilt-badge " + s.tagClass;
+        tagEl.textContent = s.tag;
+        document.getElementById("deckCardTitle").textContent = s.title;
+        document.getElementById("deckCardDesc").textContent = s.desc;
+        document.getElementById("deckCardChips").innerHTML = s.chips.map((c) => `<span>${c}</span>`).join("");
+        document.getElementById("deckCardCta").setAttribute("data-view-btn", s.view);
+      });
+    });
   }
 
   function renderLinksList(links) {

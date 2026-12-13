@@ -47,32 +47,35 @@
       <div class="band-hero">
         <div class="wrap">
           <div class="hero-stage">
-            <div>
-              <span class="eyebrow-pill">БГИИК · Факультет СКИБД · Набор 2026/27</span>
+            <div class="hero-copy">
+              <div class="hero-badges-row">
+                <span class="eyebrow-pill">БГИИК · Факультет СКИБД</span>
+                <span class="tilt-badge tilt-sky">набор 2026/27</span>
+                <span class="tilt-badge tilt-gold">бюджет и договор</span>
+              </div>
               <h1>
                 ПОСТУПАЙ
                 <span class="sketch-highlight">
                   ПРАВИЛЬНО!
-                  <svg class="sketch-underline" viewBox="0 0 260 14" fill="none" preserveAspectRatio="none" aria-hidden="true">
-                    <path d="M3 10C58 3 195 2 257 9" stroke="#e54b5f" stroke-width="4" stroke-linecap="round"/>
+                  <svg class="sketch-underline" viewBox="0 0 260 16" fill="none" preserveAspectRatio="none" aria-hidden="true">
+                    <path d="M3 11C45 3 92 14 135 7C178 1 222 12 257 6" stroke="#7c5cff" stroke-width="4.5" stroke-linecap="round"/>
                   </svg>
                 </span>
               </h1>
-              <p class="hero-lead">Выбираешь будущую профессию? Познакомься с факультетом, посмотри образовательные программы и узнай, как подготовиться к поступлению.</p>
+              <p class="hero-lead">Выбираешь будущую профессию? Познакомься с факультетом, посмотри <mark class="hl-lilac">20 образовательных программ</mark> и узнай, как подготовиться к поступлению.</p>
               <div class="hero-actions">
-                <button class="btn btn-primary" type="button" data-view-btn="programs">Подобрать программу →</button>
+                <button class="btn-split" type="button" data-view-btn="programs">
+                  <span class="btn-split-label">Подобрать программу</span>
+                  <span class="btn-split-arrow">→</span>
+                </button>
                 <button class="btn btn-secondary" type="button" data-view-btn="admission">Как поступить</button>
               </div>
             </div>
 
             <div class="hero-art-card" aria-hidden="true">
-              <div class="hero-tape">твой факультет СКИБД ✎</div>
+              <div class="hero-float-pill hero-float-top">✦ 5 кафедр · 20 программ</div>
               <img id="stickerHero" alt="Талисманы кафедр СКИБД" />
-              <div class="hero-meta-chips">
-                <span>5 кафедр</span>
-                <span>20 программ</span>
-                <span>От СПО до аспирантуры</span>
-              </div>
+              <div class="hero-float-pill hero-float-bottom">От СПО до аспирантуры ↗</div>
             </div>
           </div>
 
@@ -96,6 +99,68 @@
             </div>
             <div class="num-rows" id="aboutPanel"></div>
           </div>
+
+          <!-- Интерактивная стопка карточек (вдохновлено Lean Career) -->
+          <div class="deck-section">
+            <div class="deck-head">
+              <div>
+                <span class="eyebrow-pill">Траектории</span>
+                <h2>Почему выбирают <span class="hl-underline">СКИБД</span></h2>
+              </div>
+              <span class="hand-note">нажми на пункт слева ↙</span>
+            </div>
+            <div class="deck-grid">
+              <div class="deck-tabs" id="deckTabs" role="tablist" aria-label="Преимущества факультета">
+                <button class="deck-tab is-active" type="button" data-deck-idx="0" role="tab" aria-selected="true">
+                  <span class="deck-tab-num">01</span>
+                  <span>
+                    <b>Креатив и медиапроекты</b>
+                    <small>Продюсирование, арт-проекты, события и режиссура</small>
+                  </span>
+                </button>
+                <button class="deck-tab" type="button" data-deck-idx="1" role="tab" aria-selected="false">
+                  <span class="deck-tab-num">02</span>
+                  <span>
+                    <b>IT и информационные ресурсы</b>
+                    <small>Цифровые библиотеки, базы знаний, медиакоммуникации</small>
+                  </span>
+                </button>
+                <button class="deck-tab" type="button" data-deck-idx="2" role="tab" aria-selected="false">
+                  <span class="deck-tab-num">03</span>
+                  <span>
+                    <b>Практика с первых курсов</b>
+                    <small>Реальные площадки культуры, музеев, школ и медиа</small>
+                  </span>
+                </button>
+                <button class="deck-tab" type="button" data-deck-idx="3" role="tab" aria-selected="false">
+                  <span class="deck-tab-num">04</span>
+                  <span>
+                    <b>Непрерывная траектория</b>
+                    <small>От колледжа (СПО) до бакалавриата, магистратуры и аспирантуры</small>
+                  </span>
+                </button>
+              </div>
+
+              <div class="deck-stage">
+                <div class="deck-back-card deck-back-1" aria-hidden="true"></div>
+                <div class="deck-back-card deck-back-2" aria-hidden="true"></div>
+                <div class="deck-front-card" id="deckFrontCard">
+                  <svg class="deck-paperclip" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+                    <path d="M27 11L14.5 23.5C12.8 25.2 12.8 27.9 14.5 29.6C16.2 31.3 18.9 31.3 20.6 29.6L33.5 16.7C36.4 13.8 36.4 9.1 33.5 6.2C30.6 3.3 25.9 3.3 23 6.2L9.5 19.7C5.4 23.8 5.4 30.4 9.5 34.5C13.6 38.6 20.2 38.6 24.3 34.5L34 24.8" stroke="#15142b" stroke-width="2.6" stroke-linecap="round"/>
+                  </svg>
+                  <span class="tilt-badge tilt-lilac" id="deckCardTag">Творчество + практика</span>
+                  <h3 id="deckCardTitle">Креатив и медиапроекты</h3>
+                  <p id="deckCardDesc">Студенты учатся не только теории: они ставят культурные события, запускают медиапроекты, работают с публикой и осваивают продюсирование.</p>
+                  <div class="deck-card-chips" id="deckCardChips">
+                    <span>Событийный менеджмент</span>
+                    <span>Арт-проекты</span>
+                    <span>Сцена и медиа</span>
+                  </div>
+                  <button class="btn btn-primary" type="button" id="deckCardCta" data-view-btn="programs">Смотреть программы →</button>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -104,7 +169,7 @@
           <div class="section-head">
             <div>
               <span class="eyebrow-pill">Структура факультета</span>
-              <h2>Пять кафедр <span>СКИБД</span></h2>
+              <h2>Пять кафедр <span class="hl-underline">СКИБД</span></h2>
               <p>У каждой кафедры свой характер, талисман и базы практики. Нажмите «Программы кафедры», чтобы открыть её направления.</p>
             </div>
             <span class="hand-note">выбирай свою команду ↓</span>
