@@ -139,7 +139,12 @@
         </div>
       </div>
 
-      <!-- О факультете -->
+      <!-- Волнистая лента-акцент (вдохновлено MILU) -->
+      <div class="ribbon-divider" aria-hidden="true">
+        <span>✦ НАБОР 2026/27 · 5 КАФЕДР СКИБД · 20 ПРОГРАММ · БЮДЖЕТ И ДОГОВОР · ОТ КОЛЛЕДЖА ДО АСПИРАНТУРЫ · БЕЛГОРОД · БГИИК ✦</span>
+      </div>
+
+      <!-- О факультете (Веер цветных карточек как в MILU) -->
       <div class="band-surface">
         <div class="wrap">
           <div class="about-split" style="margin-top:0;">
@@ -149,7 +154,7 @@
               <p id="aboutLead"></p>
               <a class="btn btn-marker" href="https://bgiik.ru/103" target="_blank" rel="noopener">Официальные документы БГИИК ↗</a>
             </div>
-            <div class="num-rows" id="aboutPanel"></div>
+            <div class="fan-cards" id="aboutPanel"></div>
           </div>
         </div>
       </div>
@@ -168,46 +173,81 @@
         </div>
 
         <div class="finder-card" id="finder">
-          <!-- Главный понятный переключатель траектории -->
-          <div class="finder-stage-bar">
-            <span class="finder-stage-label">Кто вы:</span>
+          <!-- Ряд 1: Уровень образования (вместо «Кто вы») -->
+          <div class="finder-row-block">
+            <span class="finder-row-label">Уровень образования:</span>
             <div class="seg-tabs finder-seg-tabs" id="situationChips">
               <button class="seg-btn is-active" type="button" data-situation="all">Все траектории</button>
-              <button class="seg-btn" type="button" data-situation="nine">После 9 класса (СПО)</button>
-              <button class="seg-btn" type="button" data-situation="eleven">После 11 класса</button>
+              <button class="seg-btn" type="button" data-situation="nine">Колледж (после 9 кл.)</button>
+              <button class="seg-btn" type="button" data-situation="eleven">Бакалавриат (после 11 кл.)</button>
               <button class="seg-btn" type="button" data-situation="college">После колледжа</button>
-              <button class="seg-btn" type="button" data-situation="higher">Магистратура / Асп.</button>
+              <button class="seg-btn" type="button" data-situation="higher">Магистратура и аспирантура</button>
             </div>
           </div>
 
-          <!-- Компактная строка поиска и уточнений без кучи одинаковых овалов -->
-          <div class="finder-controls-row">
+          <!-- Ряд 2: Поиск по коду и названию + рядом все 5 кафедр + формат -->
+          <div class="finder-row-block finder-search-depts">
             <div class="finder-search-wrap">
-              <input class="search-input" type="search" id="searchInput" placeholder="Поиск по названию, коду (51.03.03) или профессии..." aria-label="Поиск программ" />
+              <input class="search-input" type="search" id="searchInput" placeholder="Поиск по коду (51.03.03), названию или профессии..." aria-label="Поиск программ" />
             </div>
 
-            <select class="finder-select" id="deptSelect" aria-label="Выбор кафедры">
-              <option value="all">Все 5 кафедр</option>
-            </select>
+            <div class="chip-group" id="deptChips" aria-label="Фильтр по кафедрам">
+              <button class="chip-btn is-active" type="button" data-dept="all">Все 5 кафедр</button>
+            </div>
 
-            <details class="ege-dropdown" id="egeDropdown">
-              <summary class="ege-summary">
-                <span>Предметы ЕГЭ</span>
-                <span class="ege-badge" id="egeCountBadge" hidden>0</span>
-              </summary>
-              <div class="ege-popover" id="egeChips">
-                <button class="chip-btn" type="button" data-ege="Русский язык" aria-pressed="false">Русский язык</button>
-                <button class="chip-btn" type="button" data-ege="Обществознание" aria-pressed="false">Обществознание</button>
-                <button class="chip-btn" type="button" data-ege="Литература" aria-pressed="false">Литература</button>
-                <button class="chip-btn" type="button" data-ege="История" aria-pressed="false">История</button>
-                <button class="chip-btn" type="button" data-ege="Иностранный язык" aria-pressed="false">Иностранный язык</button>
-                <button class="chip-btn" type="button" data-ege="Биология" aria-pressed="false">Биология</button>
-                <button class="chip-btn" type="button" data-ege="География" aria-pressed="false">География</button>
-              </div>
-            </details>
+            <div class="finder-toggles">
+              <button class="toggle-pill" type="button" id="budgetOnlyBtn" aria-pressed="false">Есть бюджет</button>
+              <button class="toggle-pill" type="button" id="fullTimeOnlyBtn" aria-pressed="false">Очная форма</button>
+            </div>
+          </div>
 
-            <button class="toggle-pill" type="button" id="budgetOnlyBtn" aria-pressed="false">Есть бюджет</button>
-            <button class="toggle-pill" type="button" id="fullTimeOnlyBtn" aria-pressed="false">Очная форма</button>
+          <!-- Ряд 3: Поиск по предметам ЕГЭ с авторскими иконками -->
+          <div class="finder-row-block finder-ege-row">
+            <span class="finder-row-label">Предметы ЕГЭ:</span>
+            <div class="ege-icon-grid" id="egeChips">
+              <button class="ege-tile" type="button" data-ege="Русский язык" aria-pressed="false">
+                <span class="ege-ico ico-burgundy" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+                </span>
+                <span>Русский язык</span>
+              </button>
+              <button class="ege-tile" type="button" data-ege="Обществознание" aria-pressed="false">
+                <span class="ege-ico ico-blue" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                </span>
+                <span>Обществознание</span>
+              </button>
+              <button class="ege-tile" type="button" data-ege="Литература" aria-pressed="false">
+                <span class="ege-ico ico-lilac" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                </span>
+                <span>Литература</span>
+              </button>
+              <button class="ege-tile" type="button" data-ege="История" aria-pressed="false">
+                <span class="ege-ico ico-amber" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 22h18"/><path d="M6 18v-7"/><path d="M10 18v-7"/><path d="M14 18v-7"/><path d="M18 18v-7"/><polygon points="12 2 20 7 4 7"/></svg>
+                </span>
+                <span>История</span>
+              </button>
+              <button class="ege-tile" type="button" data-ege="Иностранный язык" aria-pressed="false">
+                <span class="ege-ico ico-sky" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
+                </span>
+                <span>Иностранный язык</span>
+              </button>
+              <button class="ege-tile" type="button" data-ege="Биология" aria-pressed="false">
+                <span class="ege-ico ico-mint" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+                </span>
+                <span>Биология</span>
+              </button>
+              <button class="ege-tile" type="button" data-ege="География" aria-pressed="false">
+                <span class="ege-ico ico-teal" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+                </span>
+                <span>География</span>
+              </button>
+            </div>
           </div>
 
           <div class="finder-bottom-bar">
@@ -259,7 +299,13 @@
 
           <div class="adm-special-section">
             <h3 class="sub-heading">Особые условия: целевое обучение и квоты (ОВЗ)</h3>
-            <div id="specialConditionsPanel"></div>
+            <div class="special-split-art">
+              <div class="art-showcase-box">
+                <img id="imgTargetCard" alt="Целевое обучение и мост в культуру" />
+                <span class="art-caption">Поступление с гарантированным первым рабочим местом или по отдельной квоте</span>
+              </div>
+              <div id="specialConditionsPanel"></div>
+            </div>
           </div>
         </div>
 
@@ -267,16 +313,20 @@
         <div class="adm-subpane" data-adm-subpane="docs" hidden>
           <div class="docs-apply-split">
             <div class="doc-tabs-panel">
-              <div class="adm-panel-head" style="margin-bottom:14px;">
-                <h3 class="adm-block-title">Пакет документов</h3>
-                <div class="seg-tabs" id="docTabs">
-                  <button class="seg-btn is-active" type="button" data-doc="0">СПО</button>
-                  <button class="seg-btn" type="button" data-doc="1">Бакалавриат</button>
-                  <button class="seg-btn" type="button" data-doc="2">Магистратура</button>
-                  <button class="seg-btn" type="button" data-doc="3">Аспирантура</button>
+              <div class="doc-hero-strip">
+                <img id="imgDocsCard" alt="Пакет документов и подача онлайн" />
+                <div>
+                  <h3 class="adm-block-title">Пакет документов</h3>
+                  <p class="adm-block-sub">Выберите уровень образования — список обновится:</p>
+                  <div class="seg-tabs" id="docTabs" style="margin-top:10px; margin-bottom:0;">
+                    <button class="seg-btn is-active" type="button" data-doc="0">СПО</button>
+                    <button class="seg-btn" type="button" data-doc="1">Бакалавриат</button>
+                    <button class="seg-btn" type="button" data-doc="2">Магистратура</button>
+                    <button class="seg-btn" type="button" data-doc="3">Аспирантура</button>
+                  </div>
                 </div>
               </div>
-              <div id="documentsPanel"></div>
+              <div id="documentsPanel" style="margin-top:16px;"></div>
             </div>
 
             <div class="apply-col">
@@ -321,22 +371,30 @@
           </div>
         </div>
 
-        <!-- Зона 1: До поступления (тёплый акцент) -->
+        <!-- Зона 1: До поступления (в стиле PlayLand / Blastup с большой 3D-иллюстрацией) -->
         <div class="campus-zone campus-zone-prep">
-          <div class="campus-zone-head">
-            <span class="zone-pill zone-pill-amber">До поступления</span>
-            <h3>Курсы, Дни открытых дверей и знакомство с факультетом</h3>
+          <div class="zone-hero-banner">
+            <div class="zone-hero-copy">
+              <span class="zone-pill zone-pill-amber">До поступления</span>
+              <h3>Курсы, Дни открытых дверей и знакомство с факультетом</h3>
+              <p>Подготовьтесь к творческим испытаниям заранее, познакомьтесь с преподавателями и попробуйте себя в роли студента СКИБД на один день.</p>
+            </div>
+            <img class="zone-hero-art" id="imgPrepBanner" alt="Подготовка к поступлению в СКИБД" />
           </div>
           <div id="preparePanel"></div>
         </div>
 
-        <!-- Зона 2: Во время учёбы (спокойный мятно-небесный блок) -->
+        <!-- Зона 2: Во время учёбы (асимметричный Bento-сплит с иллюстрацией слева и инфографикой справа) -->
         <div class="campus-zone campus-zone-life">
-          <div class="campus-zone-head">
-            <span class="zone-pill zone-pill-mint">Студенческая жизнь</span>
-            <h3>Общежитие, стипендии и образовательный кредит</h3>
+          <div class="life-bento-layout">
+            <div class="life-art-panel">
+              <span class="zone-pill zone-pill-mint">Студенческая жизнь</span>
+              <h3>Общежитие, стипендии и поддержка студентов</h3>
+              <p>Комфортное проживание рядом с учебными корпусами, академические и повышенные стипендии, единое окно помощи и образовательный кредит 3%.</p>
+              <img id="imgLifeBanner" alt="Студенческая жизнь, общежитие и стипендии" />
+            </div>
+            <div id="supportPanel"></div>
           </div>
-          <div id="supportPanel"></div>
         </div>
       </div>
     </section>

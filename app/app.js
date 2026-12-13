@@ -288,17 +288,6 @@
     box.innerHTML = tags.map((t) => `<span class="filter-tag">${t}</span>`).join("");
   }
 
-  function updateEgeBadge() {
-    const badge = document.getElementById("egeCountBadge");
-    if (!badge) return;
-    if (state.ege.size > 0) {
-      badge.textContent = String(state.ege.size);
-      badge.hidden = false;
-    } else {
-      badge.hidden = true;
-    }
-  }
-
   function resetAllFilters() {
     state.situation = "all";
     state.ege.clear();
@@ -307,14 +296,12 @@
     state.fullTimeOnly = false;
     state.search = "";
     document.getElementById("searchInput").value = "";
-    const deptSel = document.getElementById("deptSelect");
-    if (deptSel) deptSel.value = "all";
     document.querySelectorAll("[data-situation]").forEach((b) => b.classList.toggle("is-active", b.getAttribute("data-situation") === "all"));
+    document.querySelectorAll("[data-dept]").forEach((b) => b.classList.toggle("is-active", b.getAttribute("data-dept") === "all"));
     document.querySelectorAll("[data-ege]").forEach((b) => {
       b.classList.remove("is-active");
       b.setAttribute("aria-pressed", "false");
     });
-    updateEgeBadge();
     document.getElementById("budgetOnlyBtn").setAttribute("aria-pressed", "false");
     document.getElementById("fullTimeOnlyBtn").setAttribute("aria-pressed", "false");
     renderPrograms();
@@ -629,8 +616,7 @@
     depts.querySelectorAll("[data-filter-dept]").forEach((btn) => {
       btn.addEventListener("click", () => {
         state.dept = btn.getAttribute("data-filter-dept");
-        const deptSel = document.getElementById("deptSelect");
-        if (deptSel) deptSel.value = state.dept;
+        document.querySelectorAll("[data-dept]").forEach((b) => b.classList.toggle("is-active", b.getAttribute("data-dept") === state.dept));
         renderPrograms();
         setView("programs");
       });
@@ -645,12 +631,19 @@
   }
 
   function applyStickers() {
-    const heroImg = document.getElementById("stickerHero");
-    if (heroImg && STICKERS.hero) heroImg.src = STICKERS.hero;
-    const calImg = document.getElementById("stickerCalendar");
-    if (calImg && STICKERS.calendar) calImg.src = STICKERS.calendar;
-    const faqImg = document.getElementById("stickerFaq");
-    if (faqImg && STICKERS.faq) faqImg.src = STICKERS.faq;
+    const map = [
+      ["stickerHero", "hero"],
+      ["stickerCalendar", "calendar"],
+      ["stickerFaq", "faq"],
+      ["imgPrepBanner", "prep_banner"],
+      ["imgLifeBanner", "life_banner"],
+      ["imgDocsCard", "docs_card"],
+      ["imgTargetCard", "target_card"]
+    ];
+    map.forEach(([id, key]) => {
+      const el = document.getElementById(id);
+      if (el && STICKERS[key]) el.src = STICKERS[key];
+    });
   }
 
   function setView(viewName) {
@@ -687,17 +680,22 @@
       });
     });
 
-    // Populate department select
-    const deptSelect = document.getElementById("deptSelect");
-    if (deptSelect) {
+    // Populate 5 department buttons right beside search bar
+    const deptChips = document.getElementById("deptChips");
+    if (deptChips) {
       (DATA.departments || []).forEach((d) => {
-        const opt = document.createElement("option");
-        opt.value = d.id;
-        opt.textContent = d.short ? `${d.short} — ${d.name}` : d.name;
-        deptSelect.appendChild(opt);
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "chip-btn";
+        btn.setAttribute("data-dept", d.id);
+        btn.textContent = d.short || d.name;
+        deptChips.appendChild(btn);
       });
-      deptSelect.addEventListener("change", (e) => {
-        state.dept = e.target.value;
+      deptChips.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-dept]");
+        if (!btn) return;
+        state.dept = btn.getAttribute("data-dept");
+        deptChips.querySelectorAll("[data-dept]").forEach((b) => b.classList.toggle("is-active", b === btn));
         renderPrograms();
       });
     }
@@ -718,15 +716,8 @@
         const active = state.ege.has(subj);
         btn.classList.toggle("is-active", active);
         btn.setAttribute("aria-pressed", String(active));
-        updateEgeBadge();
         renderPrograms();
       });
-    });
-
-    // Close ЕГЭ popover when clicking outside
-    document.addEventListener("click", (e) => {
-      const dd = document.getElementById("egeDropdown");
-      if (dd && dd.open && !dd.contains(e.target)) dd.open = false;
     });
 
     document.getElementById("budgetOnlyBtn").addEventListener("click", (e) => {
@@ -821,7 +812,7 @@
             scrollTrigger: { trigger: ".quick-nav-strip", start: "top 95%", once: true }
           }
         );
-        gsap.fromTo(".about-story-sketch, .num-row",
+        gsap.fromTo(".about-story-sketch, .fan-card",
           { y: 16, opacity: 0 },
           {
             y: 0, opacity: 1, duration: 0.5, stagger: 0.06, ease: "power2.out",
@@ -852,7 +843,6 @@
         b.classList.toggle("is-active", active);
         b.setAttribute("aria-pressed", active ? "true" : "false");
       });
-      updateEgeBadge();
     }
     renderPrograms();
     setView("programs");
@@ -917,7 +907,7 @@
   function renderPortalSections() {
     const portal = DATA.portal || {};
 
-    // About Faculty (Editorial layout + accordions)
+    // About Faculty (Веер цветных карточек как в MILU)
     const aboutLead = document.getElementById("aboutLead");
     if (aboutLead && portal.about) {
       aboutLead.textContent = portal.about.history || portal.about.lead || "";
@@ -925,25 +915,30 @@
     const aboutPanel = document.getElementById("aboutPanel");
     if (aboutPanel && portal.about) {
       aboutPanel.innerHTML = (portal.about.cards || []).map((c, idx) => `
-        <div class="num-row">
-          <div class="num-badge">0${idx + 1}</div>
-          <div>
-            <h3>${c.title}</h3>
-            <p>${c.text}</p>
-            ${c.link_url ? `<div class="info-links"><a class="card-link" href="${c.link_url}" target="_blank" rel="noopener">${c.link_label}</a></div>` : ""}
-          </div>
+        <div class="fan-card fan-card-${idx}">
+          <div class="fan-num">0${idx + 1}</div>
+          <h3>${c.title}</h3>
+          <p>${c.text}</p>
+          ${c.link_url ? `<a class="fan-link" href="${c.link_url}" target="_blank" rel="noopener">${c.link_label}</a>` : ""}
         </div>`).join("");
     }
 
-    // Special conditions (Target in pine, OVZ in wine)
+    // Special conditions with thematic SVG icons (Targeted & OVZ)
+    const specIcons = [
+      `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><path d="M12 12v4"/><path d="M10 14h4"/></svg>`,
+      `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>`
+    ];
     const specEl = document.getElementById("specialConditionsPanel");
     if (specEl && portal.special_conditions) {
-      specEl.innerHTML = `<div class="info-grid-2">${portal.special_conditions.map((s, idx) => `
-        <div class="${idx === 0 ? "special-card-pine" : "special-card-wine"}">
-          <span class="level-badge" style="margin-bottom:8px; display:inline-block;">${s.badge}</span>
-          <h3>${s.title}</h3>
-          <p>${s.text}</p>
-          ${renderLinksList(s.links)}
+      specEl.innerHTML = `<div class="spec-stack">${portal.special_conditions.map((s, idx) => `
+        <div class="spec-info-card ${idx === 0 ? "spec-pine" : "spec-wine"}">
+          <div class="spec-ico">${specIcons[idx] || specIcons[0]}</div>
+          <div>
+            <span class="level-badge" style="margin-bottom:6px; display:inline-block;">${s.badge}</span>
+            <h3>${s.title}</h3>
+            <p>${s.text}</p>
+            ${renderLinksList(s.links)}
+          </div>
         </div>`).join("")}</div>`;
     }
 
@@ -980,27 +975,43 @@
         </div>`).join("")}</div>`;
     }
 
-    // Prepare (Top pine stripe cards)
+    // Prepare (3 яркие цветные карточки как в PlayLand / Blastup с иконками)
+    const prepIcons = [
+      `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>`,
+      `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>`,
+      `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg>`
+    ];
     const prepEl = document.getElementById("preparePanel");
     if (prepEl && portal.prepare) {
-      prepEl.innerHTML = `<div class="info-grid">${portal.prepare.map((p) => `
-        <div class="prep-card">
-          <span class="level-badge" style="margin-bottom:8px; display:inline-block;">${p.badge}</span>
+      prepEl.innerHTML = `<div class="playland-grid">${portal.prepare.map((p, idx) => `
+        <div class="play-card play-tone-${idx % 3}">
+          <div class="play-card-top">
+            <span class="play-badge">${p.badge}</span>
+            <span class="play-ico">${prepIcons[idx % 3]}</span>
+          </div>
           <h3>${p.title}</h3>
           <p>${p.text}</p>
-          ${p.link_url ? `<div class="info-links"><a class="card-link" href="${p.link_url}" target="_blank" rel="noopener">${p.link_label}</a></div>` : ""}
+          ${p.link_url ? `<a class="play-link" href="${p.link_url}" target="_blank" rel="noopener"><span>${p.link_label.replace(/\s*↗\s*$/, "")}</span><span class="play-arrow">↗</span></a>` : ""}
         </div>`).join("")}</div>`;
     }
 
-    // Support & Dormitory
+    // Support & Dormitory (Инфографика-список справа от иллюстрации в стиле Bento)
+    const supIcons = [
+      `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>`,
+      `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>`,
+      `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>`
+    ];
     const supEl = document.getElementById("supportPanel");
     if (supEl && portal.support) {
-      supEl.innerHTML = `<div class="info-grid">${portal.support.map((s) => `
-        <div class="info-card">
-          <span class="level-badge" style="margin-bottom:8px; display:inline-block;">${s.badge}</span>
-          <h3>${s.title}</h3>
-          <p>${s.text}</p>
-          ${renderLinksList(s.links)}
+      supEl.innerHTML = `<div class="life-infographic-list">${portal.support.map((s, idx) => `
+        <div class="life-row-card">
+          <div class="life-row-ico life-ico-${idx % 3}">${supIcons[idx % 3]}</div>
+          <div class="life-row-body">
+            <span class="life-row-badge">${s.badge}</span>
+            <h4>${s.title}</h4>
+            <p>${s.text}</p>
+            ${renderLinksList(s.links)}
+          </div>
         </div>`).join("")}</div>`;
     }
 
