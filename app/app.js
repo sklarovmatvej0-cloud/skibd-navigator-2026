@@ -798,11 +798,11 @@
       // 2. Плавное появление карточек кафедр и секции О факультете при скролле
       if (window.ScrollTrigger) {
         gsap.fromTo(".keeper-card",
-          { y: 16, opacity: 0 },
+          { y: 12, opacity: 0.75 },
           {
-            y: 0, opacity: 1, duration: 0.45, stagger: 0.05, ease: "power2.out",
-            clearProps: "transform",
-            scrollTrigger: { trigger: ".keepers-grid", start: "top 94%", once: true }
+            y: 0, opacity: 1, duration: 0.32, stagger: 0.03, ease: "power2.out",
+            clearProps: "opacity,transform",
+            scrollTrigger: { trigger: ".keepers-grid", start: "top 95%", once: true }
           }
         );
         gsap.fromTo(".about-feature-card, .fan-card",
@@ -871,12 +871,25 @@
       });
     });
 
+    const filtersToggle = document.getElementById("heroFiltersToggleBtn");
+    const selectsGrid = document.getElementById("heroSelectsGrid");
+    if (filtersToggle && selectsGrid) {
+      filtersToggle.addEventListener("click", () => {
+        const nextHidden = !selectsGrid.hidden;
+        selectsGrid.hidden = nextHidden;
+        filtersToggle.setAttribute("aria-expanded", String(!nextHidden));
+        filtersToggle.textContent = nextHidden ? "Фильтры +" : "Фильтры −";
+      });
+    }
+
     const heroForm = document.getElementById("heroFinderForm");
     if (heroForm) {
       heroForm.addEventListener("submit", (e) => {
         e.preventDefault();
         const q = document.getElementById("heroSearchInput")?.value || "";
-        const situation = document.getElementById("heroSituationSelect")?.value || "all";
+        const sitQuick = document.getElementById("heroQuickTrajectory")?.value || "all";
+        const sitAdv = document.getElementById("heroSituationSelect")?.value || "all";
+        const situation = sitQuick !== "all" ? sitQuick : sitAdv;
         const dept = document.getElementById("heroDeptSelect")?.value || "all";
         const ege = document.getElementById("heroEgeSelect")?.value || "";
         applyQuickFilter({ q, situation, dept, ege });
@@ -887,6 +900,7 @@
     if (heroReset) {
       heroReset.addEventListener("click", () => {
         if (document.getElementById("heroSearchInput")) document.getElementById("heroSearchInput").value = "";
+        if (document.getElementById("heroQuickTrajectory")) document.getElementById("heroQuickTrajectory").value = "all";
         if (document.getElementById("heroSituationSelect")) document.getElementById("heroSituationSelect").value = "all";
         if (document.getElementById("heroDeptSelect")) document.getElementById("heroDeptSelect").value = "all";
         if (document.getElementById("heroEgeSelect")) document.getElementById("heroEgeSelect").value = "";

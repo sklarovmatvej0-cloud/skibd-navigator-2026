@@ -104,23 +104,22 @@ a { color: var(--burgundy); }
   margin-inline: auto;
 }
 
-/* ── Topbar (Чистая стеклянная светлая шапка) ────────────────────────────── */
+/* ── Topbar (Чистая тёплая стеклянная шапка как на макете) ──────────────── */
 .topbar {
   position: sticky;
   top: 0;
   z-index: 60;
   padding: 10px 0;
-  background: rgba(255, 255, 255, 0.86);
-  backdrop-filter: blur(18px) saturate(160%);
-  border-bottom: 1px solid var(--line);
-  box-shadow: 0 6px 24px rgba(27, 21, 32, 0.05);
+  background: rgba(255, 252, 248, 0.94);
+  backdrop-filter: blur(20px) saturate(150%);
+  border-bottom: 1px solid rgba(92, 19, 33, 0.08);
 }
 
 .topbar-in {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 14px;
+  gap: 12px;
 }
 
 .brand {
@@ -148,60 +147,58 @@ a { color: var(--burgundy); }
 .nav-pills {
   display: flex;
   align-items: center;
-  gap: 3px;
-  background: var(--surface-2);
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  padding: 4px;
+  gap: 2px;
+  background: transparent;
+  border: none;
+  padding: 0;
 }
 
 .nav-pill {
   border: 0;
   background: transparent;
-  color: var(--muted);
-  padding: 7px 13px;
-  border-radius: 7px;
+  color: #271f23;
+  padding: 9px 13px;
+  border-radius: 12px;
   font-size: 13.5px;
-  font-weight: 700;
+  font-weight: 600;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   transition: background 0.15s ease, color 0.15s ease;
 }
-.nav-pill:hover { color: var(--ink); background: rgba(255, 255, 255, 0.85); }
+.nav-pill:hover { color: #891638; background: rgba(246, 230, 232, 0.55); }
 .nav-pill.is-active {
-  background: #ffffff;
-  color: var(--burgundy-deep);
-  box-shadow: 0 2px 8px rgba(20, 22, 31, 0.08);
+  background: #f6e6e8;
+  color: #891638;
+  font-weight: 700;
 }
 
 .nav-count {
   font-size: 11px;
   font-weight: 700;
-  padding: 1px 6px;
-  border-radius: 5px;
-  background: rgba(20, 22, 31, 0.07);
-  color: var(--ink);
+  color: var(--muted);
+  vertical-align: super;
+  margin-left: 1px;
 }
-.nav-pill.is-active .nav-count { background: var(--wash-coral); color: var(--burgundy-deep); }
+.nav-pill.is-active .nav-count { color: #891638; }
 
 .nav-plan-btn {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 8px 14px;
-  border-radius: 10px;
-  background: #ffffff;
-  border: 1px solid var(--line-strong);
-  color: var(--ink);
+  padding: 10px 16px;
+  border-radius: 14px;
+  background: #851333;
+  border: 0;
+  color: #ffffff;
   font-size: 13.5px;
   font-weight: 700;
   cursor: pointer;
-  box-shadow: var(--shadow-sm);
-  transition: transform 0.15s ease, border-color 0.15s ease;
+  box-shadow: 0 6px 16px rgba(133, 19, 51, 0.22);
+  transition: transform 0.15s ease, background 0.15s ease;
 }
-.nav-plan-btn:hover { transform: translateY(-1px); border-color: var(--burgundy); }
+.nav-plan-btn:hover { transform: translateY(-1px); background: #6e0e29; }
 
 .plan-badge {
   display: inline-flex;
@@ -210,8 +207,8 @@ a { color: var(--burgundy); }
   min-width: 22px;
   height: 22px;
   padding: 0 6px;
-  border-radius: 6px;
-  background: var(--burgundy);
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.2);
   color: #ffffff;
   font-size: 12px;
   font-weight: 700;
@@ -308,130 +305,192 @@ a { color: var(--burgundy); }
   color: var(--ink);
 }
 
-/* ── HERO (Воздушный светлый фон Nano Banana + матовое стекло Revolut/Monzo) ─ */
+/* ── HERO (Округлый бордово-коралловый баннер + мягкий золотой ореол) ────── */
 .band-hero {
   position: relative;
-  padding: 40px 0 44px;
-  background: #f8f9fc;
-  color: var(--ink);
+  width: min(96%, 1440px);
+  margin: 10px auto 0;
+  border-radius: 36px;
+  padding: 36px 0 92px;
+  background:
+    radial-gradient(ellipse 33% 58% at 74% 34%, #ffbd6a 0%, rgba(237, 131, 78, 0.56) 50%, transparent 88%),
+    linear-gradient(115deg, #820e32, #b8173a 58%, #d63842);
+  color: #ffffff;
   overflow: hidden;
-  border-bottom: 1px solid var(--line);
+  isolation: isolate;
 }
 
-.hero-bg-layer {
+.band-hero::before, .band-hero::after {
+  content: "";
   position: absolute;
-  inset: 0;
-  background-size: cover;
-  background-position: right center;
-  background-repeat: no-repeat;
+  width: 14%;
+  height: 100%;
+  top: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 500' fill='none' stroke='%23ffce81' stroke-width='2'%3E%3Cpath d='M0 0H143Q150 97 75 107T0 201M0 240H100V340H0M50 255L85 290L50 325L15 290Z M50 270L70 290L50 310L30 290Z M0 367Q20 347 40 367T80 367T120 367T160 367M0 380Q20 360 40 380T80 380T120 380T160 380M0 393Q20 373 40 393T80 393T120 393T160 393M110 200l14 -30 15 30Z'/%3E%3C/svg%3E") center/contain no-repeat;
+  opacity: 0.34;
   pointer-events: none;
   z-index: 0;
 }
-.hero-bg-layer::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(90deg, rgba(248, 249, 252, 0.88) 0%, rgba(248, 249, 252, 0.36) 48%, rgba(248, 249, 252, 0.04) 100%);
-}
+.band-hero::before { left: -2.5%; }
+.band-hero::after  { right: -2.5%; transform: rotate(180deg); }
 
 .hero-stage {
   position: relative;
   z-index: 1;
   display: grid;
-  grid-template-columns: 0.96fr 1.04fr;
+  grid-template-columns: 52% 45%;
+  grid-template-rows: auto auto auto;
   align-items: center;
-  gap: 32px;
+  gap: 0 3%;
+}
+
+.hero-copy {
+  grid-column: 1;
+  grid-row: 1;
+  align-self: center;
+}
+
+.hero-kicker-line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  letter-spacing: 0.11em;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #fff5db;
+  margin-bottom: 10px;
+}
+.hero-kicker-line::before {
+  content: "";
+  width: 28px;
+  height: 2px;
+  background: #ffda86;
+  border-radius: 2px;
 }
 
 .hero-stage h1 {
-  font-size: clamp(34px, 4.4vw, 52px);
+  font-size: clamp(46px, 5.5vw, 76px);
   font-weight: 800;
-  line-height: 1.05;
-  color: var(--ink);
-  margin-bottom: 10px;
+  line-height: 0.99;
+  letter-spacing: -0.05em;
+  color: #ffffff;
+  margin: 0 0 16px;
 }
+.hero-stage h1 span { color: #ffdf93; }
 
 .hero-lead {
-  font-size: 16px;
-  line-height: 1.52;
-  color: var(--muted);
-  max-width: 490px;
-  margin: 0 0 20px;
+  font-size: clamp(16px, 1.3vw, 19.5px);
+  line-height: 1.42;
+  color: rgba(255, 255, 255, 0.92);
+  max-width: 500px;
+  font-weight: 500;
+  margin: 0;
 }
 
-/* Белая архитектурная карточка быстрого подбора в Hero */
+/* Правая часть Hero: прозрачная команда в полный рост поверх тёплого ореола */
+.hero-mascots-stage {
+  grid-column: 2;
+  grid-row: 1;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.hero-mascots-img {
+  width: 104%;
+  max-width: 560px;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 12px 14px rgba(99, 18, 43, 0.22));
+}
+
+/* Горизонтальная белая панель быстрого подбора на всю ширину под шапкой Hero */
 .hero-card-finder {
-  background: rgba(255, 255, 255, 0.94);
-  backdrop-filter: blur(18px);
-  border: 1px solid rgba(20, 22, 31, 0.09);
-  border-radius: 16px;
-  padding: 18px 20px;
-  max-width: 520px;
-  box-shadow: 0 20px 44px rgba(20, 28, 50, 0.08), inset 0 1px 0 #ffffff;
+  grid-column: 1 / -1;
+  grid-row: 2;
+  margin-top: 22px;
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 9px;
+  display: grid;
+  grid-template-columns: 45% 1fr auto;
+  gap: 10px;
+  align-items: center;
+  box-shadow: 0 12px 34px rgba(69, 0, 20, 0.16);
   color: var(--ink);
 }
 
 .hero-card-tabs {
   display: flex;
   align-items: center;
-  gap: 18px;
-  border-bottom: 1px solid var(--line);
-  margin-bottom: 14px;
+  background: #f6f2ef;
+  border-radius: 13px;
+  padding: 4px;
+  gap: 2px;
 }
 .hero-tab {
+  flex: 1;
   border: none;
   background: transparent;
-  padding: 6px 2px 10px;
+  padding: 11px 6px;
+  border-radius: 10px;
   font-size: 13.5px;
-  font-weight: 700;
-  color: var(--muted);
+  font-weight: 600;
+  color: #55494c;
   cursor: pointer;
-  position: relative;
+  transition: background 0.15s ease, color 0.15s ease;
 }
-.hero-tab.is-active { color: var(--burgundy); }
-.hero-tab.is-active::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -1px;
-  height: 2px;
-  border-radius: 2px;
-  background: var(--burgundy);
+.hero-tab.is-active {
+  background: #ffffff;
+  color: #981337;
+  font-weight: 700;
+  box-shadow: 0 2px 7px rgba(69, 33, 49, 0.10);
 }
 
+.hero-bar-input { min-width: 0; }
 .hero-search-input, .hero-full-select {
   width: 100%;
-  padding: 11px 14px;
+  padding: 0 12px;
+  height: 46px;
   border-radius: 10px;
-  border: 1px solid var(--line-strong);
+  border: 0;
   background: #ffffff;
-  font-size: 14px;
-  color: var(--ink);
+  font-size: 14.5px;
+  font-weight: 500;
+  color: #2d2125;
   outline: none;
 }
-.hero-search-input:focus, .hero-full-select:focus { border-color: var(--burgundy); }
-.hero-search-input::placeholder { color: #8c92a2; }
+.hero-search-input::placeholder { color: #8c7f84; }
 
-.hero-quick-pills { display: flex; flex-wrap: wrap; gap: 6px; }
-.hero-q-pill {
-  border: 1px solid var(--line-strong);
-  background: var(--surface-2);
-  color: var(--ink);
-  font-size: 12px;
+.hero-card-actions { display: flex; align-items: center; }
+
+.hero-submit-dark {
+  border: none;
+  border-radius: 13px;
+  background: #ffda85;
+  color: #4c1b21;
+  font-size: 14.5px;
   font-weight: 700;
-  padding: 6px 11px;
-  border-radius: 8px;
+  padding: 0 22px;
+  height: 48px;
   cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s ease, transform 0.15s ease;
 }
-.hero-q-pill:hover { background: var(--burgundy); color: #ffffff; border-color: transparent; }
+.hero-submit-dark:hover { background: #ffcb60; transform: translateY(-1px); }
 
 .hero-selects-grid {
+  grid-column: 1 / -1;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-  margin-top: 12px;
+  grid-template-columns: 1fr 1fr auto;
+  align-items: end;
+  gap: 12px;
+  background: #fff6ed;
+  padding: 12px;
+  border-radius: 12px;
 }
+.hero-selects-grid[hidden] { display: none; }
 .hero-select-box { display: grid; gap: 4px; }
 .hero-select-box span { font-size: 11.5px; font-weight: 700; color: var(--muted); }
 .hero-select-box select {
@@ -439,84 +498,101 @@ a { color: var(--burgundy); }
   padding: 9px 12px;
   border-radius: 9px;
   border: 1px solid var(--line-strong);
-  background: var(--surface-2);
-  font-size: 13px;
+  background: #ffffff;
+  font-size: 13.5px;
   font-weight: 600;
   color: var(--ink);
 }
 
-.hero-card-actions {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-top: 14px;
-}
 .hero-reset-link {
   border: none;
   background: none;
-  color: var(--muted);
+  color: #84172a;
   font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-  padding: 6px 4px;
-}
-.hero-reset-link:hover { color: var(--ink); }
-
-.hero-submit-dark {
-  border: none;
-  border-radius: 10px;
-  background: #14161f;
-  color: #ffffff;
-  font-size: 13.5px;
   font-weight: 700;
-  padding: 11px 20px;
   cursor: pointer;
-  box-shadow: 0 8px 18px rgba(20, 22, 31, 0.16);
-  transition: transform 0.15s ease, background 0.15s ease;
+  padding: 10px 8px;
 }
-.hero-submit-dark:hover { background: #262a36; transform: translateY(-1px); }
+.hero-reset-link:hover { text-decoration: underline; }
 
 .hero-anchor-links {
+  grid-column: 1 / -1;
+  grid-row: 3;
   display: flex;
   flex-wrap: wrap;
-  gap: 18px;
+  justify-content: center;
+  gap: 10px;
   margin-top: 16px;
 }
 .hero-anchor-links a, .hero-anchor-links button {
-  border: none;
-  background: none;
-  padding: 0;
-  color: var(--burgundy-deep);
-  font-size: 13.5px;
-  font-weight: 700;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.08);
+  padding: 8px 16px;
+  border-radius: 999px;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
   text-decoration: none;
   cursor: pointer;
+  transition: background 0.15s ease;
 }
-.hero-anchor-links a:hover, .hero-anchor-links button:hover { text-decoration: underline; }
+.hero-anchor-links a:hover, .hero-anchor-links button:hover {
+  background: rgba(255, 255, 255, 0.20);
+}
 
-/* Правая часть Hero: нетронутая прозрачная команда в полный рост */
-.hero-mascots-stage {
+/* Перекрывающая матово-стеклянная карточка метрик под Hero */
+.metrics {
   position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  width: min(82%, 1100px);
+  margin: -56px auto 12px;
+  padding: 22px 0;
+  border-radius: 24px;
+  background: linear-gradient(110deg, rgba(255, 253, 249, 0.94), rgba(255, 249, 244, 0.78) 48%, rgba(255, 255, 255, 0.92));
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.7), 0 16px 38px -16px rgba(99, 18, 47, 0.24);
+  backdrop-filter: blur(26px) saturate(135%);
+}
+.metrics div {
   display: flex;
   align-items: center;
   justify-content: center;
+  gap: 16px;
+  position: relative;
 }
-.hero-mascots-img {
-  width: 100%;
-  max-width: 580px;
-  height: auto;
-  object-fit: contain;
-  filter: drop-shadow(0 16px 26px rgba(20, 28, 50, 0.12));
+.metrics div + div::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 20%;
+  height: 60%;
+  width: 1px;
+  background: rgba(140, 21, 49, 0.2);
+}
+.metrics b {
+  font-size: clamp(44px, 4.4vw, 68px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.06em;
+  color: #841334;
+}
+.metrics span {
+  font-size: clamp(14px, 1.25vw, 18px);
+  font-weight: 600;
+  line-height: 1.2;
+  color: #42232c;
 }
 
-/* ── 5 кафедр и их хранители ─────────────────────────────────────────────── */
+/* ── 5 кафедр и их хранители (Белые карточки с нежным овалом за маскотом) ─ */
 .band-keepers {
-  background: var(--bg);
-  padding: 46px 0 50px;
+  background: #fffcf8;
+  padding: 40px 0 52px;
 }
 
-.keepers-head h2 { font-size: clamp(24px, 3vw, 32px); font-weight: 800; color: var(--ink); margin-bottom: 6px; }
-.keepers-head p { margin: 0 0 22px; font-size: 15px; color: var(--muted); }
+.keepers-head h2 { font-size: clamp(26px, 3.2vw, 38px); font-weight: 800; color: #331b27; margin-bottom: 6px; letter-spacing: -0.04em; }
+.keepers-head p { margin: 0 0 26px; font-size: 16px; color: #64555b; }
 
 .keepers-grid {
   display: grid;
@@ -527,77 +603,87 @@ a { color: var(--burgundy); }
 
 .keeper-card {
   background: #ffffff;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  overflow: hidden;
+  border: 1px solid #eee2dc;
+  border-radius: 20px;
+  overflow: visible;
   display: flex;
   flex-direction: column;
-  box-shadow: var(--shadow-sm);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  padding: 14px 16px 18px;
+  box-shadow: 0 8px 22px rgba(86, 32, 49, 0.04);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }
-.keeper-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+.keeper-card:hover { transform: translateY(-4px); border-color: #c25571; box-shadow: 0 14px 30px rgba(86, 32, 49, 0.09); }
 
-/* Светлая сцена для полного маскота без обрезки ботинок и ног */
+/* Мягкий пастельный овал позади маскота вместо тяжёлой прямоугольной рамки */
 .keeper-banner {
   position: relative;
-  height: 245px;
+  height: 215px;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 14px 12px 10px;
+  isolation: isolate;
+  margin-bottom: 10px;
 }
-.keeper-dept-skdt .keeper-banner { background: linear-gradient(155deg, #eef6ff 0%, #dbeeff 100%); }
-.keeper-dept-bit  .keeper-banner { background: linear-gradient(155deg, #fff0f2 0%, #ffe0e6 100%); }
-.keeper-dept-knk  .keeper-banner { background: linear-gradient(155deg, #fff8e6 0%, #ffedc2 100%); }
-.keeper-dept-rkd  .keeper-banner { background: linear-gradient(155deg, #f4f0ff 0%, #e7deff 100%); }
-.keeper-dept-ped  .keeper-banner { background: linear-gradient(155deg, #ebfaf3 0%, #d3f4e6 100%); }
+.keeper-banner::before {
+  content: "";
+  position: absolute;
+  inset: 12% 4% 12%;
+  border-radius: 50%;
+  transform: rotate(-5deg);
+  opacity: 0.68;
+  z-index: -1;
+}
+.keeper-dept-skdt .keeper-banner::before { background: #cfe8fa; }
+.keeper-dept-bit  .keeper-banner::before { background: #ffd4da; }
+.keeper-dept-knk  .keeper-banner::before { background: #ffe4ad; }
+.keeper-dept-rkd  .keeper-banner::before { background: #dfd5fb; }
+.keeper-dept-ped  .keeper-banner::before { background: #cdeee0; }
 
 .keeper-mascot {
   width: 100%;
   height: 100%;
   object-fit: contain;
-  filter: drop-shadow(0 8px 14px rgba(20, 22, 31, 0.11));
+  filter: drop-shadow(0 8px 12px rgba(20, 22, 31, 0.11));
   transition: transform 0.22s ease;
 }
-.keeper-card:hover .keeper-mascot { transform: scale(1.03); }
+.keeper-card:hover .keeper-mascot { transform: translateY(-4px) scale(1.03); }
 
 .keeper-body {
-  padding: 14px 15px 16px;
+  padding: 4px 0 0;
   display: flex;
   flex-direction: column;
   flex: 1 1 auto;
-  background: #ffffff;
+  background: transparent;
 }
 
 .keeper-title-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 8px; }
 .keeper-count { font-size: 11.5px; font-weight: 600; color: var(--muted); }
-.keeper-name { margin: 0 0 6px; font-size: 14.5px; font-weight: 700; line-height: 1.28; color: var(--ink); }
+.keeper-name { margin: 0 0 6px; font-size: 14.5px; font-weight: 700; line-height: 1.28; color: #302028; }
 .keeper-summary {
   margin: 0 0 10px;
   font-size: 12.5px;
   line-height: 1.45;
-  color: var(--muted);
+  color: #65595d;
   display: -webkit-box;
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
-.keeper-levels { font-size: 11.5px; font-weight: 600; color: var(--burgundy-deep); margin-bottom: 12px; }
+.keeper-levels { margin-top: auto; font-size: 11.5px; font-weight: 600; color: var(--burgundy-deep); margin-bottom: 12px; }
 
 .keeper-btn {
-  margin-top: auto;
   width: 100%;
-  border: 1px solid var(--line-strong);
-  border-radius: 9px;
-  padding: 9px 12px;
+  border: none;
+  border-radius: 12px;
+  padding: 10px 12px;
   font-size: 13px;
   font-weight: 700;
-  background: #ffffff;
-  color: var(--ink);
+  background: #f8edef;
+  color: #911638;
   cursor: pointer;
-  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  transition: background 0.15s ease, color 0.15s ease;
 }
-.keeper-btn:hover { background: var(--burgundy); color: #ffffff; border-color: transparent; }
+.keeper-btn:hover { background: #911638; color: #ffffff; }
 
 /* Полоса быстрого навигатора под 5 карточками */
 .quick-nav-strip {
@@ -1646,6 +1732,11 @@ a { color: var(--burgundy); }
 
 @media (max-width: 960px) {
   .hero-stage, .about-split, .about-feature-card, .docs-apply-split, .special-split-art, .zone-hero-banner, .life-bento-layout { grid-template-columns: 1fr; }
+  .hero-copy, .hero-mascots-stage { grid-column: 1; grid-row: auto; }
+  .hero-card-finder { grid-template-columns: 1fr; }
+  .hero-selects-grid { grid-template-columns: 1fr; }
+  .metrics { width: 92%; margin-top: -42px; padding: 16px 0; }
+  .metrics div { flex-direction: column; gap: 4px; text-align: center; }
   .programs-grid, .info-grid, .route-steps, .playland-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .route-steps::before { display: none; }
   .topbar-in { flex-wrap: wrap; padding: 8px 0; }
@@ -1700,25 +1791,30 @@ a { color: var(--burgundy); }
   </header>
 
   <main class="portal-main">
-    <!-- ══ ЭКРАН 1: ОБЗОР (СВЕТЛЫЙ АРХИТЕКТУРНЫЙ HERO + NANO BANANA СТЕКЛО) ══ -->
+    <!-- ══ ЭКРАН 1: ОБЗОР (БОРДОВО-ЗОЛОТОЙ ОКРУГЛЫЙ HERO + СТЕКЛЯННАЯ ПЛАШКА) ═ -->
     <section class="view-pane" data-view="overview">
       <div class="band-hero">
-        <div class="hero-bg-layer" id="heroBgLayer" aria-hidden="true"></div>
-
         <div class="wrap">
           <div class="hero-stage">
             <div class="hero-copy">
-              <h1>Поступай правильно!</h1>
+              <div class="hero-kicker-line">Навигатор абитуриента · 2026/27</div>
+              <h1>Поступай <span>правильно!</span></h1>
               <p class="hero-lead">Факультет социально-культурной и библиотечно-информационной деятельности БГИИК</p>
+            </div>
 
-              <!-- Белая архитектурная карточка быстрого подбора прямо в Hero -->
-              <form class="hero-card-finder" id="heroFinderForm">
-                <div class="hero-card-tabs" role="tablist">
-                  <button class="hero-tab is-active" type="button" data-htab="name">По названию</button>
-                  <button class="hero-tab" type="button" data-htab="ege">По предметам ЕГЭ</button>
-                  <button class="hero-tab" type="button" data-htab="level">По направлению</button>
-                </div>
+            <div class="hero-mascots-stage">
+              <img class="hero-mascots-img" id="stickerHero" alt="Команда хранителей кафедр СКИБД" />
+            </div>
 
+            <!-- Горизонтальная стеклянно-белая панель быстрого подбора в Hero -->
+            <form class="hero-card-finder" id="heroFinderForm">
+              <div class="hero-card-tabs" role="tablist">
+                <button class="hero-tab is-active" type="button" data-htab="name">По названию</button>
+                <button class="hero-tab" type="button" data-htab="ege">По предметам ЕГЭ</button>
+                <button class="hero-tab" type="button" data-htab="level">По направлению</button>
+              </div>
+
+              <div class="hero-bar-input">
                 <div class="hero-tab-pane" data-hpane="name">
                   <input class="hero-search-input" type="search" id="heroSearchInput" placeholder="Название программы или код (например, 51.03.06)" aria-label="Название программы или код" />
                 </div>
@@ -1737,51 +1833,56 @@ a { color: var(--burgundy); }
                 </div>
 
                 <div class="hero-tab-pane" data-hpane="level" hidden>
-                  <div class="hero-quick-pills">
-                    <button class="hero-q-pill" type="button" data-hero-situation="nine">Колледж (после 9 кл.)</button>
-                    <button class="hero-q-pill" type="button" data-hero-situation="eleven">Бакалавриат (после 11 кл.)</button>
-                    <button class="hero-q-pill" type="button" data-hero-situation="college">После колледжа</button>
-                    <button class="hero-q-pill" type="button" data-hero-situation="higher">Магистратура и аспирантура</button>
-                  </div>
+                  <select class="hero-full-select" id="heroQuickTrajectory" aria-label="Уровень образования">
+                    <option value="all">Выберите уровень образования</option>
+                    <option value="nine">Колледж (после 9 класса)</option>
+                    <option value="eleven">Бакалавриат (после 11 класса)</option>
+                    <option value="college">После колледжа</option>
+                    <option value="higher">Магистратура и аспирантура</option>
+                  </select>
                 </div>
-
-                <div class="hero-selects-grid">
-                  <label class="hero-select-box">
-                    <span>Уровень образования</span>
-                    <select id="heroSituationSelect">
-                      <option value="all">Все уровни</option>
-                      <option value="nine">Колледж (после 9 кл.)</option>
-                      <option value="eleven">Бакалавриат (после 11 кл.)</option>
-                      <option value="college">После колледжа</option>
-                      <option value="higher">Магистратура и аспирантура</option>
-                    </select>
-                  </label>
-                  <label class="hero-select-box">
-                    <span>Кафедра</span>
-                    <select id="heroDeptSelect">
-                      <option value="all">Любая кафедра</option>
-                    </select>
-                  </label>
-                </div>
-
-                <div class="hero-card-actions">
-                  <button class="hero-reset-link" type="button" id="heroResetBtn">Сбросить</button>
-                  <button class="hero-submit-dark" type="submit">Подобрать программу ↗</button>
-                </div>
-              </form>
-
-              <div class="hero-anchor-links">
-                <a href="#aboutFacultyAnchor">О факультете</a>
-                <a href="#keepersAnchor">Кафедры</a>
-                <button type="button" data-view-btn="admission">Как поступить</button>
               </div>
-            </div>
 
-            <div class="hero-mascots-stage">
-              <img class="hero-mascots-img" id="stickerHero" alt="Команда хранителей кафедр СКИБД" />
+              <div class="hero-card-actions">
+                <button class="hero-submit-dark" type="submit">Подобрать ↗</button>
+              </div>
+
+              <div class="hero-selects-grid" id="heroSelectsGrid" hidden>
+                <label class="hero-select-box">
+                  <span>Уровень образования</span>
+                  <select id="heroSituationSelect">
+                    <option value="all">Все уровни</option>
+                    <option value="nine">Колледж (после 9 кл.)</option>
+                    <option value="eleven">Бакалавриат (после 11 кл.)</option>
+                    <option value="college">После колледжа</option>
+                    <option value="higher">Магистратура и аспирантура</option>
+                  </select>
+                </label>
+                <label class="hero-select-box">
+                  <span>Кафедра</span>
+                  <select id="heroDeptSelect">
+                    <option value="all">Любая кафедра</option>
+                  </select>
+                </label>
+                <button class="hero-reset-link" type="button" id="heroResetBtn">Сбросить</button>
+              </div>
+            </form>
+
+            <div class="hero-anchor-links">
+              <button type="button" id="heroFiltersToggleBtn" aria-expanded="false">Фильтры +</button>
+              <a href="#aboutFacultyAnchor">О факультете</a>
+              <a href="#keepersAnchor">Кафедры</a>
+              <button type="button" data-view-btn="admission">Как поступить</button>
             </div>
           </div>
         </div>
+      </div>
+
+      <!-- Перекрывающая полупрозрачная плашка статистики -->
+      <div class="metrics">
+        <div><b>5</b><span>кафедр<br />факультета</span></div>
+        <div><b>4</b><span>уровня<br />образования</span></div>
+        <div><b>20</b><span>программ<br />и профилей</span></div>
       </div>
 
       <!-- 5 кафедр и их хранители -->
@@ -2969,11 +3070,11 @@ a { color: var(--burgundy); }
       // 2. Плавное появление карточек кафедр и секции О факультете при скролле
       if (window.ScrollTrigger) {
         gsap.fromTo(".keeper-card",
-          { y: 16, opacity: 0 },
+          { y: 12, opacity: 0.75 },
           {
-            y: 0, opacity: 1, duration: 0.45, stagger: 0.05, ease: "power2.out",
-            clearProps: "transform",
-            scrollTrigger: { trigger: ".keepers-grid", start: "top 94%", once: true }
+            y: 0, opacity: 1, duration: 0.32, stagger: 0.03, ease: "power2.out",
+            clearProps: "opacity,transform",
+            scrollTrigger: { trigger: ".keepers-grid", start: "top 95%", once: true }
           }
         );
         gsap.fromTo(".about-feature-card, .fan-card",
@@ -3042,12 +3143,25 @@ a { color: var(--burgundy); }
       });
     });
 
+    const filtersToggle = document.getElementById("heroFiltersToggleBtn");
+    const selectsGrid = document.getElementById("heroSelectsGrid");
+    if (filtersToggle && selectsGrid) {
+      filtersToggle.addEventListener("click", () => {
+        const nextHidden = !selectsGrid.hidden;
+        selectsGrid.hidden = nextHidden;
+        filtersToggle.setAttribute("aria-expanded", String(!nextHidden));
+        filtersToggle.textContent = nextHidden ? "Фильтры +" : "Фильтры −";
+      });
+    }
+
     const heroForm = document.getElementById("heroFinderForm");
     if (heroForm) {
       heroForm.addEventListener("submit", (e) => {
         e.preventDefault();
         const q = document.getElementById("heroSearchInput")?.value || "";
-        const situation = document.getElementById("heroSituationSelect")?.value || "all";
+        const sitQuick = document.getElementById("heroQuickTrajectory")?.value || "all";
+        const sitAdv = document.getElementById("heroSituationSelect")?.value || "all";
+        const situation = sitQuick !== "all" ? sitQuick : sitAdv;
         const dept = document.getElementById("heroDeptSelect")?.value || "all";
         const ege = document.getElementById("heroEgeSelect")?.value || "";
         applyQuickFilter({ q, situation, dept, ege });
@@ -3058,6 +3172,7 @@ a { color: var(--burgundy); }
     if (heroReset) {
       heroReset.addEventListener("click", () => {
         if (document.getElementById("heroSearchInput")) document.getElementById("heroSearchInput").value = "";
+        if (document.getElementById("heroQuickTrajectory")) document.getElementById("heroQuickTrajectory").value = "all";
         if (document.getElementById("heroSituationSelect")) document.getElementById("heroSituationSelect").value = "all";
         if (document.getElementById("heroDeptSelect")) document.getElementById("heroDeptSelect").value = "all";
         if (document.getElementById("heroEgeSelect")) document.getElementById("heroEgeSelect").value = "";
