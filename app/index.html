@@ -7,7 +7,7 @@
   <meta name="description" content="Навигатор абитуриента факультета СКИБД БГИИК: обзор факультета, 5 кафедр, 20 программ, условия поступления, документы, календарь, подготовка, общежитие и контакты." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <!-- {{FAVICON_TAG}} -->
   <script src="https://st.max.ru/js/max-web-app.js" async></script>
   <!-- {{STYLES_BLOCK}} -->
@@ -42,110 +42,108 @@
   </header>
 
   <main class="portal-main">
-    <!-- ══ ЭКРАН 1: ОБЗОР (ФИРМЕННЫЙ БОРДОВО-ЗОЛОТОЙ СТИЛЬ СКИБД) ═════════ -->
+    <!-- ══ ЭКРАН 1: ОБЗОР (КОРАЛЛОВО-ЖЁЛТЫЙ HERO КАК НА РЕФЕРЕНСЕ + СВЕТЛЫЙ UI) ═ -->
     <section class="view-pane" data-view="overview">
       <div class="band-hero">
+        <!-- Органическая жёлтая волна справа как на макете SKIBD_Refresh -->
+        <svg class="hero-yellow-wave" viewBox="0 0 700 620" fill="none" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M295 48C172 98 64 218 42 364C22 496 112 608 265 620H700V0C562 0 404 3 295 48Z" fill="#F6CA44"/>
+        </svg>
+
         <div class="wrap">
           <div class="hero-stage">
             <div class="hero-copy">
-              <span class="hero-kicker-pill">✦ Приёмная кампания 2026/27</span>
-              <h1>
-                Твой путь в культуре, медиа и творчестве!
-                <span class="hero-brand-line">Факультет СКИБД</span>
-              </h1>
-              <p class="hero-lead">Социально-культурная и библиотечно-информационная деятельность БГИИК. Познакомься с факультетом и подбери программу под свои интересы и ЕГЭ.</p>
+              <h1>Поступай правильно!</h1>
+              <p class="hero-lead">Факультет социально-культурной и библиотечно-информационной деятельности БГИИК</p>
 
-              <!-- Встроенный подборщик прямо в Hero -->
-              <form class="hero-finder-box" id="heroFinderForm">
-                <div class="hero-search-row">
-                  <span class="hero-search-icon" aria-hidden="true">🔍</span>
-                  <input class="hero-search-input" type="search" id="heroSearchInput" placeholder="Поиск: библиотека, дизайн, туризм..." aria-label="Поиск направления или профессии" />
-                  <button class="hero-search-submit" type="submit">Подобрать профиль →</button>
+              <!-- Белая объёмная карточка быстрого подбора прямо в Hero -->
+              <form class="hero-card-finder" id="heroFinderForm">
+                <div class="hero-card-tabs" role="tablist">
+                  <button class="hero-tab is-active" type="button" data-htab="name">По названию</button>
+                  <button class="hero-tab" type="button" data-htab="ege">По предметам ЕГЭ</button>
+                  <button class="hero-tab" type="button" data-htab="level">По траектории</button>
                 </div>
-                <div class="hero-level-pills" aria-label="Быстрый выбор траектории">
-                  <button class="hero-lvl-pill" type="button" data-hero-situation="nine">После 9 класса (СПО)</button>
-                  <button class="hero-lvl-pill" type="button" data-hero-situation="eleven">После 11 класса</button>
-                  <button class="hero-lvl-pill" type="button" data-hero-situation="college">После колледжа</button>
-                  <button class="hero-lvl-pill" type="button" data-hero-situation="higher">Магистратура и аспирантура</button>
+
+                <div class="hero-tab-pane" data-hpane="name">
+                  <input class="hero-search-input" type="search" id="heroSearchInput" placeholder="Название программы или код (например, 51.03.06)" aria-label="Название программы или код" />
+                </div>
+
+                <div class="hero-tab-pane" data-hpane="ege" hidden>
+                  <select class="hero-full-select" id="heroEgeSelect" aria-label="Предмет ЕГЭ">
+                    <option value="">Выберите предмет ЕГЭ</option>
+                    <option value="Русский язык">Русский язык</option>
+                    <option value="Обществознание">Обществознание</option>
+                    <option value="Литература">Литература</option>
+                    <option value="История">История</option>
+                    <option value="Иностранный язык">Иностранный язык</option>
+                    <option value="Биология">Биология</option>
+                    <option value="География">География</option>
+                  </select>
+                </div>
+
+                <div class="hero-tab-pane" data-hpane="level" hidden>
+                  <div class="hero-quick-pills">
+                    <button class="hero-q-pill" type="button" data-hero-situation="nine">Колледж (после 9 кл.)</button>
+                    <button class="hero-q-pill" type="button" data-hero-situation="eleven">Бакалавриат (после 11 кл.)</button>
+                    <button class="hero-q-pill" type="button" data-hero-situation="college">После колледжа</button>
+                    <button class="hero-q-pill" type="button" data-hero-situation="higher">Магистратура и аспирантура</button>
+                  </div>
+                </div>
+
+                <div class="hero-selects-grid">
+                  <label class="hero-select-box">
+                    <span>Уровень образования</span>
+                    <select id="heroSituationSelect">
+                      <option value="all">Все уровни</option>
+                      <option value="nine">Колледж (после 9 кл.)</option>
+                      <option value="eleven">Бакалавриат (после 11 кл.)</option>
+                      <option value="college">После колледжа</option>
+                      <option value="higher">Магистратура и аспирантура</option>
+                    </select>
+                  </label>
+                  <label class="hero-select-box">
+                    <span>Кафедра</span>
+                    <select id="heroDeptSelect">
+                      <option value="all">Любая кафедра</option>
+                    </select>
+                  </label>
+                </div>
+
+                <div class="hero-card-actions">
+                  <button class="hero-reset-link" type="button" id="heroResetBtn">Сбросить</button>
+                  <button class="hero-submit-dark" type="submit">Подобрать программу ↗</button>
                 </div>
               </form>
+
+              <div class="hero-anchor-links">
+                <a href="#aboutFacultyAnchor">О факультете</a>
+                <a href="#keepersAnchor">Кафедры</a>
+                <button type="button" data-view-btn="admission">Как поступить</button>
+              </div>
             </div>
 
             <div class="hero-mascots-stage">
-              <div class="hero-glow" aria-hidden="true"></div>
-              <div class="hero-float-badges" aria-hidden="true">
-                <span class="glass-badge gb-top">✦ 5 кафедр · 20 программ</span>
-                <span class="glass-badge gb-left">Бюджет и договор</span>
-                <span class="glass-badge gb-bottom">От СПО до аспирантуры ↗</span>
-              </div>
               <img class="hero-mascots-img" id="stickerHero" alt="Команда хранителей кафедр СКИБД" />
             </div>
           </div>
         </div>
-
-        <div class="hero-stats-bar">
-          <div class="wrap hero-stats-in">
-            <span><b>5</b> кафедр</span>
-            <span class="stats-sep">|</span>
-            <span><b>20</b> образовательных программ</span>
-            <span class="stats-sep">|</span>
-            <span><b>От СПО до аспирантуры</b></span>
-            <span class="stats-sep">|</span>
-            <span><b>1960</b> год основания БГИИК</span>
-          </div>
-        </div>
       </div>
 
-      <!-- 5 кафедр и их хранители в 1 ряд (5 колонок) -->
-      <div class="band-keepers">
+      <!-- 5 кафедр и их хранители -->
+      <div class="band-keepers" id="keepersAnchor">
         <div class="wrap">
           <div class="keepers-head">
             <div>
-              <h2>Наши направления и их хранители</h2>
-              <p>Каждый герой СКИБД представляет свою кафедру и её программы. Выбери то, что тебе ближе:</p>
+              <h2>Направления и кафедры</h2>
+              <p>Выберите кафедру, чтобы сразу перейти к её образовательным программам</p>
             </div>
           </div>
-
           <div id="departmentsPanel"></div>
-
-          <!-- Узкая полоса быстрого навигатора под 5 карточками -->
-          <form class="quick-nav-strip" id="quickNavForm">
-            <span class="quick-nav-title">Навигатор абитуриента 2026/27:</span>
-            <label class="quick-nav-field">
-              <span>Траектория</span>
-              <select id="quickSituationSelect">
-                <option value="all">Любая</option>
-                <option value="nine">После 9 класса (СПО)</option>
-                <option value="eleven">После 11 класса</option>
-                <option value="college">После колледжа</option>
-                <option value="higher">Магистратура / Аспирантура</option>
-              </select>
-            </label>
-            <label class="quick-nav-field">
-              <span>Предмет ЕГЭ</span>
-              <select id="quickEgeSelect">
-                <option value="">Любой предмет</option>
-                <option value="Русский язык">Русский язык</option>
-                <option value="Обществознание">Обществознание</option>
-                <option value="Литература">Литература</option>
-                <option value="История">История</option>
-                <option value="Иностранный язык">Иностранный язык</option>
-                <option value="Биология">Биология</option>
-                <option value="География">География</option>
-              </select>
-            </label>
-            <button class="quick-nav-btn" type="submit">Найти программу →</button>
-          </form>
         </div>
       </div>
 
-      <!-- Волнистая лента-акцент (вдохновлено MILU) -->
-      <div class="ribbon-divider" aria-hidden="true">
-        <span>✦ НАБОР 2026/27 · 5 КАФЕДР СКИБД · 20 ПРОГРАММ · БЮДЖЕТ И ДОГОВОР · ОТ КОЛЛЕДЖА ДО АСПИРАНТУРЫ · БЕЛГОРОД · БГИИК ✦</span>
-      </div>
-
-      <!-- О факультете (Веер цветных карточек как в MILU) -->
-      <div class="band-surface">
+      <!-- О факультете (чистый светлый блок без нумерации 01–04) -->
+      <div class="band-surface" id="aboutFacultyAnchor">
         <div class="wrap">
           <div class="about-split" style="margin-top:0;">
             <div class="about-story-sketch">
@@ -301,8 +299,8 @@
             <h3 class="sub-heading">Особые условия: целевое обучение и квоты (ОВЗ)</h3>
             <div class="special-split-art">
               <div class="art-showcase-box">
-                <img id="imgTargetCard" alt="Целевое обучение и мост в культуру" />
-                <span class="art-caption">Поступление с гарантированным первым рабочим местом или по отдельной квоте</span>
+                <img class="glass-3d-img" id="imgTargetIco" alt="Целевое обучение и квоты" />
+                <span class="art-caption">Поступление с поддержкой заказчика или по особой квоте</span>
               </div>
               <div id="specialConditionsPanel"></div>
             </div>
@@ -314,10 +312,10 @@
           <div class="docs-apply-split">
             <div class="doc-tabs-panel">
               <div class="doc-hero-strip">
-                <img id="imgDocsCard" alt="Пакет документов и подача онлайн" />
+                <img class="glass-3d-img" id="imgDocsIco" alt="Пакет документов" />
                 <div>
                   <h3 class="adm-block-title">Пакет документов</h3>
-                  <p class="adm-block-sub">Выберите уровень образования — список обновится:</p>
+                  <p class="adm-block-sub">Выберите уровень образования:</p>
                   <div class="seg-tabs" id="docTabs" style="margin-top:10px; margin-bottom:0;">
                     <button class="seg-btn is-active" type="button" data-doc="0">СПО</button>
                     <button class="seg-btn" type="button" data-doc="1">Бакалавриат</button>
@@ -371,27 +369,27 @@
           </div>
         </div>
 
-        <!-- Зона 1: До поступления (в стиле PlayLand / Blastup с большой 3D-иллюстрацией) -->
+        <!-- Зона 1: Подготовка к поступлению (единая 3D стеклянная иконка + чёткий заголовок) -->
         <div class="campus-zone campus-zone-prep">
           <div class="zone-hero-banner">
             <div class="zone-hero-copy">
-              <span class="zone-pill zone-pill-amber">До поступления</span>
-              <h3>Курсы, Дни открытых дверей и знакомство с факультетом</h3>
-              <p>Подготовьтесь к творческим испытаниям заранее, познакомьтесь с преподавателями и попробуйте себя в роли студента СКИБД на один день.</p>
+              <span class="zone-pill zone-pill-amber">Подготовка</span>
+              <h3>Подготовка к поступлению в СКИБД</h3>
+              <p>Подготовительные курсы для творческих испытаний, Дни открытых дверей и проект «Студент на один день».</p>
             </div>
-            <img class="zone-hero-art" id="imgPrepBanner" alt="Подготовка к поступлению в СКИБД" />
+            <img class="zone-hero-art glass-3d-img" id="imgCoursesIco" alt="Подготовительные курсы СКИБД" />
           </div>
           <div id="preparePanel"></div>
         </div>
 
-        <!-- Зона 2: Во время учёбы (асимметричный Bento-сплит с иллюстрацией слева и инфографикой справа) -->
+        <!-- Зона 2: Студенческая жизнь в БГИИК -->
         <div class="campus-zone campus-zone-life">
           <div class="life-bento-layout">
             <div class="life-art-panel">
-              <span class="zone-pill zone-pill-mint">Студенческая жизнь</span>
-              <h3>Общежитие, стипендии и поддержка студентов</h3>
-              <p>Комфортное проживание рядом с учебными корпусами, академические и повышенные стипендии, единое окно помощи и образовательный кредит 3%.</p>
-              <img id="imgLifeBanner" alt="Студенческая жизнь, общежитие и стипендии" />
+              <span class="zone-pill zone-pill-mint">Кампус и поддержка</span>
+              <h3>Студенческая жизнь и общежитие</h3>
+              <p>Проживание в общежитиях, академические и повышенные стипендии, единое окно помощи и образовательный кредит 3%.</p>
+              <img class="glass-3d-img" id="imgCampusIco" alt="Общежитие и студенческая поддержка" />
             </div>
             <div id="supportPanel"></div>
           </div>
@@ -399,15 +397,14 @@
       </div>
     </section>
 
-    <!-- ══ ЭКРАН 5: ЧАСТЫЕ ВОПРОСЫ (ОТДЕЛЬНО, 2 КОЛОНКИ КАК НА REFEREST) ═══ -->
+    <!-- ══ ЭКРАН 5: ЧАСТЫЕ ВОПРОСЫ (ЧИСТО, БЕЗ КАРТИНОК-СТИКЕРОВ) ══════════════ -->
     <section class="view-pane" data-view="faq" hidden>
       <div class="wrap">
         <div class="faq-split">
           <div class="faq-aside">
             <span class="eyebrow-pill">Полезно знать</span>
             <h2>Частые <span>вопросы</span></h2>
-            <p class="section-sub" style="margin-bottom:18px;">Ответы на главные вопросы абитуриентов и родителей — про поступление после 9 класса, ЕГЭ, документы, общежитие и образовательный кредит.</p>
-            <img class="section-sticker" id="stickerFaq" alt="Частые вопросы" style="margin-bottom:18px;" />
+            <p class="section-sub" style="margin-bottom:20px;">Ответы на главные вопросы абитуриентов и родителей — про поступление после 9 класса, ЕГЭ, документы, общежитие и образовательный кредит.</p>
             <div>
               <button class="btn btn-primary" type="button" data-view-btn="contacts">Задать вопрос приёмной комиссии →</button>
             </div>

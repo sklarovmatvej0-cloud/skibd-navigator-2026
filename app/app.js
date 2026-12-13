@@ -575,7 +575,6 @@
         ${(block.stages || []).map((s) => `
           <div class="cal-item">
             <div class="cal-date-box">
-              <span class="cal-stage-label">Этап ${s.num}</span>
               <strong class="cal-date-text">${s.dates}</strong>
             </div>
             <div class="cal-rail" aria-hidden="true"><span class="cal-dot"></span></div>
@@ -634,11 +633,10 @@
     const map = [
       ["stickerHero", "hero"],
       ["stickerCalendar", "calendar"],
-      ["stickerFaq", "faq"],
-      ["imgPrepBanner", "prep_banner"],
-      ["imgLifeBanner", "life_banner"],
-      ["imgDocsCard", "docs_card"],
-      ["imgTargetCard", "target_card"]
+      ["imgCoursesIco", "ico_courses"],
+      ["imgDocsIco", "ico_docs"],
+      ["imgCampusIco", "ico_campus"],
+      ["imgTargetIco", "ico_target"]
     ];
     map.forEach(([id, key]) => {
       const el = document.getElementById(id);
@@ -787,13 +785,11 @@
     mm.add("(prefers-reduced-motion: no-preference)", () => {
       // 1. Благородный плавный вход Hero (без дёрганья и качания)
       const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
-      tl.from(".hero-kicker-pill", { y: 12, opacity: 0, duration: 0.42 })
-        .from(".hero-copy h1", { y: 18, opacity: 0, duration: 0.55 }, "-=0.25")
-        .from(".hero-lead", { y: 14, opacity: 0, duration: 0.45 }, "-=0.3")
-        .from(".hero-finder-box", { y: 16, opacity: 0, duration: 0.5 }, "-=0.28")
-        .from(".hero-mascots-img", { scale: 0.96, opacity: 0, duration: 0.75, ease: "power2.out" }, "-=0.45")
-        .from(".glass-badge", { y: 10, opacity: 0, duration: 0.45, stagger: 0.08 }, "-=0.4")
-        .from(".hero-stats-in > span", { y: 8, opacity: 0, duration: 0.35, stagger: 0.04 }, "-=0.3");
+      tl.from(".hero-copy h1", { y: 16, opacity: 0, duration: 0.48 })
+        .from(".hero-lead", { y: 12, opacity: 0, duration: 0.42 }, "-=0.28")
+        .from(".hero-card-finder", { y: 16, opacity: 0, duration: 0.5 }, "-=0.25")
+        .from(".hero-mascots-img", { scale: 0.96, opacity: 0, duration: 0.65, ease: "power2.out" }, "-=0.45")
+        .from(".hero-anchor-links", { y: 8, opacity: 0, duration: 0.35 }, "-=0.3");
 
       // 2. Плавное появление карточек кафедр и секции О факультете при скролле
       if (window.ScrollTrigger) {
@@ -805,17 +801,11 @@
             scrollTrigger: { trigger: ".keepers-grid", start: "top 92%", once: true }
           }
         );
-        gsap.fromTo(".quick-nav-strip",
-          { y: 14, opacity: 0 },
-          {
-            y: 0, opacity: 1, duration: 0.45, ease: "power2.out",
-            scrollTrigger: { trigger: ".quick-nav-strip", start: "top 95%", once: true }
-          }
-        );
         gsap.fromTo(".about-story-sketch, .fan-card",
           { y: 16, opacity: 0 },
           {
             y: 0, opacity: 1, duration: 0.5, stagger: 0.06, ease: "power2.out",
+            clearProps: "transform",
             scrollTrigger: { trigger: ".about-split", start: "top 94%", once: true }
           }
         );
@@ -823,7 +813,7 @@
     });
   }
 
-  function applyQuickFilter({ q, situation, ege }) {
+  function applyQuickFilter({ q, situation, ege, dept }) {
     if (typeof q === "string") {
       state.search = q.trim();
       const si = document.getElementById("searchInput");
@@ -833,6 +823,12 @@
       state.situation = situation;
       document.querySelectorAll("#situationChips [data-situation]").forEach((b) => {
         b.classList.toggle("is-active", b.getAttribute("data-situation") === situation);
+      });
+    }
+    if (dept) {
+      state.dept = dept;
+      document.querySelectorAll("#deptChips [data-dept]").forEach((b) => {
+        b.classList.toggle("is-active", b.getAttribute("data-dept") === dept);
       });
     }
     if (typeof ege === "string") {
@@ -849,28 +845,55 @@
   }
 
   function initHeroFinder() {
+    // Populate department options in Hero card
+    const heroDept = document.getElementById("heroDeptSelect");
+    if (heroDept) {
+      (DATA.departments || []).forEach((d) => {
+        const opt = document.createElement("option");
+        opt.value = d.id;
+        opt.textContent = d.short ? `${d.short} — ${d.name}` : d.name;
+        heroDept.appendChild(opt);
+      });
+    }
+
+    // Switch Hero finder tabs (По названию | По предметам ЕГЭ | По траектории)
+    document.querySelectorAll("[data-htab]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const tab = btn.getAttribute("data-htab");
+        document.querySelectorAll("[data-htab]").forEach((b) => b.classList.toggle("is-active", b === btn));
+        document.querySelectorAll("[data-hpane]").forEach((pane) => {
+          pane.hidden = pane.getAttribute("data-hpane") !== tab;
+        });
+      });
+    });
+
     const heroForm = document.getElementById("heroFinderForm");
     if (heroForm) {
       heroForm.addEventListener("submit", (e) => {
         e.preventDefault();
-        const val = document.getElementById("heroSearchInput")?.value || "";
-        applyQuickFilter({ q: val, situation: "all", ege: "" });
+        const q = document.getElementById("heroSearchInput")?.value || "";
+        const situation = document.getElementById("heroSituationSelect")?.value || "all";
+        const dept = document.getElementById("heroDeptSelect")?.value || "all";
+        const ege = document.getElementById("heroEgeSelect")?.value || "";
+        applyQuickFilter({ q, situation, dept, ege });
       });
     }
+
+    const heroReset = document.getElementById("heroResetBtn");
+    if (heroReset) {
+      heroReset.addEventListener("click", () => {
+        if (document.getElementById("heroSearchInput")) document.getElementById("heroSearchInput").value = "";
+        if (document.getElementById("heroSituationSelect")) document.getElementById("heroSituationSelect").value = "all";
+        if (document.getElementById("heroDeptSelect")) document.getElementById("heroDeptSelect").value = "all";
+        if (document.getElementById("heroEgeSelect")) document.getElementById("heroEgeSelect").value = "";
+      });
+    }
+
     document.querySelectorAll("[data-hero-situation]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        applyQuickFilter({ q: "", situation: btn.getAttribute("data-hero-situation"), ege: "" });
+        applyQuickFilter({ q: "", situation: btn.getAttribute("data-hero-situation"), dept: "all", ege: "" });
       });
     });
-    const quickForm = document.getElementById("quickNavForm");
-    if (quickForm) {
-      quickForm.addEventListener("submit", (e) => {
-        e.preventDefault();
-        const sit = document.getElementById("quickSituationSelect")?.value || "all";
-        const ege = document.getElementById("quickEgeSelect")?.value || "";
-        applyQuickFilter({ q: "", situation: sit, ege });
-      });
-    }
   }
 
   function renderLinksList(links) {
@@ -916,7 +939,6 @@
     if (aboutPanel && portal.about) {
       aboutPanel.innerHTML = (portal.about.cards || []).map((c, idx) => `
         <div class="fan-card fan-card-${idx}">
-          <div class="fan-num">0${idx + 1}</div>
           <h3>${c.title}</h3>
           <p>${c.text}</p>
           ${c.link_url ? `<a class="fan-link" href="${c.link_url}" target="_blank" rel="noopener">${c.link_label}</a>` : ""}

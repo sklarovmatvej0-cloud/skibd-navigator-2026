@@ -5,53 +5,52 @@
    ═══════════════════════════════════════════════════════════════════════════ */
 
 :root {
-  --bg: #faf7f2;
-  --bg-alt: #f3eee5;
-  --surface: #ffffff;
-  --surface-2: #f7f3ec;
-  --ink: #1b1520;
-  --muted: #5d5566;
-  --line: rgba(27, 21, 32, 0.10);
-  --line-strong: rgba(27, 21, 32, 0.18);
-  --line-soft: rgba(27, 21, 32, 0.06);
+  --bg: #f6f7fa;
+  --bg-alt: #eef0f5;
+  --surface: rgba(255, 255, 255, 0.86);
+  --surface-2: #f3f5f9;
+  --ink: #14161f;
+  --muted: #5a6072;
+  --line: rgba(20, 22, 31, 0.08);
+  --line-strong: rgba(20, 22, 31, 0.15);
+  --line-soft: rgba(20, 22, 31, 0.05);
 
-  --burgundy: #8e1b3a;
-  --burgundy-deep: #5e0d25;
-  --gold: #f5c563;
-  --gold-deep: #d99b26;
+  --burgundy: #d9382e;
+  --burgundy-deep: #b8242c;
+  --gold: #f6ca44;
+  --gold-deep: #dfa51f;
 
-  --wash-yellow: #fff3c9;
-  --wash-coral: #ffe2e8;
-  --wash-mint: #dcf7ec;
-  --wash-sky: #e0f0ff;
-  --wash-lilac: #ede6ff;
+  --wash-yellow: #fff5d6;
+  --wash-coral: #ffe6e8;
+  --wash-mint: #e1f8ee;
+  --wash-sky: #e4f1ff;
+  --wash-lilac: #efeaff;
 
-  --accent-coral: #b8244b;
-  --accent-mint: #158055;
+  --accent-coral: #d9382e;
+  --accent-mint: #128054;
   --accent-blue: #1d5fd6;
 
   /* Акценты кафедр */
   --dept-skdt: #0b5cab;
-  --dept-skdt-bg: #e0f0ff;
+  --dept-skdt-bg: #e4f1ff;
   --dept-bit: #b81d44;
-  --dept-bit-bg: #ffe2e8;
+  --dept-bit-bg: #ffe6e8;
   --dept-knk: #9a5308;
-  --dept-knk-bg: #ffecd1;
+  --dept-knk-bg: #fff1d6;
   --dept-rkd: #5b30b8;
-  --dept-rkd-bg: #ede6ff;
+  --dept-rkd-bg: #efeaff;
   --dept-ped: #12704a;
-  --dept-ped-bg: #dcf7ec;
+  --dept-ped-bg: #e1f8ee;
 
-  --radius-sm: 14px;
-  --radius-md: 20px;
-  --radius-lg: 26px;
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --radius-lg: 20px;
 
-  --shadow-sm: 0 4px 14px rgba(27, 21, 32, 0.05);
-  --shadow-md: 0 12px 30px rgba(27, 21, 32, 0.07);
-  --shadow-lg: 0 22px 48px rgba(27, 21, 32, 0.11);
+  --shadow-sm: 0 4px 14px rgba(20, 22, 31, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  --shadow-md: 0 12px 32px rgba(20, 22, 31, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --shadow-lg: 0 20px 44px rgba(20, 22, 31, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.9);
 
-  --font-sans: "Onest", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-hand: "Caveat", cursive;
+  --font-sans: "Golos Text", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -70,8 +69,8 @@ body {
   min-height: 100vh;
   background-color: var(--bg);
   background-image:
-    radial-gradient(circle at 8% 12%, rgba(255, 236, 209, 0.55) 0%, transparent 35%),
-    radial-gradient(circle at 92% 28%, rgba(237, 230, 255, 0.45) 0%, transparent 38%);
+    radial-gradient(circle at 8% 15%, rgba(255, 240, 210, 0.5) 0%, transparent 34%),
+    radial-gradient(circle at 92% 35%, rgba(232, 238, 255, 0.55) 0%, transparent 36%);
   color: var(--ink);
 }
 
@@ -294,215 +293,207 @@ a { color: var(--burgundy); }
   color: var(--ink);
 }
 
-/* ── HERO (Акцентный глубокий бордовый первый экран под полные маскоты) ── */
+/* ── HERO (Яркий кораллово-жёлтый как на SKIBD_Refresh + объёмное стекло) ─ */
 .band-hero {
   position: relative;
-  padding: 36px 0 0;
-  background:
-    radial-gradient(ellipse 65% 75% at 76% 48%, rgba(181, 42, 76, 0.34) 0%, transparent 66%),
-    radial-gradient(ellipse 50% 60% at 80% 45%, rgba(245, 197, 99, 0.16) 0%, transparent 60%),
-    linear-gradient(155deg, #270914 0%, #160910 58%, #0d080d 100%);
+  padding: 40px 0 38px;
+  background: linear-gradient(120deg, #dc3b31 0%, #c82839 100%);
   color: #ffffff;
   overflow: hidden;
 }
 
-.hero-stage {
-  display: grid;
-  grid-template-columns: 1.05fr 0.95fr;
-  align-items: center;
-  gap: 28px;
-  padding-bottom: 28px;
+.hero-yellow-wave {
+  position: absolute;
+  top: 0;
+  right: 0;
+  height: 100%;
+  width: min(56vw, 760px);
+  pointer-events: none;
+  z-index: 0;
 }
 
-.hero-kicker-pill {
-  display: inline-flex;
+.hero-stage {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 0.96fr 1.04fr;
   align-items: center;
-  gap: 6px;
-  padding: 6px 14px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.10);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  color: var(--gold);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  margin-bottom: 14px;
+  gap: 32px;
 }
 
 .hero-stage h1 {
-  font-size: clamp(32px, 4.1vw, 48px);
+  font-size: clamp(36px, 4.8vw, 56px);
   font-weight: 800;
-  line-height: 1.08;
+  line-height: 1.04;
   color: #ffffff;
   margin-bottom: 12px;
 }
 
-.hero-brand-line {
-  display: block;
-  margin-top: 6px;
-  font-size: clamp(30px, 3.8vw, 44px);
-  background: linear-gradient(95deg, #ffe08a 0%, #f5c563 50%, #ffa8b5 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
 .hero-lead {
-  font-size: 15.5px;
-  line-height: 1.6;
-  color: rgba(255, 255, 255, 0.84);
-  max-width: 540px;
+  font-size: 16.5px;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.92);
+  max-width: 490px;
   margin: 0 0 22px;
 }
 
-.hero-finder-box {
-  background: rgba(255, 255, 255, 0.08);
-  backdrop-filter: blur(18px);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  border-radius: 22px;
-  padding: 12px;
-  max-width: 590px;
-  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.35);
+/* Белая стеклянная карточка быстрого подбора в Hero (SKIBD_Refresh + Revolut) */
+.hero-card-finder {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 20px;
+  padding: 18px 20px 18px;
+  max-width: 520px;
+  box-shadow: 0 22px 48px rgba(90, 12, 18, 0.24);
+  color: var(--ink);
 }
 
-.hero-search-row {
+.hero-card-tabs {
   display: flex;
   align-items: center;
-  gap: 8px;
-  background: #ffffff;
-  border-radius: 15px;
-  padding: 5px 5px 5px 14px;
+  gap: 18px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 14px;
 }
-
-.hero-search-icon { font-size: 15px; opacity: 0.65; flex: 0 0 auto; }
-
-.hero-search-input {
-  flex: 1 1 auto;
-  min-width: 0;
+.hero-tab {
   border: none;
   background: transparent;
+  padding: 6px 2px 10px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--muted);
+  cursor: pointer;
+  position: relative;
+}
+.hero-tab.is-active { color: var(--burgundy); }
+.hero-tab.is-active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2.5px;
+  border-radius: 2px;
+  background: var(--burgundy);
+}
+
+.hero-search-input, .hero-full-select {
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--line-strong);
+  background: #ffffff;
   font-size: 14px;
   color: var(--ink);
-  padding: 9px 4px;
   outline: none;
 }
-.hero-search-input::placeholder { color: #7e7588; }
+.hero-search-input:focus, .hero-full-select:focus { border-color: var(--burgundy); }
+.hero-search-input::placeholder { color: #8c92a2; }
 
-.hero-search-submit {
-  flex: 0 0 auto;
-  border: none;
-  border-radius: 11px;
-  background: linear-gradient(135deg, var(--gold) 0%, #eca93a 100%);
-  color: #211202;
-  font-size: 13.5px;
-  font-weight: 800;
-  padding: 11px 18px;
-  cursor: pointer;
-  transition: transform 0.15s ease, filter 0.15s ease;
-}
-.hero-search-submit:hover { transform: translateY(-1px); filter: brightness(1.05); }
-
-.hero-level-pills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 7px;
-  margin-top: 10px;
-}
-
-.hero-lvl-pill {
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  background: rgba(255, 255, 255, 0.08);
-  color: #ffffff;
-  font-size: 12.5px;
-  font-weight: 600;
-  padding: 6px 13px;
+.hero-quick-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.hero-q-pill {
+  border: 1px solid var(--line-strong);
+  background: var(--surface-2);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 6px 11px;
   border-radius: 999px;
   cursor: pointer;
-  transition: background 0.15s ease, color 0.15s ease;
 }
-.hero-lvl-pill:hover { background: #ffffff; color: var(--burgundy-deep); }
+.hero-q-pill:hover { background: var(--burgundy); color: #ffffff; border-color: transparent; }
 
-/* Правая часть Hero: полная композиция маскотов встроена в тёмный фон */
+.hero-selects-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+.hero-select-box { display: grid; gap: 4px; }
+.hero-select-box span { font-size: 11.5px; font-weight: 700; color: var(--muted); }
+.hero-select-box select {
+  width: 100%;
+  padding: 9px 12px;
+  border-radius: 11px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface-2);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.hero-card-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 14px;
+}
+.hero-reset-link {
+  border: none;
+  background: none;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 6px 4px;
+}
+.hero-reset-link:hover { color: var(--ink); }
+
+.hero-submit-dark {
+  border: none;
+  border-radius: 999px;
+  background: #16181f;
+  color: #ffffff;
+  font-size: 13.5px;
+  font-weight: 700;
+  padding: 11px 20px;
+  cursor: pointer;
+  box-shadow: 0 10px 22px rgba(22, 24, 31, 0.25);
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+.hero-submit-dark:hover { background: #262a36; transform: translateY(-1px); }
+
+.hero-anchor-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-top: 18px;
+}
+.hero-anchor-links a, .hero-anchor-links button {
+  border: none;
+  background: none;
+  padding: 0;
+  color: rgba(255, 255, 255, 0.94);
+  font-size: 13.5px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+.hero-anchor-links a:hover, .hero-anchor-links button:hover { text-decoration: underline; }
+
+/* Правая часть Hero: чистая вырезанная команда на жёлтой волне без чёрного фона */
 .hero-mascots-stage {
   position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 12px 0;
-  isolation: isolate;
 }
-
-.hero-glow {
-  position: absolute;
-  inset: 6% 4%;
-  background: radial-gradient(circle at 50% 52%, rgba(245, 197, 99, 0.24) 0%, rgba(158, 31, 66, 0.28) 48%, transparent 72%);
-  filter: blur(28px);
-  z-index: -1;
-  pointer-events: none;
-}
-
 .hero-mascots-img {
   width: 100%;
-  max-width: 540px;
+  max-width: 560px;
   height: auto;
   object-fit: contain;
-  -webkit-mask-image: radial-gradient(ellipse 92% 90% at 50% 50%, #000 66%, transparent 99%);
-  mask-image: radial-gradient(ellipse 92% 90% at 50% 50%, #000 66%, transparent 99%);
-  filter: drop-shadow(0 22px 34px rgba(0, 0, 0, 0.45));
+  filter: drop-shadow(0 18px 28px rgba(96, 48, 0, 0.20));
 }
 
-.hero-float-badges { position: absolute; inset: 0; pointer-events: none; z-index: 3; }
-
-.glass-badge {
-  position: absolute;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 8px 15px;
-  border-radius: 999px;
-  background: rgba(24, 15, 28, 0.78);
-  backdrop-filter: blur(14px);
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.35);
-  font-size: 12.5px;
-  font-weight: 700;
-  color: #ffffff;
-  white-space: nowrap;
-}
-.gb-top { top: 6px; right: 12px; color: var(--gold); border-color: rgba(245, 197, 99, 0.38); }
-.gb-left { top: 22px; left: 0; }
-.gb-bottom { bottom: 6px; right: 18px; background: rgba(142, 27, 58, 0.85); border-color: rgba(255, 180, 198, 0.32); }
-
-.hero-stats-bar {
-  background: rgba(0, 0, 0, 0.25);
-  border-top: 1px solid rgba(255, 255, 255, 0.14);
-  padding: 13px 0;
-}
-.hero-stats-in {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px 20px;
-  font-size: 13.5px;
-  color: rgba(255, 255, 255, 0.85);
-}
-.hero-stats-in b { color: var(--gold); font-size: 15.5px; }
-.stats-sep { opacity: 0.30; }
-
-/* ── 5 кафедр и их хранители (Светлые карточки + тёмная витрина маскота) ── */
+/* ── 5 кафедр и их хранители (Светлые стеклянные карточки БЕЗ чёрного фона) ─ */
 .band-keepers {
   background: var(--bg);
-  padding: 46px 0 48px;
+  padding: 48px 0 52px;
 }
 
-.keepers-head h2 {
-  font-size: clamp(24px, 3vw, 34px);
-  font-weight: 800;
-  color: var(--ink);
-  margin-bottom: 6px;
-}
+.keepers-head h2 { font-size: clamp(24px, 3vw, 34px); font-weight: 800; color: var(--ink); margin-bottom: 6px; }
 .keepers-head p { margin: 0 0 24px; font-size: 15px; color: var(--muted); }
 
 .keepers-grid {
@@ -513,63 +504,44 @@ a { color: var(--burgundy); }
 }
 
 .keeper-card {
-  background: #ffffff;
+  background: var(--surface);
+  backdrop-filter: blur(16px);
   border: 1px solid var(--line);
-  border-radius: 22px;
+  border-radius: 18px;
   overflow: hidden;
   display: flex;
   flex-direction: column;
   box-shadow: var(--shadow-md);
-  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
-.keeper-card:hover {
-  transform: translateY(-5px);
-  box-shadow: var(--shadow-lg);
-}
+.keeper-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
 
-/* Тёмная сцена прожектора внутри светлой карточки: маскоты 100% в полный рост */
+/* Светлая цветная сцена для чисто вырезанного маскота в полный рост */
 .keeper-banner {
   position: relative;
-  height: 218px;
-  background: #060508;
+  height: 210px;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 8px 8px 4px;
-  isolation: isolate;
+  padding: 10px 10px 6px;
 }
-.keeper-banner::before {
-  content: "";
-  position: absolute;
-  inset: 12% 10% 4%;
-  border-radius: 50%;
-  filter: blur(24px);
-  opacity: 0.72;
-  z-index: 0;
-  transition: opacity 0.22s ease, transform 0.22s ease;
-}
-.keeper-card:hover .keeper-banner::before { opacity: 1; transform: scale(1.06); }
-
-.keeper-dept-skdt .keeper-banner::before { background: radial-gradient(circle, rgba(56, 189, 248, 0.72) 0%, transparent 70%); }
-.keeper-dept-bit  .keeper-banner::before { background: radial-gradient(circle, rgba(244, 63, 94, 0.74) 0%, transparent 70%); }
-.keeper-dept-knk  .keeper-banner::before { background: radial-gradient(circle, rgba(245, 158, 11, 0.72) 0%, transparent 70%); }
-.keeper-dept-rkd  .keeper-banner::before { background: radial-gradient(circle, rgba(139, 92, 246, 0.74) 0%, transparent 70%); }
-.keeper-dept-ped  .keeper-banner::before { background: radial-gradient(circle, rgba(16, 185, 129, 0.72) 0%, transparent 70%); }
+.keeper-dept-skdt .keeper-banner { background: linear-gradient(155deg, #e0f2ff 0%, #c7e5ff 100%); }
+.keeper-dept-bit  .keeper-banner { background: linear-gradient(155deg, #ffe5ea 0%, #ffcbd5 100%); }
+.keeper-dept-knk  .keeper-banner { background: linear-gradient(155deg, #fff2d1 0%, #ffe09e 100%); }
+.keeper-dept-rkd  .keeper-banner { background: linear-gradient(155deg, #efe8ff 0%, #ddd0ff 100%); }
+.keeper-dept-ped  .keeper-banner { background: linear-gradient(155deg, #dcf8ec 0%, #baeede 100%); }
 
 .keeper-mascot {
-  position: relative;
-  z-index: 1;
   width: 100%;
   height: 100%;
   object-fit: contain;
-  -webkit-mask-image: radial-gradient(ellipse 88% 92% at 50% 50%, #000 72%, transparent 100%);
-  mask-image: radial-gradient(ellipse 88% 92% at 50% 50%, #000 72%, transparent 100%);
-  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+  filter: drop-shadow(0 8px 14px rgba(20, 22, 31, 0.14));
+  transition: transform 0.22s ease;
 }
 .keeper-card:hover .keeper-mascot { transform: scale(1.04); }
 
 .keeper-body {
-  padding: 15px 15px 16px;
+  padding: 14px 15px 16px;
   display: flex;
   flex-direction: column;
   flex: 1 1 auto;
@@ -1502,12 +1474,18 @@ a { color: var(--burgundy); }
   gap: 14px;
   align-items: center;
 }
+/* Единые 3D-стеклянные иконки растворяются на светлом фоне без рамок */
+.glass-3d-img {
+  mix-blend-mode: multiply;
+  object-fit: contain;
+}
+
 .drawer-hero-sticker {
   width: 104px;
   height: 124px;
   padding: 6px;
   border-radius: 16px;
-  background: #09070c;
+  background: var(--surface-2);
   object-fit: contain;
 }
 .drawer-hero h2 { margin: 4px 0 6px; font-size: 20px; font-weight: 800; line-height: 1.24; color: var(--ink); }
