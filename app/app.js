@@ -582,29 +582,28 @@
 
   function renderDepartmentsAndFaq() {
     const depts = document.getElementById("departmentsPanel");
-    depts.innerHTML = `<div class="dept-bento">${(DATA.departments || []).map((d, idx) => {
+    depts.innerHTML = `<div class="keepers-grid">${(DATA.departments || []).map((d) => {
       const st = STICKERS["dept_" + d.id] || "";
-      const progCount = (DATA.programs || []).filter((p) => p.dept === d.id).length;
+      const deptProgs = (DATA.programs || []).filter((p) => p.dept === d.id);
+      const levels = [...new Set(deptProgs.map((p) => p.level))].join(" / ");
       return `
-        <div class="dept-card${idx === 0 ? " dept-card-wide" : ""}">
-          <div class="dept-card-body">
-            <div class="dept-card-top">
+        <article class="keeper-card keeper-${deptClass(d.id)}">
+          <div class="keeper-banner">
+            ${st ? `<img class="keeper-mascot" src="${st}" alt="${d.short}" />` : ""}
+          </div>
+          <div class="keeper-body">
+            <div class="keeper-title-row">
               <span class="dept-pill ${deptClass(d.id)}">${d.short || d.id}</span>
-              <span class="dept-count-tag">${progCount} прогр.</span>
+              <span class="keeper-count">${deptProgs.length} прогр.</span>
             </div>
-            <h3 class="dept-card-title">${d.name}</h3>
-            <p class="dept-card-summary">${d.summary || ""}</p>
-            <p class="dept-card-meta">
-              <strong>Зав. кафедрой:</strong> ${d.head || "—"}<br>
-              <strong>Адрес:</strong> ${d.address || "—"}<br>
-              <strong>Тел.:</strong> ${d.phone || "—"} · ${d.email || ""}
-            </p>
-            <button class="btn btn-secondary btn-sm" type="button" data-filter-dept="${d.id}">
-              Программы кафедры →
+            <h3 class="keeper-name">${d.name}</h3>
+            <p class="keeper-summary">${d.summary || ""}</p>
+            <div class="keeper-levels">${levels || "Программы подготовки"}</div>
+            <button class="keeper-btn" type="button" data-filter-dept="${d.id}">
+              Программы →
             </button>
           </div>
-          ${st ? `<img class="dept-card-sticker" src="${st}" alt="${d.short}" />` : ""}
-        </div>`;
+        </article>`;
     }).join("")}</div>`;
 
     depts.querySelectorAll("[data-filter-dept]").forEach((btn) => {
@@ -758,70 +757,57 @@
     renderRoute("nine");
     renderCalendar();
     renderDepartmentsAndFaq();
-    initDeck();
+    initHeroFinder();
   }
 
-  function initDeck() {
-    const tabs = document.querySelectorAll("#deckTabs [data-deck-idx]");
-    const card = document.getElementById("deckFrontCard");
-    if (!tabs.length || !card) return;
-    const slides = [
-      {
-        tag: "Творчество + практика",
-        tagClass: "tilt-lilac",
-        theme: "deck-theme-amber",
-        title: "Креатив и медиапроекты",
-        desc: "Студенты учатся не только теории: они ставят культурные события, запускают медиапроекты, работают с публикой и осваивают продюсирование.",
-        chips: ["Событийный менеджмент", "Арт-проекты", "Сцена и медиа"],
-        view: "programs"
-      },
-      {
-        tag: "Цифровая среда",
-        tagClass: "tilt-sky",
-        theme: "deck-theme-sky",
-        title: "IT и информационные ресурсы",
-        desc: "Современные библиотеки, информационно-аналитические центры, веб-проекты и цифровые архивы — гуманитарные профессии с сильным IT-инструментарием.",
-        chips: ["Цифровые библиотеки", "Аналитика данных", "Медиакоммуникации"],
-        view: "programs"
-      },
-      {
-        tag: "С первого курса",
-        tagClass: "tilt-gold",
-        theme: "deck-theme-mint",
-        title: "Практика с первых курсов",
-        desc: "Базы практики — музеи, театры, библиотеки, образовательные центры и медиаплощадки Белгорода и области. Портфолио собирается ещё во время учёбы.",
-        chips: ["Музеи и театры", "Школы и вузы", "Реальное портфолио"],
-        view: "campus"
-      },
-      {
-        tag: "Все уровни",
-        tagClass: "tilt-coral",
-        theme: "deck-theme-lilac",
-        title: "Непрерывная траектория",
-        desc: "На факультете СКИБД можно поступить после 9 класса в СПО, продолжить обучение в бакалавриате, поступить в магистратуру и защититься в аспирантуре.",
-        chips: ["СПО после 9 кл.", "Бакалавриат", "Магистратура и аспирантура"],
-        view: "admission"
-      }
-    ];
-    tabs.forEach((btn) => {
+  function applyQuickFilter({ q, situation, ege }) {
+    if (typeof q === "string") {
+      state.q = q.trim();
+      const si = document.getElementById("searchInput");
+      if (si) si.value = state.q;
+    }
+    if (situation) {
+      state.situation = situation;
+      document.querySelectorAll("#situationChips [data-situation]").forEach((b) => {
+        b.classList.toggle("is-active", b.getAttribute("data-situation") === situation);
+      });
+    }
+    if (typeof ege === "string") {
+      state.ege.clear();
+      if (ege) state.ege.add(ege);
+      document.querySelectorAll("#egeChips [data-ege]").forEach((b) => {
+        const active = state.ege.has(b.getAttribute("data-ege"));
+        b.classList.toggle("is-active", active);
+        b.setAttribute("aria-pressed", active ? "true" : "false");
+      });
+    }
+    renderPrograms();
+    setView("programs");
+  }
+
+  function initHeroFinder() {
+    const heroForm = document.getElementById("heroFinderForm");
+    if (heroForm) {
+      heroForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const val = document.getElementById("heroSearchInput")?.value || "";
+        applyQuickFilter({ q: val, situation: "all", ege: "" });
+      });
+    }
+    document.querySelectorAll("[data-hero-situation]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        const idx = Number(btn.getAttribute("data-deck-idx")) || 0;
-        const s = slides[idx] || slides[0];
-        tabs.forEach((b) => {
-          const active = b === btn;
-          b.classList.toggle("is-active", active);
-          b.setAttribute("aria-selected", active ? "true" : "false");
-        });
-        card.className = "deck-front-card " + s.theme;
-        const tagEl = document.getElementById("deckCardTag");
-        tagEl.className = "tilt-badge " + s.tagClass;
-        tagEl.textContent = s.tag;
-        document.getElementById("deckCardTitle").textContent = s.title;
-        document.getElementById("deckCardDesc").textContent = s.desc;
-        document.getElementById("deckCardChips").innerHTML = s.chips.map((c) => `<span>${c}</span>`).join("");
-        document.getElementById("deckCardCta").setAttribute("data-view-btn", s.view);
+        applyQuickFilter({ q: "", situation: btn.getAttribute("data-hero-situation"), ege: "" });
       });
     });
+    const quickForm = document.getElementById("quickNavForm");
+    if (quickForm) {
+      quickForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const sit = document.getElementById("quickSituationSelect")?.value || "all";
+        const ege = document.getElementById("quickEgeSelect")?.value || "";
+        applyQuickFilter({ q: "", situation: sit, ege });
+      });
+    }
   }
 
   function renderLinksList(links) {
