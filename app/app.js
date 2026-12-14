@@ -9,6 +9,28 @@
     mag: "Магистратура",
     asp: "Аспирантура",
   };
+  const LVL_SHORT = { spo: "СПО", bak: "Бакалавриат", mag: "Магистратура", asp: "Аспирантура" };
+
+  // Тематические ключевые слова кафедр и профилей для точного поиска без ложных совпадений
+  const DEPT_KEYWORDS = {
+    sk:   ["туризм", "ивент", "событ", "праздник", "продюсир", "шоу", "арт-менеджмент", "сцена", "фестивал", "досуг", "медиа", "креатив", "режисс", "экскурс"],
+    bid:  ["медиа", "библио", "цифров", "it", "айти", "контент", "издат", "книг", "редакт", "архив", "информац", "аналит", "маркетинг", "креатив"],
+    hum:  ["музе", "наслед", "фольклор", "народн", "этн", "традиц", "истори", "худож", "ремесл", "культуролог"],
+    ped:  ["педагог", "психолог", "тьютор", "воспитат", "учител", "дополнительн", "методик", "дети", "образован", "арт-педагог", "тренинг"],
+    phil: ["культуролог", "искусств", "философ", "антрополог", "этнолог", "арт", "критик", "эксперт", "наук", "преподава"]
+  };
+  const PROG_KEYWORDS = {
+    "bak-4303": ["туризм", "экскурс", "гостиниц", "путешеств", "туроператор", "гид"],
+    "bak-5103-pr": ["ивент", "праздник", "событ", "продюсир", "медиа", "проект", "шоу", "креатив"],
+    "bak-5103-m": ["менеджмент", "управлен", "ивент", "праздник", "медиа", "культу"],
+    "bak-4203": ["издат", "книг", "редакт", "медиа", "журнал", "верстк", "контент"],
+    "bak-5103": ["библио", "медиа", "цифров", "it", "айти", "информац", "контент", "проект"],
+    "bak-4403": ["педагог", "психолог", "дети", "дополнительн", "образован", "тьютор"],
+    "bak-5103-nhk": ["народн", "этн", "фольклор", "педагог", "праздник", "коллектив"],
+    "bak-5103-muz": ["музе", "наслед", "экспоз", "выстав", "истори", "архив", "туризм"],
+    "bak-5003": ["искусств", "гуманитар", "культуролог", "истори", "арт", "медиа"],
+    "spo-5102-01": ["народн", "этн", "фольклор", "сцена", "театр", "ансамбл"]
+  };
 
   const state = {
     situation: "all",   // all | nine | eleven | college | higher
@@ -137,54 +159,85 @@
     return "По правилам приёма БГИИК";
   }
 
-  function matchesSituation(p) {
-    if (!state.situation || state.situation === "all") return true;
-    if (state.situation === "nine") return p.lvl === "spo";
-    if (state.situation === "eleven" || state.situation === "college") return p.lvl === "bak";
-    if (state.situation === "higher") return p.lvl === "mag" || p.lvl === "asp";
+  function matchesSituationValue(p, sit) {
+    if (!sit || sit === "all") return true;
+    if (sit === "nine") return p.lvl === "spo";
+    if (sit === "eleven" || sit === "college") return p.lvl === "bak";
+    if (sit === "higher") return p.lvl === "mag" || p.lvl === "asp";
     return true;
   }
 
-  function matchesEge(p) {
-    if (state.ege.size === 0) return true;
-    const examText = [
-      ...(p.admission_school || []),
-      p.admission_raw || "",
-    ].join(" ").toLowerCase();
-    if (!examText) return true;
-    for (const subj of state.ege) {
-      if (examText.includes(subj.toLowerCase().slice(0, 5))) return true;
+  function getEgeMatchCount(p, egeSet) {
+    if (!egeSet || egeSet.size === 0) return 0;
+    if (p.lvl !== "bak") return 0;
+    const examText = [...(p.admission_school || []), p.admission_raw || ""].join(" ").toLowerCase();
+    if (!examText) return 0;
+    let hits = 0;
+    for (const subj of egeSet) {
+      if (examText.includes(subj.toLowerCase().slice(0, 5))) hits++;
     }
-    return false;
+    return hits;
   }
 
-  function getFilteredPrograms() {
-    const q = state.search.trim().toLowerCase();
-    return (DATA.programs || []).filter((p) => {
-      if (!matchesSituation(p)) return false;
-      if (!matchesEge(p)) return false;
-      if (state.dept !== "all" && p.dept !== state.dept) return false;
-      if (state.budgetOnly) {
-        const kpi = getProgramKpi(p);
-        if (kpi.budgetNum <= 0) return false;
-      }
-      if (state.fullTimeOnly) {
+  function getSearchScore(p, q) {
+    if (!q) return 0;
+    const ql = q.trim().toLowerCase();
+    if (!ql) return 0;
+    let score = 0;
+    const title = (p.title || "").toLowerCase();
+    const qual = (p.qualifier || "").toLowerCase();
+    const code = (p.code || "").toLowerCase();
+    const deptShort = getDeptName(p.dept).toLowerCase();
+    const deptObj = getDept(p.dept);
+    const deptText = deptObj ? `${deptObj.name} ${deptObj.summary}`.toLowerCase() : "";
+    const kws = [...(PROG_KEYWORDS[p.id] || []), ...(DEPT_KEYWORDS[p.dept] || [])];
+    const rolesText = [...(p.roles || []), ...(p.workplaces || [])].join(" ").toLowerCase();
+
+    if (title.includes(ql) || qual.includes(ql) || code.includes(ql)) score += 120;
+    if (deptShort.includes(ql)) score += 90;
+    if ((PROG_KEYWORDS[p.id] || []).some((kw) => kw.includes(ql) || ql.includes(kw))) score += 85;
+    if ((DEPT_KEYWORDS[p.dept] || []).some((kw) => kw.includes(ql) || ql.includes(kw))) score += 55;
+    if (rolesText.includes(ql)) score += 45;
+    if (deptText.includes(ql)) score += 20;
+    if (!score && kws.some((kw) => ql.split(/\s+/).some((tok) => tok.length >= 3 && kw.includes(tok)))) score += 30;
+    // Крайний fallback на текст описания — только по началу слова и с низким приоритетом
+    if (!score && p.desc) {
+      const descLower = p.desc.toLowerCase();
+      if (new RegExp(`(^|[\\s,.;:«"(/-])${ql.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`).test(descLower)) score += 5;
+    }
+    return score;
+  }
+
+  function filterAndScorePrograms({ situation, egeSet, dept, q, budgetOnly, fullTimeOnly }) {
+    const scored = [];
+    (DATA.programs || []).forEach((p, idx) => {
+      if (!matchesSituationValue(p, situation)) return;
+      if (dept && dept !== "all" && p.dept !== dept) return;
+      const egeHits = egeSet && egeSet.size > 0 ? getEgeMatchCount(p, egeSet) : 0;
+      if (egeSet && egeSet.size > 0 && egeHits === 0) return;
+      if (budgetOnly && getProgramKpi(p).budgetNum <= 0) return;
+      if (fullTimeOnly) {
         const d = (p.duration_raw || "").toLowerCase();
         if (!d.includes("очн") || d.startsWith("заоч") || d.startsWith("очно-заоч")) return false;
       }
-      if (q) {
-        const hay = [
-          p.title,
-          p.qualifier,
-          p.code,
-          getLevelLabel(p.lvl),
-          getDeptName(p.dept),
-          p.desc,
-          ...(p.roles || []),
-        ].filter(Boolean).join(" ").toLowerCase();
-        if (!hay.includes(q)) return false;
-      }
-      return true;
+      const searchScore = getSearchScore(p, q);
+      if (q && q.trim() && searchScore === 0) return;
+      scored.push({ p, idx, totalScore: egeHits * 100 + searchScore });
+    });
+    if ((egeSet && egeSet.size > 0) || (q && q.trim())) {
+      scored.sort((a, b) => (b.totalScore - a.totalScore) || (a.idx - b.idx));
+    }
+    return scored.map((x) => x.p);
+  }
+
+  function getFilteredPrograms() {
+    return filterAndScorePrograms({
+      situation: state.situation,
+      egeSet: state.ege,
+      dept: state.dept,
+      q: state.search,
+      budgetOnly: state.budgetOnly,
+      fullTimeOnly: state.fullTimeOnly,
     });
   }
 
@@ -315,6 +368,50 @@
     renderPrograms();
   }
 
+  function escapeHtml(s) {
+    return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+
+  // Разбивает сплошной текст и перечисления с буллитами/точкой с запятой на абзацы и списки
+  function formatRichText(raw) {
+    const clean = String(raw || "").replace(/\r\n/g, "\n").replace(/([а-яёa-z0-9])\.(?=[А-ЯЁ])/g, "$1. ").replace(/;(?=[А-ЯЁA-Z—–-])/g, ";\n").trim();
+    if (!clean) return "";
+    const lines = clean.split("\n").map((l) => l.trim()).filter(Boolean);
+    const out = [];
+    let bullets = [];
+    const flushBullets = () => {
+      if (!bullets.length) return;
+      out.push(`<ul>${bullets.map((b) => `<li>${escapeHtml(b)}</li>`).join("")}</ul>`);
+      bullets = [];
+    };
+
+    lines.forEach((line) => {
+      if (/^[•—–-]\s*/.test(line)) {
+        bullets.push(line.replace(/^[•—–-]\s*/, "").replace(/;$/, ""));
+        return;
+      }
+      const colonParts = line.match(/^([^:]{6,90}:)\s*(.+)$/);
+      if (colonParts && colonParts[2].includes(";")) {
+        flushBullets();
+        out.push(`<p>${escapeHtml(colonParts[1])}</p>`);
+        colonParts[2].split(";").map((x) => x.trim()).filter(Boolean).forEach((item) => bullets.push(item));
+        flushBullets();
+        return;
+      }
+      flushBullets();
+      if (line.length > 210) {
+        const sentences = line.split(/(?<=[.!?])\s+(?=[А-ЯЁA-Z])/).filter(Boolean);
+        for (let i = 0; i < sentences.length; i += 2) {
+          out.push(`<p>${escapeHtml(sentences.slice(i, i + 2).join(" "))}</p>`);
+        }
+      } else {
+        out.push(`<p>${escapeHtml(line)}</p>`);
+      }
+    });
+    flushBullets();
+    return `<div class="drawer-prose">${out.join("")}</div>`;
+  }
+
   function renderListBlock(title, items) {
     if (!items || !items.length) return "";
     return `
@@ -389,7 +486,7 @@
       examsParts.push(`<div style="margin-top:8px;"><strong>После СПО / колледжа:</strong><ul style="margin:4px 0 0; padding-left:18px;">${p.admission_college.map((x) => `<li>${x}</li>`).join("")}</ul></div>`);
     }
     if (p.admission_raw) {
-      examsParts.push(`<div style="margin-top:6px;">${p.admission_raw}</div>`);
+      examsParts.push(`<div style="margin-top:8px;">${formatRichText(p.admission_raw)}</div>`);
     }
 
     const hasRoles = p.roles && p.roles.length;
@@ -430,13 +527,13 @@
       </div>
 
       <div class="drawer-pane" data-dpane="about">
-        ${p.desc ? `<div class="drawer-block"><h4>О программе</h4><p style="margin:0; font-size:14.5px; line-height:1.6;">${p.desc}</p></div>` : ""}
+        ${p.desc ? `<div class="drawer-block"><h4>О программе</h4>${formatRichText(p.desc)}</div>` : ""}
         ${renderListBlock("Особенности программы", p.features)}
         ${renderListBlock("Чему научат", p.learn)}
       </div>
 
       <div class="drawer-pane" data-dpane="entry" hidden>
-        ${p.duration_raw ? `<div class="drawer-block"><h4>Формы и сроки обучения</h4><p style="margin:0; font-size:14px;">${p.duration_raw}</p></div>` : ""}
+        ${p.duration_raw ? `<div class="drawer-block"><h4>Формы и сроки обучения</h4>${formatRichText(p.duration_raw)}</div>` : ""}
         ${admHtml}
         ${(examBadges.length || examsParts.length) ? `
           <div class="drawer-block">
@@ -451,8 +548,8 @@
         ${(p.practice_prep || (p.practice_places && p.practice_places.length)) ? `
           <div class="drawer-block">
             <h4>Практика и подготовка</h4>
-            ${p.practice_prep ? `<p style="margin:0 0 10px; font-size:14px;">${p.practice_prep}</p>` : ""}
-            ${p.practice_places && p.practice_places.length ? `<ul class="drawer-checklist">${p.practice_places.map((x) => `<li>${x}</li>`).join("")}</ul>` : ""}
+            ${p.practice_prep ? formatRichText(p.practice_prep) : ""}
+            ${p.practice_places && p.practice_places.length ? `<ul class="drawer-checklist" style="margin-top:8px;">${p.practice_places.map((x) => `<li>${x}</li>`).join("")}</ul>` : ""}
           </div>` : ""}
       </div>
 
@@ -591,7 +688,7 @@
     depts.innerHTML = `<div class="keepers-grid">${(DATA.departments || []).map((d) => {
       const st = STICKERS["dept_" + d.id] || "";
       const deptProgs = (DATA.programs || []).filter((p) => p.dept === d.id);
-      const levels = [...new Set(deptProgs.map((p) => p.level))].join(" / ");
+      const levels = [...new Set(deptProgs.map((p) => LVL_SHORT[p.lvl]).filter(Boolean))].join(" · ");
       return `
         <article class="keeper-card keeper-${deptClass(d.id)}">
           <div class="keeper-banner">
@@ -921,7 +1018,7 @@
     // 1. Плавный вход Hero + командное появление хранителей
     const tl = gsap.timeline({ defaults: { ease: "power2.out", clearProps: "opacity,transform" } });
     tl.fromTo(".hero-copy h1", { y: 10, opacity: 0.2 }, { y: 0, opacity: 1, duration: 0.35 })
-      .fromTo(".hero-lead", { y: 8, opacity: 0.3 }, { y: 0, opacity: 1, duration: 0.3 }, "-=0.2")
+      .fromTo(".hero-faculty-plate", { y: 8, opacity: 0.3 }, { y: 0, opacity: 1, duration: 0.3 }, "-=0.2")
       .fromTo(".hero-cast-member",
         { y: 18, scale: 0.9, opacity: 0 },
         { y: 0, scale: 1, opacity: 1, duration: 0.44, stagger: 0.07, ease: "back.out(1.45)", clearProps: "transform" },
@@ -1007,30 +1104,13 @@
     }
 
     function countDraftMatches() {
-      const q = heroDraft.q.trim().toLowerCase();
-      return (DATA.programs || []).filter((p) => {
-        if (heroDraft.situation !== "all") {
-          if (heroDraft.situation === "nine" && p.lvl !== "spo") return false;
-          if ((heroDraft.situation === "eleven" || heroDraft.situation === "college") && p.lvl !== "bak") return false;
-          if (heroDraft.situation === "higher" && p.lvl !== "mag" && p.lvl !== "asp") return false;
-        }
-        if (heroDraft.dept !== "all" && p.dept !== heroDraft.dept) return false;
-        if (heroDraft.ege.size > 0) {
-          const examText = [...(p.admission_school || []), p.admission_raw || ""].join(" ").toLowerCase();
-          if (examText) {
-            let ok = false;
-            for (const s of heroDraft.ege) {
-              if (examText.includes(s.toLowerCase().slice(0, 5))) { ok = true; break; }
-            }
-            if (!ok) return false;
-          }
-        }
-        if (q) {
-          const hay = [p.title, p.qualifier, p.code, getLevelLabel(p.lvl), getDeptName(p.dept), p.desc, ...(p.roles || [])]
-            .filter(Boolean).join(" ").toLowerCase();
-          if (!hay.includes(q)) return false;
-        }
-        return true;
+      return filterAndScorePrograms({
+        situation: heroDraft.situation,
+        egeSet: heroDraft.ege,
+        dept: heroDraft.dept,
+        q: heroDraft.q,
+        budgetOnly: false,
+        fullTimeOnly: false,
       }).length;
     }
 
@@ -1044,6 +1124,10 @@
       if (resetBtn) {
         resetBtn.hidden = heroDraft.situation === "all" && heroDraft.dept === "all" && heroDraft.ege.size === 0 && !heroDraft.q.trim();
       }
+      const qTrim = heroDraft.q.trim().toLowerCase();
+      document.querySelectorAll("[data-hero-topic]").forEach((tBtn) => {
+        tBtn.classList.toggle("is-active", tBtn.getAttribute("data-hero-topic") === qTrim);
+      });
     }
 
     // Переключение понятных вкладок подбора (Моя траектория | Предметы ЕГЭ | Кафедра и интересы)
@@ -1097,6 +1181,15 @@
         syncHeroFinderUi();
       });
     }
+
+    document.querySelectorAll("[data-hero-topic]").forEach((tBtn) => {
+      tBtn.addEventListener("click", () => {
+        const topic = tBtn.getAttribute("data-hero-topic");
+        heroDraft.q = heroDraft.q.trim().toLowerCase() === topic ? "" : topic;
+        if (searchEl) searchEl.value = heroDraft.q;
+        syncHeroFinderUi();
+      });
+    });
 
     const heroForm = document.getElementById("heroFinderForm");
     if (heroForm) {
@@ -1168,7 +1261,7 @@
     // About Faculty (Веер цветных карточек как в MILU)
     const aboutLead = document.getElementById("aboutLead");
     if (aboutLead && portal.about) {
-      aboutLead.textContent = portal.about.history || portal.about.lead || "";
+      aboutLead.innerHTML = formatRichText(portal.about.history || portal.about.lead || "");
     }
     const aboutPanel = document.getElementById("aboutPanel");
     if (aboutPanel && portal.about) {

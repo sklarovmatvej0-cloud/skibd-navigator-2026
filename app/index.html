@@ -28,7 +28,7 @@
 
       <nav class="nav-pills" aria-label="Разделы портала">
         <button class="nav-pill is-active" type="button" data-view-btn="overview">О факультете</button>
-        <button class="nav-pill" type="button" data-view-btn="programs">Программы кафедр <span class="nav-count">20</span></button>
+        <button class="nav-pill" type="button" data-view-btn="programs">Программы кафедр</button>
         <button class="nav-pill" type="button" data-view-btn="admission" data-adm-target="route">Правила поступления</button>
         <button class="nav-pill" type="button" data-view-btn="admission" data-adm-target="calendar">Календарь</button>
         <button class="nav-pill" type="button" data-view-btn="campus">Подготовка</button>
@@ -49,9 +49,12 @@
         <div class="wrap">
           <div class="hero-stage">
             <div class="hero-copy">
-              <div class="hero-kicker-line">Навигатор абитуриента · 2026/27</div>
+              <div class="hero-kicker-line">БГИИК · Навигатор абитуриента 2026/27</div>
               <h1>Поступай <span>правильно!</span></h1>
-              <p class="hero-lead">Факультет социально-культурной и библиотечно-информационной деятельности БГИИК</p>
+              <div class="hero-faculty-plate">
+                <strong>Факультет СКИБД</strong>
+                <span>Социально-культурная и библиотечно-информационная деятельность</span>
+              </div>
             </div>
 
             <div class="hero-mascots-stage">
@@ -91,7 +94,7 @@
                 <div class="hero-card-tabs" role="tablist" aria-label="Способ подбора программы">
                   <button class="hero-tab is-active" type="button" data-htab="trajectory">Моя траектория</button>
                   <button class="hero-tab" type="button" data-htab="ege">Предметы ЕГЭ <span class="hero-ege-count" id="heroEgeCount" hidden>0</span></button>
-                  <button class="hero-tab" type="button" data-htab="dept">Кафедра и интересы</button>
+                  <button class="hero-tab" type="button" data-htab="dept">Направление</button>
                 </div>
 
                 <div class="hero-card-actions">
@@ -125,23 +128,27 @@
                 </div>
 
                 <div class="hero-tab-pane" data-hpane="dept" hidden>
-                  <p class="hero-pane-hint">Выберите интересующую кафедру или введите тему (туризм, библиотека, медиа, педагогика):</p>
+                  <p class="hero-pane-hint">Выберите кафедру или популярную тему:</p>
                   <div class="hero-dept-search-row">
-                    <div class="hero-choice-pills" id="heroDeptPills" role="group" aria-label="Выбор кафедры">
-                      <button class="hero-choice-pill is-active" type="button" data-hero-dept-filter="all">Все кафедры</button>
+                    <div class="hero-choice-pills" id="heroDeptPills" role="group" aria-label="Выбор направления">
+                      <button class="hero-choice-pill is-active" type="button" data-hero-dept-filter="all">Все направления</button>
                     </div>
-                    <input class="hero-search-input" type="search" id="heroSearchInput" placeholder="Профессия или интерес, например: туризм, ивент, медиа..." aria-label="Интерес, профессия или направление" />
+                    <input class="hero-search-input" type="search" id="heroSearchInput" placeholder="Поиск по теме: туризм, ивент, медиа, библиотеки..." aria-label="Поиск по направлению или ключевым словам" />
+                  </div>
+                  <div class="hero-topic-tags" id="heroTopicPills" role="group" aria-label="Тематические подсказки">
+                    <span class="hero-topics-label">Темы:</span>
+                    <button class="hero-topic-chip" type="button" data-hero-topic="туризм">туризм</button>
+                    <button class="hero-topic-chip" type="button" data-hero-topic="ивент">ивент и праздники</button>
+                    <button class="hero-topic-chip" type="button" data-hero-topic="медиа">медиа и контент</button>
+                    <button class="hero-topic-chip" type="button" data-hero-topic="библио">библиотеки и IT</button>
+                    <button class="hero-topic-chip" type="button" data-hero-topic="издат">книгоиздание</button>
+                    <button class="hero-topic-chip" type="button" data-hero-topic="музе">музеи и наследие</button>
+                    <button class="hero-topic-chip" type="button" data-hero-topic="педагог">педагогика</button>
+                    <button class="hero-topic-chip" type="button" data-hero-topic="культуролог">культурология</button>
                   </div>
                 </div>
               </div>
             </form>
-
-            <div class="hero-anchor-links">
-              <a href="#keepersAnchor">Направления и кафедры</a>
-              <a href="#aboutFacultyAnchor">О факультете</a>
-              <button type="button" data-view-btn="admission" data-adm-target="route">Правила поступления</button>
-              <button type="button" data-view-btn="admission" data-adm-target="calendar">Календарь приёма</button>
-            </div>
           </div>
         </div>
       </div>
@@ -153,20 +160,7 @@
         <div><b>20</b><span>программ<br />и профилей</span></div>
       </div>
 
-      <!-- 5 кафедр и их хранители -->
-      <div class="band-keepers" id="keepersAnchor">
-        <div class="wrap">
-          <div class="keepers-head">
-            <div>
-              <h2>Направления и кафедры</h2>
-              <p>Выберите кафедру, чтобы сразу перейти к её образовательным программам</p>
-            </div>
-          </div>
-          <div id="departmentsPanel"></div>
-        </div>
-      </div>
-
-      <!-- О факультете (светлый стеклянный блок с 3D-иллюстрацией Nano Banana) -->
+      <!-- О факультете (сначала знакомство с факультетом) -->
       <div class="band-surface" id="aboutFacultyAnchor">
         <div class="wrap">
           <div class="about-split" style="margin-top:0;">
@@ -174,7 +168,7 @@
               <div class="about-feature-top">
                 <span class="eyebrow-pill">О факультете</span>
                 <h2>Культура, <span>медиа</span> и гуманитарные науки</h2>
-                <p id="aboutLead"></p>
+                <div class="about-lead-body" id="aboutLead"></div>
                 <a class="btn btn-primary" href="https://bgiik.ru/103" target="_blank" rel="noopener">Официальные документы БГИИК ↗</a>
               </div>
               <div class="about-feature-art">
@@ -183,6 +177,19 @@
             </div>
             <div class="fan-cards" id="aboutPanel"></div>
           </div>
+        </div>
+      </div>
+
+      <!-- Затем знакомство с кафедрами -->
+      <div class="band-keepers" id="keepersAnchor">
+        <div class="wrap">
+          <div class="keepers-head">
+            <div>
+              <h2>Познакомься с кафедрами</h2>
+              <p>Выберите кафедру, чтобы посмотреть её программы, экзамены и будущие профессии</p>
+            </div>
+          </div>
+          <div id="departmentsPanel"></div>
         </div>
       </div>
     </section>
