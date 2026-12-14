@@ -648,12 +648,25 @@
     });
   }
 
-  function setView(viewName) {
+  function setAdmSubtab(sub) {
+    document.querySelectorAll("[data-adm-sub]").forEach((b) => b.classList.toggle("is-active", b.getAttribute("data-adm-sub") === sub));
+    document.querySelectorAll("[data-adm-subpane]").forEach((p) => {
+      p.hidden = p.getAttribute("data-adm-subpane") !== sub;
+    });
+  }
+
+  function setView(viewName, admTarget) {
     document.querySelectorAll("[data-view]").forEach((pane) => {
       pane.hidden = pane.getAttribute("data-view") !== viewName;
     });
+    if (viewName === "admission" && admTarget) {
+      setAdmSubtab(admTarget);
+    }
     document.querySelectorAll(".nav-pill[data-view-btn]").forEach((btn) => {
-      btn.classList.toggle("is-active", btn.getAttribute("data-view-btn") === viewName);
+      const sameView = btn.getAttribute("data-view-btn") === viewName;
+      const target = btn.getAttribute("data-adm-target");
+      const active = viewName === "admission" && target ? (sameView && target === (admTarget || "route")) : sameView;
+      btn.classList.toggle("is-active", active);
     });
     window.scrollTo({ top: 0, behavior: "instant" });
   }
@@ -663,7 +676,7 @@
     updatePlanBadge();
 
     document.querySelectorAll("[data-view-btn]").forEach((btn) => {
-      btn.addEventListener("click", () => setView(btn.getAttribute("data-view-btn")));
+      btn.addEventListener("click", () => setView(btn.getAttribute("data-view-btn"), btn.getAttribute("data-adm-target")));
     });
     document.querySelectorAll("[data-nav-view]").forEach((a) => {
       a.addEventListener("click", (e) => {
@@ -675,9 +688,9 @@
     document.querySelectorAll("[data-adm-sub]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const sub = btn.getAttribute("data-adm-sub");
-        document.querySelectorAll("[data-adm-sub]").forEach((b) => b.classList.toggle("is-active", b === btn));
-        document.querySelectorAll("[data-adm-subpane]").forEach((p) => {
-          p.hidden = p.getAttribute("data-adm-subpane") !== sub;
+        setAdmSubtab(sub);
+        document.querySelectorAll(".nav-pill[data-adm-target]").forEach((nb) => {
+          nb.classList.toggle("is-active", nb.getAttribute("data-adm-target") === sub);
         });
       });
     });
@@ -782,8 +795,18 @@
 
   function initHeroMascotTeam(reducedMotion) {
     const stage = document.getElementById("heroCast");
+    const bubble = document.getElementById("heroTeamBubble");
     const members = Array.from(document.querySelectorAll(".hero-cast-member"));
     if (!stage || !members.length) return;
+
+    const DEFAULT_BUBBLE = "<strong>Команда СКИБД</strong> · Наведи на героя — расскажем о кафедре";
+    const pitches = {
+      sk: "ивент-индустрия, продюсирование и туризм",
+      bid: "цифровые библиотеки, IT-сервисы и книги",
+      ped: "арт-педагогика, тьюторство и методика",
+      phil: "теория культуры, искусства и науковедение",
+      hum: "фольклор, музеология и охрана наследия",
+    };
 
     members.forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -792,36 +815,73 @@
       });
     });
 
-    if (reducedMotion || typeof window.gsap === "undefined") return;
+    const setBubbleFor = (deptId) => {
+      if (!bubble) return;
+      if (!deptId) {
+        bubble.innerHTML = DEFAULT_BUBBLE;
+        bubble.classList.remove("is-dept");
+        return;
+      }
+      const d = getDept(deptId);
+      const count = (DATA.programs || []).filter((p) => p.dept === deptId).length;
+      const short = d ? d.short : deptId.toUpperCase();
+      bubble.innerHTML = `<strong>${short} · ${count} прогр.</strong> — ${pitches[deptId] || (d && d.summary) || ""} <span>Открыть →</span>`;
+      bubble.classList.add("is-dept");
+      if (!reducedMotion && typeof window.gsap !== "undefined") {
+        window.gsap.fromTo(bubble, { y: 4, scale: 0.97 }, { y: 0, scale: 1, duration: 0.22, ease: "back.out(1.6)", overwrite: "auto" });
+      }
+    };
+
+    if (reducedMotion || typeof window.gsap === "undefined") {
+      members.forEach((btn) => {
+        btn.addEventListener("mouseenter", () => setBubbleFor(btn.getAttribute("data-hero-dept")));
+        btn.addEventListener("focus", () => setBubbleFor(btn.getAttribute("data-hero-dept")));
+      });
+      stage.addEventListener("mouseleave", () => setBubbleFor(null));
+      return;
+    }
+
     const gsap = window.gsap;
     const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
     const activate = (activeBtn) => {
-      members.forEach((m) => {
+      const activeIdx = members.indexOf(activeBtn);
+      setBubbleFor(activeBtn.getAttribute("data-hero-dept"));
+
+      members.forEach((m, idx) => {
         const isSelf = m === activeBtn;
         m.classList.toggle("is-spotlight", isSelf);
         const aura = m.querySelector(".cast-aura");
-        const tip = m.querySelector(".cast-tooltip");
         if (isSelf) {
-          gsap.to(m, { y: -12, scale: 1.11, opacity: 1, zIndex: 14, duration: 0.34, ease: "back.out(2.1)", overwrite: "auto" });
-          if (aura) gsap.to(aura, { scale: 1.05, opacity: 1, duration: 0.3, ease: "power2.out", overwrite: "auto" });
-          if (tip) gsap.to(tip, { opacity: 1, y: 0, scale: 1, duration: 0.28, ease: "back.out(1.8)", overwrite: "auto" });
+          gsap.to(m, { y: -15, x: 0, scale: 1.15, rotation: 0, opacity: 1, zIndex: 14, duration: 0.34, ease: "back.out(2.1)", overwrite: "auto" });
+          if (aura) gsap.to(aura, { scale: 1.08, opacity: 1, duration: 0.3, ease: "power2.out", overwrite: "auto" });
         } else {
-          gsap.to(m, { y: 4, x: 0, rotation: 0, scale: 0.94, opacity: 0.84, zIndex: "", duration: 0.28, ease: "power2.out", overwrite: "auto" });
+          // Соседи в команде поворачиваются и слегка отступают в сторону активного героя
+          const dir = idx < activeIdx ? -1 : 1;
+          const dist = Math.abs(idx - activeIdx);
+          gsap.to(m, {
+            y: 3,
+            x: dir * (dist === 1 ? 7 : 4),
+            rotation: -dir * (dist === 1 ? 4.2 : 2.2),
+            scale: 0.93,
+            opacity: 0.84,
+            zIndex: "",
+            duration: 0.28,
+            ease: "power2.out",
+            overwrite: "auto"
+          });
           if (aura) gsap.to(aura, { scale: 0.72, opacity: 0, duration: 0.22, overwrite: "auto" });
-          if (tip) gsap.to(tip, { opacity: 0, y: 6, scale: 0.92, duration: 0.18, overwrite: "auto" });
         }
       });
     };
 
     const resetAll = () => {
+      setBubbleFor(null);
       members.forEach((m) => {
         m.classList.remove("is-spotlight");
         const aura = m.querySelector(".cast-aura");
-        const tip = m.querySelector(".cast-tooltip");
         gsap.to(m, { x: 0, y: 0, scale: 1, rotation: 0, opacity: 1, clearProps: "zIndex", duration: 0.36, ease: "power2.out", overwrite: "auto" });
         if (aura) gsap.to(aura, { scale: 0.72, opacity: 0, duration: 0.24, overwrite: "auto" });
-        if (tip) gsap.to(tip, { opacity: 0, y: 6, scale: 0.92, duration: 0.2, overwrite: "auto" });
       });
     };
 
@@ -835,7 +895,7 @@
           const dy = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
           gsap.to(btn, {
             x: dx * 5,
-            y: -12 + dy * 4,
+            y: -15 + dy * 4,
             rotation: dx * 5.5,
             duration: 0.22,
             ease: "power2.out",
@@ -890,7 +950,7 @@
     }
   }
 
-  function applyQuickFilter({ q, situation, ege, dept }) {
+  function applyQuickFilter({ q, situation, ege, egeList, dept }) {
     if (typeof q === "string") {
       state.search = q.trim();
       const si = document.getElementById("searchInput");
@@ -908,7 +968,14 @@
         b.classList.toggle("is-active", b.getAttribute("data-dept") === dept);
       });
     }
-    if (typeof ege === "string") {
+    if (Array.isArray(egeList)) {
+      state.ege = new Set(egeList);
+      document.querySelectorAll("#egeChips [data-ege]").forEach((b) => {
+        const active = state.ege.has(b.getAttribute("data-ege"));
+        b.classList.toggle("is-active", active);
+        b.setAttribute("aria-pressed", active ? "true" : "false");
+      });
+    } else if (typeof ege === "string") {
       state.ege.clear();
       if (ege) state.ege.add(ege);
       document.querySelectorAll("#egeChips [data-ege]").forEach((b) => {
@@ -922,18 +989,64 @@
   }
 
   function initHeroFinder() {
-    // Populate department options in Hero card
-    const heroDept = document.getElementById("heroDeptSelect");
-    if (heroDept) {
+    const heroDraft = { situation: "all", ege: new Set(), dept: "all", q: "" };
+    const deptPillsBox = document.getElementById("heroDeptPills");
+    const submitBtn = document.getElementById("heroSubmitBtn");
+    const resetBtn = document.getElementById("heroResetBtn");
+    const egeCountEl = document.getElementById("heroEgeCount");
+
+    if (deptPillsBox) {
       (DATA.departments || []).forEach((d) => {
-        const opt = document.createElement("option");
-        opt.value = d.id;
-        opt.textContent = d.short ? `${d.short} — ${d.name}` : d.name;
-        heroDept.appendChild(opt);
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "hero-choice-pill";
+        btn.setAttribute("data-hero-dept-filter", d.id);
+        btn.textContent = d.short || d.name;
+        deptPillsBox.appendChild(btn);
       });
     }
 
-    // Switch Hero finder tabs (По названию | По предметам ЕГЭ | По траектории)
+    function countDraftMatches() {
+      const q = heroDraft.q.trim().toLowerCase();
+      return (DATA.programs || []).filter((p) => {
+        if (heroDraft.situation !== "all") {
+          if (heroDraft.situation === "nine" && p.lvl !== "spo") return false;
+          if ((heroDraft.situation === "eleven" || heroDraft.situation === "college") && p.lvl !== "bak") return false;
+          if (heroDraft.situation === "higher" && p.lvl !== "mag" && p.lvl !== "asp") return false;
+        }
+        if (heroDraft.dept !== "all" && p.dept !== heroDraft.dept) return false;
+        if (heroDraft.ege.size > 0) {
+          const examText = [...(p.admission_school || []), p.admission_raw || ""].join(" ").toLowerCase();
+          if (examText) {
+            let ok = false;
+            for (const s of heroDraft.ege) {
+              if (examText.includes(s.toLowerCase().slice(0, 5))) { ok = true; break; }
+            }
+            if (!ok) return false;
+          }
+        }
+        if (q) {
+          const hay = [p.title, p.qualifier, p.code, getLevelLabel(p.lvl), getDeptName(p.dept), p.desc, ...(p.roles || [])]
+            .filter(Boolean).join(" ").toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      }).length;
+    }
+
+    function syncHeroFinderUi() {
+      const count = countDraftMatches();
+      if (submitBtn) submitBtn.textContent = `Подобрать программы (${count}) ↗`;
+      if (egeCountEl) {
+        egeCountEl.hidden = heroDraft.ege.size === 0;
+        egeCountEl.textContent = String(heroDraft.ege.size);
+      }
+      if (resetBtn) {
+        resetBtn.hidden = heroDraft.situation === "all" && heroDraft.dept === "all" && heroDraft.ege.size === 0 && !heroDraft.q.trim();
+      }
+    }
+
+    // Переключение понятных вкладок подбора (Моя траектория | Предметы ЕГЭ | Кафедра и интересы)
     document.querySelectorAll("[data-htab]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const tab = btn.getAttribute("data-htab");
@@ -944,14 +1057,44 @@
       });
     });
 
-    const filtersToggle = document.getElementById("heroFiltersToggleBtn");
-    const selectsGrid = document.getElementById("heroSelectsGrid");
-    if (filtersToggle && selectsGrid) {
-      filtersToggle.addEventListener("click", () => {
-        const nextHidden = !selectsGrid.hidden;
-        selectsGrid.hidden = nextHidden;
-        filtersToggle.setAttribute("aria-expanded", String(!nextHidden));
-        filtersToggle.textContent = nextHidden ? "Фильтры +" : "Фильтры −";
+    // Выбор траектории
+    document.querySelectorAll("[data-hero-traj]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        heroDraft.situation = btn.getAttribute("data-hero-traj");
+        document.querySelectorAll("[data-hero-traj]").forEach((b) => b.classList.toggle("is-active", b === btn));
+        syncHeroFinderUi();
+      });
+    });
+
+    // Мультивыбор предметов ЕГЭ
+    document.querySelectorAll("[data-hero-ege]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const subj = btn.getAttribute("data-hero-ege");
+        if (heroDraft.ege.has(subj)) heroDraft.ege.delete(subj);
+        else heroDraft.ege.add(subj);
+        const active = heroDraft.ege.has(subj);
+        btn.classList.toggle("is-active", active);
+        btn.setAttribute("aria-pressed", String(active));
+        syncHeroFinderUi();
+      });
+    });
+
+    // Выбор кафедры
+    if (deptPillsBox) {
+      deptPillsBox.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-hero-dept-filter]");
+        if (!btn) return;
+        heroDraft.dept = btn.getAttribute("data-hero-dept-filter");
+        deptPillsBox.querySelectorAll("[data-hero-dept-filter]").forEach((b) => b.classList.toggle("is-active", b === btn));
+        syncHeroFinderUi();
+      });
+    }
+
+    const searchEl = document.getElementById("heroSearchInput");
+    if (searchEl) {
+      searchEl.addEventListener("input", (e) => {
+        heroDraft.q = e.target.value;
+        syncHeroFinderUi();
       });
     }
 
@@ -959,32 +1102,33 @@
     if (heroForm) {
       heroForm.addEventListener("submit", (e) => {
         e.preventDefault();
-        const q = document.getElementById("heroSearchInput")?.value || "";
-        const sitQuick = document.getElementById("heroQuickTrajectory")?.value || "all";
-        const sitAdv = document.getElementById("heroSituationSelect")?.value || "all";
-        const situation = sitQuick !== "all" ? sitQuick : sitAdv;
-        const dept = document.getElementById("heroDeptSelect")?.value || "all";
-        const ege = document.getElementById("heroEgeSelect")?.value || "";
-        applyQuickFilter({ q, situation, dept, ege });
+        applyQuickFilter({
+          q: heroDraft.q,
+          situation: heroDraft.situation,
+          dept: heroDraft.dept,
+          egeList: Array.from(heroDraft.ege)
+        });
       });
     }
 
-    const heroReset = document.getElementById("heroResetBtn");
-    if (heroReset) {
-      heroReset.addEventListener("click", () => {
-        if (document.getElementById("heroSearchInput")) document.getElementById("heroSearchInput").value = "";
-        if (document.getElementById("heroQuickTrajectory")) document.getElementById("heroQuickTrajectory").value = "all";
-        if (document.getElementById("heroSituationSelect")) document.getElementById("heroSituationSelect").value = "all";
-        if (document.getElementById("heroDeptSelect")) document.getElementById("heroDeptSelect").value = "all";
-        if (document.getElementById("heroEgeSelect")) document.getElementById("heroEgeSelect").value = "";
+    if (resetBtn) {
+      resetBtn.addEventListener("click", () => {
+        heroDraft.situation = "all";
+        heroDraft.dept = "all";
+        heroDraft.q = "";
+        heroDraft.ege.clear();
+        if (searchEl) searchEl.value = "";
+        document.querySelectorAll("[data-hero-traj]").forEach((b) => b.classList.toggle("is-active", b.getAttribute("data-hero-traj") === "all"));
+        document.querySelectorAll("[data-hero-dept-filter]").forEach((b) => b.classList.toggle("is-active", b.getAttribute("data-hero-dept-filter") === "all"));
+        document.querySelectorAll("[data-hero-ege]").forEach((b) => {
+          b.classList.remove("is-active");
+          b.setAttribute("aria-pressed", "false");
+        });
+        syncHeroFinderUi();
       });
     }
 
-    document.querySelectorAll("[data-hero-situation]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        applyQuickFilter({ q: "", situation: btn.getAttribute("data-hero-situation"), dept: "all", ege: "" });
-      });
-    });
+    syncHeroFinderUi();
   }
 
   function renderLinksList(links) {

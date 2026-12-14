@@ -131,14 +131,15 @@ a { color: var(--burgundy); }
   border: 0;
   background: transparent;
   color: #271f23;
-  padding: 9px 13px;
-  border-radius: 12px;
-  font-size: 13.5px;
+  padding: 7px 10px;
+  border-radius: 11px;
+  font-size: 13px;
   font-weight: 600;
+  white-space: nowrap;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 4px;
   transition: background 0.15s ease, color 0.15s ease;
 }
 .nav-pill:hover { color: #891638; background: rgba(246, 230, 232, 0.55); }
@@ -265,7 +266,7 @@ a { color: var(--burgundy); }
   position: relative;
   z-index: 1;
   display: grid;
-  grid-template-columns: 52% 45%;
+  grid-template-columns: 45% 52%;
   grid-template-rows: auto auto auto;
   align-items: center;
   gap: 0 3%;
@@ -305,49 +306,74 @@ a { color: var(--burgundy); }
   margin: 0;
 }
 
-/* Правая часть Hero: команда из 5 хранителей (сцена-клин + интерактивный GSAP-отклик) */
+/* Правая часть Hero: единая взаимодействующая команда из 5 хранителей + речевой пузырь */
 .hero-mascots-stage {
   grid-column: 2;
   grid-row: 1;
   position: relative;
   width: 100%;
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: center;
-  padding: 18px 0 8px;
+  justify-content: flex-end;
+  padding: 4px 0 8px;
   overflow: visible;
 }
+.hero-team-bubble {
+  position: relative;
+  z-index: 16;
+  max-width: min(100%, 490px);
+  margin-bottom: 12px;
+  padding: 9px 16px;
+  border-radius: 16px;
+  background: rgba(255, 253, 249, 0.94);
+  color: #361923;
+  font-size: 12.5px;
+  line-height: 1.35;
+  text-align: center;
+  box-shadow: 0 10px 26px rgba(56, 6, 22, 0.22);
+  border: 1px solid rgba(255, 223, 147, 0.85);
+}
+.hero-team-bubble::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  transform: translateX(-50%);
+  border: 7px solid transparent;
+  border-top-color: rgba(255, 253, 249, 0.94);
+}
+.hero-team-bubble strong { color: #8c1235; font-weight: 800; }
+.hero-team-bubble span { display: inline-block; margin-left: 6px; font-weight: 800; color: #9c1a3c; }
+
 .hero-team-glow {
   position: absolute;
   left: 50%;
-  bottom: 4px;
+  bottom: 2px;
   transform: translateX(-50%);
-  width: min(92%, 440px);
-  height: 46px;
+  width: min(98%, 540px);
+  height: 44px;
   border-radius: 50%;
-  background: radial-gradient(ellipse at center, rgba(255, 223, 147, 0.42) 0%, rgba(255, 190, 106, 0.14) 55%, transparent 80%);
+  background: radial-gradient(ellipse at center, rgba(255, 223, 147, 0.48) 0%, rgba(255, 190, 106, 0.16) 58%, transparent 80%);
   filter: blur(8px);
   pointer-events: none;
   z-index: 0;
 }
-.hero-cast {
-  position: relative;
-  z-index: 1;
+.hero-cast { position: relative; z-index: 2; width: 100%; display: flex; justify-content: center; }
+.hero-team-lineup {
   display: flex;
-  flex-direction: column;
-  align-items: center;
+  align-items: flex-end;
   justify-content: center;
   width: 100%;
+  padding: 6px 4px 0;
 }
-.hero-cast-row { display: flex; align-items: flex-end; justify-content: center; width: 100%; }
-.hero-cast-back { gap: 54px; margin-bottom: -24px; z-index: 1; }
-.hero-cast-front { gap: 6px; z-index: 3; }
 .hero-cast-member {
   position: relative;
   display: flex;
   align-items: flex-end;
   justify-content: center;
   padding: 0;
+  margin-inline: -9px;
   border: 0;
   background: transparent;
   cursor: pointer;
@@ -358,179 +384,166 @@ a { color: var(--burgundy); }
 .hero-cast-member:focus-visible .cast-aura { opacity: 1; transform: scale(1.05); }
 .cast-aura {
   position: absolute;
-  inset: 14% 6% 4%;
+  inset: 14% 4% 4%;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 232, 168, 0.56) 0%, rgba(255, 196, 108, 0.18) 58%, transparent 78%);
+  background: radial-gradient(circle, rgba(255, 232, 168, 0.62) 0%, rgba(255, 196, 108, 0.2) 58%, transparent 78%);
   filter: blur(8px);
   opacity: 0;
   transform: scale(0.72);
   pointer-events: none;
   z-index: 0;
 }
-.cast-tooltip {
-  position: absolute;
-  left: 50%;
-  bottom: calc(100% + 4px);
-  transform: translateX(-50%) translateY(6px) scale(0.92);
-  opacity: 0;
-  pointer-events: none;
-  z-index: 20;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1px;
-  padding: 6px 11px;
-  border-radius: 12px;
-  background: rgba(255, 253, 249, 0.96);
-  color: #30151d;
-  white-space: nowrap;
-  box-shadow: 0 10px 24px rgba(56, 6, 22, 0.28);
-  border: 1px solid rgba(255, 223, 147, 0.8);
-}
-.cast-tooltip-bottom { bottom: auto; top: calc(100% + 4px); }
-.cast-tooltip b { font-size: 12px; font-weight: 800; line-height: 1.1; color: #8c1235; }
-.cast-tooltip small { font-size: 10.5px; font-weight: 600; line-height: 1.15; color: #5b494e; }
 
 .hero-cast-item {
   position: relative;
   z-index: 1;
   display: block;
   width: auto;
-  height: clamp(134px, 11.8vw, 162px);
-  max-width: 152px;
+  height: clamp(124px, 10.6vw, 148px);
   object-fit: contain;
   transform-origin: center bottom;
   filter: drop-shadow(0 10px 12px rgba(64, 10, 26, 0.28));
   transition: filter 0.24s ease;
   pointer-events: none;
 }
-.hero-cast-back .hero-cast-item { height: clamp(128px, 11.2vw, 154px); }
-.cast-sk   { --base-rot: -4deg; }
-.cast-phil { --base-rot: 4deg;  }
-.cast-bid  { --base-rot: -2.5deg; }
-.cast-ped  { --base-rot: 0deg; z-index: 4; }
-.cast-hum  { --base-rot: 2.5deg; }
+.cast-sk   { --base-rot: 2.5deg; z-index: 2; transform: translateY(-6px); }
+.cast-bid  { --base-rot: 1deg;   z-index: 3; }
+.cast-ped  { --base-rot: 0deg;   z-index: 5; }
+.cast-phil { --base-rot: -1deg;  z-index: 3; }
+.cast-hum  { --base-rot: -2.5deg; z-index: 2; transform: translateY(-6px); }
 
-.cast-ped .hero-cast-item { height: clamp(140px, 12.4vw, 170px); }
+.cast-ped .hero-cast-item { height: clamp(134px, 11.6vw, 162px); }
 
 .cast-sk .hero-cast-item   { transform: rotate(var(--base-rot)); animation: heroBobA 3.6s ease-in-out infinite; }
-.cast-phil .hero-cast-item { transform: rotate(var(--base-rot)); animation: heroBobB 4.0s ease-in-out -1.1s infinite; }
 .cast-bid .hero-cast-item  { transform: rotate(var(--base-rot)); animation: heroBobB 3.4s ease-in-out -0.6s infinite; }
-.cast-ped .hero-cast-item  { transform: rotate(var(--base-rot)); animation: heroBobA 3.8s ease-in-out -1.9s infinite; }
-.cast-hum .hero-cast-item  { transform: rotate(var(--base-rot)); animation: heroBobA 3.5s ease-in-out -2.6s infinite; }
+.cast-ped .hero-cast-item  { transform: rotate(var(--base-rot)); animation: heroBobA 3.8s ease-in-out -1.4s infinite; }
+.cast-phil .hero-cast-item { transform: rotate(var(--base-rot)); animation: heroBobB 4.0s ease-in-out -2.1s infinite; }
+.cast-hum .hero-cast-item  { transform: rotate(var(--base-rot)); animation: heroBobA 3.5s ease-in-out -2.7s infinite; }
 
 .hero-cast-member:hover .hero-cast-item,
 .hero-cast-member.is-spotlight .hero-cast-item {
   animation-play-state: paused;
-  filter: drop-shadow(0 16px 20px rgba(48, 4, 18, 0.36)) drop-shadow(0 0 12px rgba(255, 223, 147, 0.48));
+  filter: drop-shadow(0 16px 20px rgba(48, 4, 18, 0.36)) drop-shadow(0 0 12px rgba(255, 223, 147, 0.52));
 }
 
 @keyframes heroBobA {
   0%, 100% { transform: translateY(0) rotate(var(--base-rot)); }
-  50%      { transform: translateY(-6px) rotate(calc(var(--base-rot) + 2deg)); }
+  50%      { transform: translateY(-5px) rotate(calc(var(--base-rot) + 1.5deg)); }
 }
 @keyframes heroBobB {
   0%, 100% { transform: translateY(0) rotate(var(--base-rot)); }
-  50%      { transform: translateY(-5px) rotate(calc(var(--base-rot) - 2deg)); }
+  50%      { transform: translateY(-4px) rotate(calc(var(--base-rot) - 1.5deg)); }
 }
 
-/* Горизонтальная белая панель быстрого подбора на всю ширину под шапкой Hero */
+/* Понятная 2-уровневая белая панель быстрого подбора в Hero */
 .hero-card-finder {
   grid-column: 1 / -1;
   grid-row: 2;
-  margin-top: 22px;
+  margin-top: 20px;
   background: #ffffff;
-  border-radius: 20px;
-  padding: 9px;
+  border-radius: 22px;
+  padding: 12px 14px 14px;
   display: grid;
-  grid-template-columns: 45% 1fr auto;
-  gap: 10px;
-  align-items: center;
-  box-shadow: 0 12px 34px rgba(69, 0, 20, 0.16);
+  gap: 12px;
+  box-shadow: 0 14px 36px rgba(69, 0, 20, 0.18);
   color: var(--ink);
 }
-
-.hero-card-tabs { display: flex; align-items: center; background: #f6f2ef; border-radius: 13px; padding: 4px; gap: 2px; }
+.hero-finder-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.hero-card-tabs { display: inline-flex; align-items: center; background: #f6f2ef; border-radius: 13px; padding: 4px; gap: 3px; }
 .hero-tab {
-  flex: 1;
   border: none;
   background: transparent;
-  padding: 11px 6px;
+  padding: 9px 15px;
   border-radius: 10px;
   font-size: 13.5px;
   font-weight: 600;
   color: #55494c;
   cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   transition: background 0.15s ease, color 0.15s ease;
 }
 .hero-tab.is-active { background: #ffffff; color: #981337; font-weight: 700; box-shadow: 0 2px 7px rgba(69, 33, 49, 0.10); }
-
-.hero-bar-input { min-width: 0; }
-.hero-search-input, .hero-full-select {
-  width: 100%;
-  padding: 0 12px;
-  height: 46px;
-  border-radius: 10px;
-  border: 0;
-  background: #ffffff;
-  font-size: 14.5px;
-  font-weight: 500;
-  color: #2d2125;
-  outline: none;
+.hero-ege-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 19px;
+  height: 19px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: #981337;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 800;
 }
-.hero-search-input::placeholder { color: #8c7f84; }
-
-.hero-card-actions { display: flex; align-items: center; }
+.hero-ege-count[hidden] { display: none; }
+.hero-card-actions { display: flex; align-items: center; gap: 10px; }
+.hero-reset-inline {
+  border: none;
+  background: transparent;
+  color: #8c1235;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 6px 8px;
+}
+.hero-reset-inline:hover { text-decoration: underline; }
 
 .hero-submit-dark {
   border: none;
   border-radius: 13px;
   background: #ffda85;
   color: #4c1b21;
-  font-size: 14.5px;
-  font-weight: 700;
-  padding: 0 22px;
-  height: 48px;
+  font-size: 14px;
+  font-weight: 800;
+  padding: 0 20px;
+  height: 44px;
   cursor: pointer;
   white-space: nowrap;
   transition: background 0.15s ease, transform 0.15s ease;
 }
 .hero-submit-dark:hover { background: #ffcb60; transform: translateY(-1px); }
 
-.hero-selects-grid {
-  grid-column: 1 / -1;
-  display: grid;
-  grid-template-columns: 1fr 1fr auto;
-  align-items: end;
-  gap: 12px;
-  background: #fff6ed;
-  padding: 12px;
-  border-radius: 12px;
-}
-.hero-selects-grid[hidden] { display: none; }
-.hero-select-box { display: grid; gap: 4px; }
-.hero-select-box span { font-size: 11.5px; font-weight: 700; color: var(--muted); }
-.hero-select-box select {
-  width: 100%;
-  padding: 9px 12px;
-  border-radius: 9px;
-  border: 1px solid var(--line-strong);
-  background: #ffffff;
-  font-size: 13.5px;
-  font-weight: 600;
-  color: var(--ink);
-}
-
-.hero-reset-link {
-  border: none;
-  background: none;
-  color: #84172a;
+.hero-finder-body { border-top: 1px solid #f2ebe7; padding-top: 10px; }
+.hero-pane-hint { margin: 0 0 8px; font-size: 12.5px; font-weight: 600; color: #6b5d62; }
+.hero-choice-pills { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+.hero-choice-pill {
+  border: 1px solid #e6dad4;
+  background: #fbf8f6;
+  color: #36272c;
+  padding: 8px 13px;
+  border-radius: 11px;
   font-size: 13px;
-  font-weight: 700;
+  font-weight: 600;
   cursor: pointer;
-  padding: 10px 8px;
+  transition: all 0.15s ease;
 }
-.hero-reset-link:hover { text-decoration: underline; }
+.hero-choice-pill:hover { border-color: #c25571; background: #fff4f5; }
+.hero-choice-pill.is-active {
+  background: #981337;
+  border-color: #981337;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(152, 19, 55, 0.22);
+}
+.hero-choice-pill[aria-pressed="true"]::before { content: "✓ "; font-weight: 800; }
+
+.hero-dept-search-row { display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: center; }
+.hero-search-input {
+  width: 100%;
+  padding: 0 14px;
+  height: 40px;
+  border-radius: 11px;
+  border: 1px solid #e6dad4;
+  background: #fbf8f6;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #2d2125;
+  outline: none;
+}
+.hero-search-input:focus { border-color: #981337; background: #ffffff; }
+.hero-search-input::placeholder { color: #8c7f84; }
 
 .hero-anchor-links {
   grid-column: 1 / -1;
@@ -1495,17 +1508,18 @@ a { color: var(--burgundy); }
   .hero-stage { display: flex; flex-direction: column; align-items: stretch; gap: 14px; }
   .hero-copy { order: 1; text-align: left; }
   .hero-stage h1 { font-size: clamp(34px, 8.5vw, 52px); margin-bottom: 10px; }
-  .hero-mascots-stage { order: 2; grid-column: auto; grid-row: auto; width: min(100%, 440px); margin: 4px auto 0; padding: 14px 0 6px; }
-  .hero-cast-back { gap: 38px; margin-bottom: -18px; }
-  .hero-cast-front { gap: 4px; }
-  .hero-cast-item { height: clamp(98px, 21vw, 128px); max-width: 118px; }
-  .hero-cast-back .hero-cast-item { height: clamp(92px, 19.5vw, 120px); }
-  .cast-ped .hero-cast-item { height: clamp(104px, 22.5vw, 136px); }
-  .hero-card-finder { order: 3; grid-column: auto; grid-row: auto; grid-template-columns: 1fr; margin-top: 6px; }
-  .hero-card-actions { width: 100%; }
-  .hero-submit-dark { width: 100%; }
+  .hero-mascots-stage { order: 2; grid-column: auto; grid-row: auto; width: 100%; margin: 2px auto 0; padding: 4px 0 6px; }
+  .hero-cast-member { margin-inline: -10px; }
+  .hero-cast-item { height: clamp(92px, 19vw, 122px); }
+  .cast-ped .hero-cast-item { height: clamp(102px, 21vw, 134px); }
+  .hero-card-finder { order: 3; grid-column: auto; grid-row: auto; margin-top: 6px; }
+  .hero-finder-top { flex-direction: column; align-items: stretch; }
+  .hero-card-tabs { width: 100%; }
+  .hero-tab { flex: 1; justify-content: center; padding: 9px 8px; font-size: 12.5px; }
+  .hero-card-actions { width: 100%; justify-content: flex-end; }
+  .hero-submit-dark { flex: 1; }
+  .hero-dept-search-row { grid-template-columns: 1fr; }
   .hero-anchor-links { order: 4; grid-column: auto; grid-row: auto; margin-top: 6px; gap: 7px; }
-  .hero-selects-grid { grid-template-columns: 1fr; }
   .metrics { width: 92%; margin-top: -46px; padding: 16px 8px; border-radius: 18px; }
   .metrics div { flex-direction: column; gap: 4px; text-align: center; }
   .metrics b { font-size: 32px; }
@@ -1527,10 +1541,11 @@ a { color: var(--burgundy); }
   .hero-anchor-links a, .hero-anchor-links button { padding: 6px 12px; font-size: 12px; }
   .programs-grid, .info-grid, .info-grid-2, .route-steps, .contacts-grid, .keepers-grid, .fan-cards, .playland-grid { grid-template-columns: 1fr; }
   .keeper-banner { height: 175px; width: 220px; margin-inline: auto; }
-  .hero-cast-back { gap: 28px; margin-bottom: -14px; }
-  .hero-cast-item { height: clamp(86px, 20.5vw, 118px); }
-  .hero-cast-back .hero-cast-item { height: clamp(82px, 19vw, 110px); }
-  .cast-ped .hero-cast-item { height: clamp(92px, 21.5vw, 124px); }
+  .hero-cast-member { margin-inline: -9px; }
+  .hero-cast-item { height: clamp(78px, 18vw, 106px); }
+  .cast-ped .hero-cast-item { height: clamp(86px, 20vw, 116px); }
+  .hero-team-bubble { font-size: 11.5px; padding: 7px 12px; }
+  .hero-choice-pill { font-size: 12px; padding: 7px 10px; }
   .seg-tabs.finder-seg-tabs { background: transparent; border: none; padding: 0; gap: 6px; }
   .seg-tabs.finder-seg-tabs .seg-btn { background: var(--surface-2); border: 1px solid var(--line); padding: 6px 10px; font-size: 12.5px; }
   .seg-tabs.finder-seg-tabs .seg-btn.is-active { background: var(--burgundy); color: #ffffff; border-color: transparent; }
@@ -1563,9 +1578,10 @@ a { color: var(--burgundy); }
       </a>
 
       <nav class="nav-pills" aria-label="Разделы портала">
-        <button class="nav-pill is-active" type="button" data-view-btn="overview">Обзор</button>
-        <button class="nav-pill" type="button" data-view-btn="programs">Программы <span class="nav-count">20</span></button>
-        <button class="nav-pill" type="button" data-view-btn="admission">Поступление</button>
+        <button class="nav-pill is-active" type="button" data-view-btn="overview">О факультете</button>
+        <button class="nav-pill" type="button" data-view-btn="programs">Программы кафедр <span class="nav-count">20</span></button>
+        <button class="nav-pill" type="button" data-view-btn="admission" data-adm-target="route">Правила поступления</button>
+        <button class="nav-pill" type="button" data-view-btn="admission" data-adm-target="calendar">Календарь</button>
         <button class="nav-pill" type="button" data-view-btn="campus">Подготовка</button>
         <button class="nav-pill" type="button" data-view-btn="faq">Вопросы</button>
         <button class="nav-pill" type="button" data-view-btn="contacts">Контакты</button>
@@ -1590,33 +1606,29 @@ a { color: var(--burgundy); }
             </div>
 
             <div class="hero-mascots-stage">
+              <div class="hero-team-bubble" id="heroTeamBubble" aria-live="polite">
+                <strong>Команда СКИБД</strong> · Наведи на героя — расскажем о кафедре
+              </div>
               <div class="hero-team-glow" aria-hidden="true"></div>
               <div class="hero-cast" id="heroCast" role="group" aria-label="Команда хранителей кафедр СКИБД">
-                <div class="hero-cast-row hero-cast-back">
-                  <button type="button" class="hero-cast-member cast-sk" data-hero-dept="sk" aria-label="СКДиТ — Социально-культурная деятельность и туризм">
-                    <span class="cast-tooltip"><b>СКДиТ</b><small>События и туризм</small></span>
+                <div class="hero-team-lineup">
+                  <button type="button" class="hero-cast-member cast-sk" data-team-idx="0" data-hero-dept="sk" aria-label="СКДиТ — Социально-культурная деятельность и туризм">
                     <span class="cast-aura" aria-hidden="true"></span>
                     <img class="hero-cast-item" id="castSk" alt="Хранитель кафедры СКДиТ" />
                   </button>
-                  <button type="button" class="hero-cast-member cast-phil" data-hero-dept="phil" aria-label="ФКН — Культурология и народная культура">
-                    <span class="cast-tooltip"><b>ФКН</b><small>Культура и наука</small></span>
-                    <span class="cast-aura" aria-hidden="true"></span>
-                    <img class="hero-cast-item" id="castPhil" alt="Хранитель кафедры ФКН" />
-                  </button>
-                </div>
-                <div class="hero-cast-row hero-cast-front">
-                  <button type="button" class="hero-cast-member cast-bid" data-hero-dept="bid" aria-label="БИД — Библиотечно-информационная деятельность">
-                    <span class="cast-tooltip cast-tooltip-bottom"><b>БИД</b><small>Медиа и IT-ресурсы</small></span>
+                  <button type="button" class="hero-cast-member cast-bid" data-team-idx="1" data-hero-dept="bid" aria-label="БИД — Библиотечно-информационная деятельность">
                     <span class="cast-aura" aria-hidden="true"></span>
                     <img class="hero-cast-item" id="castBid" alt="Хранитель кафедры БИД" />
                   </button>
-                  <button type="button" class="hero-cast-member cast-ped" data-hero-dept="ped" aria-label="ПМПО — Психолого-педагогическое образование">
-                    <span class="cast-tooltip cast-tooltip-bottom"><b>ПМПО</b><small>Педагогика и тьюторство</small></span>
+                  <button type="button" class="hero-cast-member cast-ped" data-team-idx="2" data-hero-dept="ped" aria-label="ПМПО — Психолого-педагогическое образование">
                     <span class="cast-aura" aria-hidden="true"></span>
                     <img class="hero-cast-item" id="castPed" alt="Хранитель кафедры ПМПО" />
                   </button>
-                  <button type="button" class="hero-cast-member cast-hum" data-hero-dept="hum" aria-label="ОГД — Народная культура и гуманитарные науки">
-                    <span class="cast-tooltip cast-tooltip-bottom"><b>ОГД</b><small>Наследие и фольклор</small></span>
+                  <button type="button" class="hero-cast-member cast-phil" data-team-idx="3" data-hero-dept="phil" aria-label="ФКН — Культурология и народная культура">
+                    <span class="cast-aura" aria-hidden="true"></span>
+                    <img class="hero-cast-item" id="castPhil" alt="Хранитель кафедры ФКН" />
+                  </button>
+                  <button type="button" class="hero-cast-member cast-hum" data-team-idx="4" data-hero-dept="hum" aria-label="ОГД — Народная культура и гуманитарные науки">
                     <span class="cast-aura" aria-hidden="true"></span>
                     <img class="hero-cast-item" id="castHum" alt="Хранитель кафедры ОГД" />
                   </button>
@@ -1624,73 +1636,62 @@ a { color: var(--burgundy); }
               </div>
             </div>
 
-            <!-- Горизонтальная стеклянно-белая панель быстрого подбора в Hero -->
+            <!-- Понятная 2-уровневая панель быстрого подбора в Hero -->
             <form class="hero-card-finder" id="heroFinderForm">
-              <div class="hero-card-tabs" role="tablist">
-                <button class="hero-tab is-active" type="button" data-htab="name">По названию</button>
-                <button class="hero-tab" type="button" data-htab="ege">По предметам ЕГЭ</button>
-                <button class="hero-tab" type="button" data-htab="level">По направлению</button>
+              <div class="hero-finder-top">
+                <div class="hero-card-tabs" role="tablist" aria-label="Способ подбора программы">
+                  <button class="hero-tab is-active" type="button" data-htab="trajectory">Моя траектория</button>
+                  <button class="hero-tab" type="button" data-htab="ege">Предметы ЕГЭ <span class="hero-ege-count" id="heroEgeCount" hidden>0</span></button>
+                  <button class="hero-tab" type="button" data-htab="dept">Кафедра и интересы</button>
+                </div>
+
+                <div class="hero-card-actions">
+                  <button class="hero-reset-inline" type="button" id="heroResetBtn" hidden>Сбросить</button>
+                  <button class="hero-submit-dark" type="submit" id="heroSubmitBtn">Подобрать программы (20) ↗</button>
+                </div>
               </div>
 
-              <div class="hero-bar-input">
-                <div class="hero-tab-pane" data-hpane="name">
-                  <input class="hero-search-input" type="search" id="heroSearchInput" placeholder="Название программы или код (например, 51.03.06)" aria-label="Название программы или код" />
+              <div class="hero-finder-body">
+                <div class="hero-tab-pane" data-hpane="trajectory">
+                  <p class="hero-pane-hint">На базе какого образования вы поступаете?</p>
+                  <div class="hero-choice-pills" id="heroTrajPills" role="group" aria-label="Выбор траектории">
+                    <button class="hero-choice-pill is-active" type="button" data-hero-traj="all">Все траектории</button>
+                    <button class="hero-choice-pill" type="button" data-hero-traj="nine">После 9 класса (Колледж)</button>
+                    <button class="hero-choice-pill" type="button" data-hero-traj="eleven">После 11 класса (Бакалавриат)</button>
+                    <button class="hero-choice-pill" type="button" data-hero-traj="college">После колледжа</button>
+                    <button class="hero-choice-pill" type="button" data-hero-traj="higher">Магистратура и аспирантура</button>
+                  </div>
                 </div>
 
                 <div class="hero-tab-pane" data-hpane="ege" hidden>
-                  <select class="hero-full-select" id="heroEgeSelect" aria-label="Предмет ЕГЭ">
-                    <option value="">Выберите предмет ЕГЭ</option>
-                    <option value="Русский язык">Русский язык</option>
-                    <option value="Обществознание">Обществознание</option>
-                    <option value="Литература">Литература</option>
-                    <option value="История">История</option>
-                    <option value="Иностранный язык">Иностранный язык</option>
-                    <option value="Биология">Биология</option>
-                    <option value="География">География</option>
-                  </select>
+                  <p class="hero-pane-hint">Отметьте один или несколько предметов ЕГЭ, которые вы сдаёте:</p>
+                  <div class="hero-choice-pills" id="heroEgePills" role="group" aria-label="Мультивыбор предметов ЕГЭ">
+                    <button class="hero-choice-pill" type="button" data-hero-ege="Русский язык" aria-pressed="false">Русский язык</button>
+                    <button class="hero-choice-pill" type="button" data-hero-ege="Обществознание" aria-pressed="false">Обществознание</button>
+                    <button class="hero-choice-pill" type="button" data-hero-ege="История" aria-pressed="false">История</button>
+                    <button class="hero-choice-pill" type="button" data-hero-ege="Литература" aria-pressed="false">Литература</button>
+                    <button class="hero-choice-pill" type="button" data-hero-ege="Информатика" aria-pressed="false">Информатика и ИКТ</button>
+                    <button class="hero-choice-pill" type="button" data-hero-ege="География" aria-pressed="false">География</button>
+                  </div>
                 </div>
 
-                <div class="hero-tab-pane" data-hpane="level" hidden>
-                  <select class="hero-full-select" id="heroQuickTrajectory" aria-label="Уровень образования">
-                    <option value="all">Выберите уровень образования</option>
-                    <option value="nine">Колледж (после 9 класса)</option>
-                    <option value="eleven">Бакалавриат (после 11 класса)</option>
-                    <option value="college">После колледжа</option>
-                    <option value="higher">Магистратура и аспирантура</option>
-                  </select>
+                <div class="hero-tab-pane" data-hpane="dept" hidden>
+                  <p class="hero-pane-hint">Выберите интересующую кафедру или введите тему (туризм, библиотека, медиа, педагогика):</p>
+                  <div class="hero-dept-search-row">
+                    <div class="hero-choice-pills" id="heroDeptPills" role="group" aria-label="Выбор кафедры">
+                      <button class="hero-choice-pill is-active" type="button" data-hero-dept-filter="all">Все кафедры</button>
+                    </div>
+                    <input class="hero-search-input" type="search" id="heroSearchInput" placeholder="Профессия или интерес, например: туризм, ивент, медиа..." aria-label="Интерес, профессия или направление" />
+                  </div>
                 </div>
-              </div>
-
-              <div class="hero-card-actions">
-                <button class="hero-submit-dark" type="submit">Подобрать ↗</button>
-              </div>
-
-              <div class="hero-selects-grid" id="heroSelectsGrid" hidden>
-                <label class="hero-select-box">
-                  <span>Уровень образования</span>
-                  <select id="heroSituationSelect">
-                    <option value="all">Все уровни</option>
-                    <option value="nine">Колледж (после 9 кл.)</option>
-                    <option value="eleven">Бакалавриат (после 11 кл.)</option>
-                    <option value="college">После колледжа</option>
-                    <option value="higher">Магистратура и аспирантура</option>
-                  </select>
-                </label>
-                <label class="hero-select-box">
-                  <span>Кафедра</span>
-                  <select id="heroDeptSelect">
-                    <option value="all">Любая кафедра</option>
-                  </select>
-                </label>
-                <button class="hero-reset-link" type="button" id="heroResetBtn">Сбросить</button>
               </div>
             </form>
 
             <div class="hero-anchor-links">
-              <button type="button" id="heroFiltersToggleBtn" aria-expanded="false">Фильтры +</button>
+              <a href="#keepersAnchor">Направления и кафедры</a>
               <a href="#aboutFacultyAnchor">О факультете</a>
-              <a href="#keepersAnchor">Кафедры</a>
-              <button type="button" data-view-btn="admission">Как поступить</button>
+              <button type="button" data-view-btn="admission" data-adm-target="route">Правила поступления</button>
+              <button type="button" data-view-btn="admission" data-adm-target="calendar">Календарь приёма</button>
             </div>
           </div>
         </div>
@@ -1812,11 +1813,11 @@ a { color: var(--burgundy); }
                 </span>
                 <span>Иностранный язык</span>
               </button>
-              <button class="ege-tile" type="button" data-ege="Биология" aria-pressed="false">
+              <button class="ege-tile" type="button" data-ege="Информатика" aria-pressed="false">
                 <span class="ege-ico ico-mint" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
                 </span>
-                <span>Биология</span>
+                <span>Информатика и ИКТ</span>
               </button>
               <button class="ege-tile" type="button" data-ege="География" aria-pressed="false">
                 <span class="ege-ico ico-teal" aria-hidden="true">
@@ -2738,12 +2739,25 @@ a { color: var(--burgundy); }
     });
   }
 
-  function setView(viewName) {
+  function setAdmSubtab(sub) {
+    document.querySelectorAll("[data-adm-sub]").forEach((b) => b.classList.toggle("is-active", b.getAttribute("data-adm-sub") === sub));
+    document.querySelectorAll("[data-adm-subpane]").forEach((p) => {
+      p.hidden = p.getAttribute("data-adm-subpane") !== sub;
+    });
+  }
+
+  function setView(viewName, admTarget) {
     document.querySelectorAll("[data-view]").forEach((pane) => {
       pane.hidden = pane.getAttribute("data-view") !== viewName;
     });
+    if (viewName === "admission" && admTarget) {
+      setAdmSubtab(admTarget);
+    }
     document.querySelectorAll(".nav-pill[data-view-btn]").forEach((btn) => {
-      btn.classList.toggle("is-active", btn.getAttribute("data-view-btn") === viewName);
+      const sameView = btn.getAttribute("data-view-btn") === viewName;
+      const target = btn.getAttribute("data-adm-target");
+      const active = viewName === "admission" && target ? (sameView && target === (admTarget || "route")) : sameView;
+      btn.classList.toggle("is-active", active);
     });
     window.scrollTo({ top: 0, behavior: "instant" });
   }
@@ -2753,7 +2767,7 @@ a { color: var(--burgundy); }
     updatePlanBadge();
 
     document.querySelectorAll("[data-view-btn]").forEach((btn) => {
-      btn.addEventListener("click", () => setView(btn.getAttribute("data-view-btn")));
+      btn.addEventListener("click", () => setView(btn.getAttribute("data-view-btn"), btn.getAttribute("data-adm-target")));
     });
     document.querySelectorAll("[data-nav-view]").forEach((a) => {
       a.addEventListener("click", (e) => {
@@ -2765,9 +2779,9 @@ a { color: var(--burgundy); }
     document.querySelectorAll("[data-adm-sub]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const sub = btn.getAttribute("data-adm-sub");
-        document.querySelectorAll("[data-adm-sub]").forEach((b) => b.classList.toggle("is-active", b === btn));
-        document.querySelectorAll("[data-adm-subpane]").forEach((p) => {
-          p.hidden = p.getAttribute("data-adm-subpane") !== sub;
+        setAdmSubtab(sub);
+        document.querySelectorAll(".nav-pill[data-adm-target]").forEach((nb) => {
+          nb.classList.toggle("is-active", nb.getAttribute("data-adm-target") === sub);
         });
       });
     });
@@ -2872,8 +2886,18 @@ a { color: var(--burgundy); }
 
   function initHeroMascotTeam(reducedMotion) {
     const stage = document.getElementById("heroCast");
+    const bubble = document.getElementById("heroTeamBubble");
     const members = Array.from(document.querySelectorAll(".hero-cast-member"));
     if (!stage || !members.length) return;
+
+    const DEFAULT_BUBBLE = "<strong>Команда СКИБД</strong> · Наведи на героя — расскажем о кафедре";
+    const pitches = {
+      sk: "ивент-индустрия, продюсирование и туризм",
+      bid: "цифровые библиотеки, IT-сервисы и книги",
+      ped: "арт-педагогика, тьюторство и методика",
+      phil: "теория культуры, искусства и науковедение",
+      hum: "фольклор, музеология и охрана наследия",
+    };
 
     members.forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -2882,36 +2906,73 @@ a { color: var(--burgundy); }
       });
     });
 
-    if (reducedMotion || typeof window.gsap === "undefined") return;
+    const setBubbleFor = (deptId) => {
+      if (!bubble) return;
+      if (!deptId) {
+        bubble.innerHTML = DEFAULT_BUBBLE;
+        bubble.classList.remove("is-dept");
+        return;
+      }
+      const d = getDept(deptId);
+      const count = (DATA.programs || []).filter((p) => p.dept === deptId).length;
+      const short = d ? d.short : deptId.toUpperCase();
+      bubble.innerHTML = `<strong>${short} · ${count} прогр.</strong> — ${pitches[deptId] || (d && d.summary) || ""} <span>Открыть →</span>`;
+      bubble.classList.add("is-dept");
+      if (!reducedMotion && typeof window.gsap !== "undefined") {
+        window.gsap.fromTo(bubble, { y: 4, scale: 0.97 }, { y: 0, scale: 1, duration: 0.22, ease: "back.out(1.6)", overwrite: "auto" });
+      }
+    };
+
+    if (reducedMotion || typeof window.gsap === "undefined") {
+      members.forEach((btn) => {
+        btn.addEventListener("mouseenter", () => setBubbleFor(btn.getAttribute("data-hero-dept")));
+        btn.addEventListener("focus", () => setBubbleFor(btn.getAttribute("data-hero-dept")));
+      });
+      stage.addEventListener("mouseleave", () => setBubbleFor(null));
+      return;
+    }
+
     const gsap = window.gsap;
     const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
     const activate = (activeBtn) => {
-      members.forEach((m) => {
+      const activeIdx = members.indexOf(activeBtn);
+      setBubbleFor(activeBtn.getAttribute("data-hero-dept"));
+
+      members.forEach((m, idx) => {
         const isSelf = m === activeBtn;
         m.classList.toggle("is-spotlight", isSelf);
         const aura = m.querySelector(".cast-aura");
-        const tip = m.querySelector(".cast-tooltip");
         if (isSelf) {
-          gsap.to(m, { y: -12, scale: 1.11, opacity: 1, zIndex: 14, duration: 0.34, ease: "back.out(2.1)", overwrite: "auto" });
-          if (aura) gsap.to(aura, { scale: 1.05, opacity: 1, duration: 0.3, ease: "power2.out", overwrite: "auto" });
-          if (tip) gsap.to(tip, { opacity: 1, y: 0, scale: 1, duration: 0.28, ease: "back.out(1.8)", overwrite: "auto" });
+          gsap.to(m, { y: -15, x: 0, scale: 1.15, rotation: 0, opacity: 1, zIndex: 14, duration: 0.34, ease: "back.out(2.1)", overwrite: "auto" });
+          if (aura) gsap.to(aura, { scale: 1.08, opacity: 1, duration: 0.3, ease: "power2.out", overwrite: "auto" });
         } else {
-          gsap.to(m, { y: 4, x: 0, rotation: 0, scale: 0.94, opacity: 0.84, zIndex: "", duration: 0.28, ease: "power2.out", overwrite: "auto" });
+          // Соседи в команде поворачиваются и слегка отступают в сторону активного героя
+          const dir = idx < activeIdx ? -1 : 1;
+          const dist = Math.abs(idx - activeIdx);
+          gsap.to(m, {
+            y: 3,
+            x: dir * (dist === 1 ? 7 : 4),
+            rotation: -dir * (dist === 1 ? 4.2 : 2.2),
+            scale: 0.93,
+            opacity: 0.84,
+            zIndex: "",
+            duration: 0.28,
+            ease: "power2.out",
+            overwrite: "auto"
+          });
           if (aura) gsap.to(aura, { scale: 0.72, opacity: 0, duration: 0.22, overwrite: "auto" });
-          if (tip) gsap.to(tip, { opacity: 0, y: 6, scale: 0.92, duration: 0.18, overwrite: "auto" });
         }
       });
     };
 
     const resetAll = () => {
+      setBubbleFor(null);
       members.forEach((m) => {
         m.classList.remove("is-spotlight");
         const aura = m.querySelector(".cast-aura");
-        const tip = m.querySelector(".cast-tooltip");
         gsap.to(m, { x: 0, y: 0, scale: 1, rotation: 0, opacity: 1, clearProps: "zIndex", duration: 0.36, ease: "power2.out", overwrite: "auto" });
         if (aura) gsap.to(aura, { scale: 0.72, opacity: 0, duration: 0.24, overwrite: "auto" });
-        if (tip) gsap.to(tip, { opacity: 0, y: 6, scale: 0.92, duration: 0.2, overwrite: "auto" });
       });
     };
 
@@ -2925,7 +2986,7 @@ a { color: var(--burgundy); }
           const dy = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
           gsap.to(btn, {
             x: dx * 5,
-            y: -12 + dy * 4,
+            y: -15 + dy * 4,
             rotation: dx * 5.5,
             duration: 0.22,
             ease: "power2.out",
@@ -2980,7 +3041,7 @@ a { color: var(--burgundy); }
     }
   }
 
-  function applyQuickFilter({ q, situation, ege, dept }) {
+  function applyQuickFilter({ q, situation, ege, egeList, dept }) {
     if (typeof q === "string") {
       state.search = q.trim();
       const si = document.getElementById("searchInput");
@@ -2998,7 +3059,14 @@ a { color: var(--burgundy); }
         b.classList.toggle("is-active", b.getAttribute("data-dept") === dept);
       });
     }
-    if (typeof ege === "string") {
+    if (Array.isArray(egeList)) {
+      state.ege = new Set(egeList);
+      document.querySelectorAll("#egeChips [data-ege]").forEach((b) => {
+        const active = state.ege.has(b.getAttribute("data-ege"));
+        b.classList.toggle("is-active", active);
+        b.setAttribute("aria-pressed", active ? "true" : "false");
+      });
+    } else if (typeof ege === "string") {
       state.ege.clear();
       if (ege) state.ege.add(ege);
       document.querySelectorAll("#egeChips [data-ege]").forEach((b) => {
@@ -3012,18 +3080,64 @@ a { color: var(--burgundy); }
   }
 
   function initHeroFinder() {
-    // Populate department options in Hero card
-    const heroDept = document.getElementById("heroDeptSelect");
-    if (heroDept) {
+    const heroDraft = { situation: "all", ege: new Set(), dept: "all", q: "" };
+    const deptPillsBox = document.getElementById("heroDeptPills");
+    const submitBtn = document.getElementById("heroSubmitBtn");
+    const resetBtn = document.getElementById("heroResetBtn");
+    const egeCountEl = document.getElementById("heroEgeCount");
+
+    if (deptPillsBox) {
       (DATA.departments || []).forEach((d) => {
-        const opt = document.createElement("option");
-        opt.value = d.id;
-        opt.textContent = d.short ? `${d.short} — ${d.name}` : d.name;
-        heroDept.appendChild(opt);
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "hero-choice-pill";
+        btn.setAttribute("data-hero-dept-filter", d.id);
+        btn.textContent = d.short || d.name;
+        deptPillsBox.appendChild(btn);
       });
     }
 
-    // Switch Hero finder tabs (По названию | По предметам ЕГЭ | По траектории)
+    function countDraftMatches() {
+      const q = heroDraft.q.trim().toLowerCase();
+      return (DATA.programs || []).filter((p) => {
+        if (heroDraft.situation !== "all") {
+          if (heroDraft.situation === "nine" && p.lvl !== "spo") return false;
+          if ((heroDraft.situation === "eleven" || heroDraft.situation === "college") && p.lvl !== "bak") return false;
+          if (heroDraft.situation === "higher" && p.lvl !== "mag" && p.lvl !== "asp") return false;
+        }
+        if (heroDraft.dept !== "all" && p.dept !== heroDraft.dept) return false;
+        if (heroDraft.ege.size > 0) {
+          const examText = [...(p.admission_school || []), p.admission_raw || ""].join(" ").toLowerCase();
+          if (examText) {
+            let ok = false;
+            for (const s of heroDraft.ege) {
+              if (examText.includes(s.toLowerCase().slice(0, 5))) { ok = true; break; }
+            }
+            if (!ok) return false;
+          }
+        }
+        if (q) {
+          const hay = [p.title, p.qualifier, p.code, getLevelLabel(p.lvl), getDeptName(p.dept), p.desc, ...(p.roles || [])]
+            .filter(Boolean).join(" ").toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      }).length;
+    }
+
+    function syncHeroFinderUi() {
+      const count = countDraftMatches();
+      if (submitBtn) submitBtn.textContent = `Подобрать программы (${count}) ↗`;
+      if (egeCountEl) {
+        egeCountEl.hidden = heroDraft.ege.size === 0;
+        egeCountEl.textContent = String(heroDraft.ege.size);
+      }
+      if (resetBtn) {
+        resetBtn.hidden = heroDraft.situation === "all" && heroDraft.dept === "all" && heroDraft.ege.size === 0 && !heroDraft.q.trim();
+      }
+    }
+
+    // Переключение понятных вкладок подбора (Моя траектория | Предметы ЕГЭ | Кафедра и интересы)
     document.querySelectorAll("[data-htab]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const tab = btn.getAttribute("data-htab");
@@ -3034,14 +3148,44 @@ a { color: var(--burgundy); }
       });
     });
 
-    const filtersToggle = document.getElementById("heroFiltersToggleBtn");
-    const selectsGrid = document.getElementById("heroSelectsGrid");
-    if (filtersToggle && selectsGrid) {
-      filtersToggle.addEventListener("click", () => {
-        const nextHidden = !selectsGrid.hidden;
-        selectsGrid.hidden = nextHidden;
-        filtersToggle.setAttribute("aria-expanded", String(!nextHidden));
-        filtersToggle.textContent = nextHidden ? "Фильтры +" : "Фильтры −";
+    // Выбор траектории
+    document.querySelectorAll("[data-hero-traj]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        heroDraft.situation = btn.getAttribute("data-hero-traj");
+        document.querySelectorAll("[data-hero-traj]").forEach((b) => b.classList.toggle("is-active", b === btn));
+        syncHeroFinderUi();
+      });
+    });
+
+    // Мультивыбор предметов ЕГЭ
+    document.querySelectorAll("[data-hero-ege]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const subj = btn.getAttribute("data-hero-ege");
+        if (heroDraft.ege.has(subj)) heroDraft.ege.delete(subj);
+        else heroDraft.ege.add(subj);
+        const active = heroDraft.ege.has(subj);
+        btn.classList.toggle("is-active", active);
+        btn.setAttribute("aria-pressed", String(active));
+        syncHeroFinderUi();
+      });
+    });
+
+    // Выбор кафедры
+    if (deptPillsBox) {
+      deptPillsBox.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-hero-dept-filter]");
+        if (!btn) return;
+        heroDraft.dept = btn.getAttribute("data-hero-dept-filter");
+        deptPillsBox.querySelectorAll("[data-hero-dept-filter]").forEach((b) => b.classList.toggle("is-active", b === btn));
+        syncHeroFinderUi();
+      });
+    }
+
+    const searchEl = document.getElementById("heroSearchInput");
+    if (searchEl) {
+      searchEl.addEventListener("input", (e) => {
+        heroDraft.q = e.target.value;
+        syncHeroFinderUi();
       });
     }
 
@@ -3049,32 +3193,33 @@ a { color: var(--burgundy); }
     if (heroForm) {
       heroForm.addEventListener("submit", (e) => {
         e.preventDefault();
-        const q = document.getElementById("heroSearchInput")?.value || "";
-        const sitQuick = document.getElementById("heroQuickTrajectory")?.value || "all";
-        const sitAdv = document.getElementById("heroSituationSelect")?.value || "all";
-        const situation = sitQuick !== "all" ? sitQuick : sitAdv;
-        const dept = document.getElementById("heroDeptSelect")?.value || "all";
-        const ege = document.getElementById("heroEgeSelect")?.value || "";
-        applyQuickFilter({ q, situation, dept, ege });
+        applyQuickFilter({
+          q: heroDraft.q,
+          situation: heroDraft.situation,
+          dept: heroDraft.dept,
+          egeList: Array.from(heroDraft.ege)
+        });
       });
     }
 
-    const heroReset = document.getElementById("heroResetBtn");
-    if (heroReset) {
-      heroReset.addEventListener("click", () => {
-        if (document.getElementById("heroSearchInput")) document.getElementById("heroSearchInput").value = "";
-        if (document.getElementById("heroQuickTrajectory")) document.getElementById("heroQuickTrajectory").value = "all";
-        if (document.getElementById("heroSituationSelect")) document.getElementById("heroSituationSelect").value = "all";
-        if (document.getElementById("heroDeptSelect")) document.getElementById("heroDeptSelect").value = "all";
-        if (document.getElementById("heroEgeSelect")) document.getElementById("heroEgeSelect").value = "";
+    if (resetBtn) {
+      resetBtn.addEventListener("click", () => {
+        heroDraft.situation = "all";
+        heroDraft.dept = "all";
+        heroDraft.q = "";
+        heroDraft.ege.clear();
+        if (searchEl) searchEl.value = "";
+        document.querySelectorAll("[data-hero-traj]").forEach((b) => b.classList.toggle("is-active", b.getAttribute("data-hero-traj") === "all"));
+        document.querySelectorAll("[data-hero-dept-filter]").forEach((b) => b.classList.toggle("is-active", b.getAttribute("data-hero-dept-filter") === "all"));
+        document.querySelectorAll("[data-hero-ege]").forEach((b) => {
+          b.classList.remove("is-active");
+          b.setAttribute("aria-pressed", "false");
+        });
+        syncHeroFinderUi();
       });
     }
 
-    document.querySelectorAll("[data-hero-situation]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        applyQuickFilter({ q: "", situation: btn.getAttribute("data-hero-situation"), dept: "all", ege: "" });
-      });
-    });
+    syncHeroFinderUi();
   }
 
   function renderLinksList(links) {
