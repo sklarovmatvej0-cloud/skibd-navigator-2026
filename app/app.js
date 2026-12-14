@@ -140,23 +140,13 @@
   function getShortDuration(raw) {
     if (!raw) return "уточняется";
     const str = String(raw);
-    const matches = str.match(/\d+\s*(?:г\.?\s*\d+\s*мес\.?|год[а]?|лет|мес\.)/gi);
+    const matches = str.match(/\d+\s*(?:г\.?\s*\d+\s*мес\.?|год[а]?|лет|мес\.|г\.|л\.)/gi);
     if (matches && matches.length) {
       const uniq = Array.from(new Set(matches.map((m) => m.replace(/\s+/g, " ").trim())));
       return uniq.slice(0, 2).join(" / ");
     }
     const s = str.split("(")[0].trim();
     return s.length > 26 ? s.slice(0, 24) + "…" : s;
-  }
-
-  function getShortExams(p) {
-    if (p.admission_school && p.admission_school.length) {
-      return p.admission_school[0];
-    }
-    if (p.admission_raw) {
-      return p.admission_raw.replace(/^[•\s]+/, "");
-    }
-    return "По правилам приёма БГИИК";
   }
 
   function matchesSituationValue(p, sit) {
@@ -243,12 +233,10 @@
 
   function renderPrograms() {
     const grid = document.getElementById("programsGrid");
-    const countEl = document.getElementById("resultsCount");
     const finderCount = document.getElementById("finderCount");
     const total = (DATA.programs || []).length;
     const list = getFilteredPrograms();
 
-    if (countEl) countEl.textContent = `(${list.length})`;
     if (finderCount) finderCount.textContent = `Показано: ${list.length} из ${total}`;
 
     renderActiveFilters();
@@ -276,7 +264,7 @@
         : (p.code ? `Код ${p.code}` : "");
       return `
         <article class="prog-card border-${p.dept}" data-prog-id="${p.id}">
-          <div>
+          <div class="prog-head-wrap">
             <div class="prog-top">
               <span class="level-badge lvl-${p.lvl}">${getLevelLabel(p.lvl)}${p.is_new ? " · Новая" : ""}</span>
               <span class="dept-pill ${deptClass(p.dept)}">${dName}</span>
@@ -292,13 +280,11 @@
             <div class="spec-cell"><span>Срок</span><b>${getShortDuration(p.duration_raw)}</b></div>
           </div>
 
-          <div class="prog-exams">${getShortExams(p)}</div>
-
           <div class="prog-foot">
-            <span class="prog-more">Подробнее →</span>
             <button class="save-mini-btn ${saved ? "is-saved" : ""}" type="button" data-save-id="${p.id}">
               ${saved ? "✓ В плане" : "+ В план"}
             </button>
+            <span class="prog-more-cta">Подробнее →</span>
           </div>
         </article>`;
     }).join("");
@@ -462,7 +448,7 @@
         <div class="drawer-block">
           <h4>Варианты поступления</h4>
           <div class="seg-tabs" role="tablist">
-            <button class="seg-btn is-active" type="button" data-adm-tab="budget">На бюджет</button>
+            <button class="seg-btn is-active" type="button" data-adm-tab="budget">Бюджет</button>
             <button class="seg-btn" type="button" data-adm-tab="paid">По договору</button>
           </div>
           <div data-adm-pane="budget">
@@ -480,7 +466,8 @@
     const examBadges = extractExamBadges(p);
     const examsParts = [];
     if (p.admission_school && p.admission_school.length) {
-      examsParts.push(`<div><strong>После школы (ЕГЭ):</strong><ul style="margin:4px 0 0; padding-left:18px;">${p.admission_school.map((x) => `<li>${x}</li>`).join("")}</ul></div>`);
+      const schoolTitle = p.lvl === "spo" ? "Условия приёма (СПО):" : "После школы (ЕГЭ):";
+      examsParts.push(`<div><strong>${schoolTitle}</strong><ul style="margin:4px 0 0; padding-left:18px;">${p.admission_school.map((x) => `<li>${x}</li>`).join("")}</ul></div>`);
     }
     if (p.admission_college && p.admission_college.length) {
       examsParts.push(`<div style="margin-top:8px;"><strong>После СПО / колледжа:</strong><ul style="margin:4px 0 0; padding-left:18px;">${p.admission_college.map((x) => `<li>${x}</li>`).join("")}</ul></div>`);
@@ -491,10 +478,12 @@
 
     const hasRoles = p.roles && p.roles.length;
     const hasWorkplaces = p.workplaces && p.workplaces.length;
+    const icoRole = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>`;
+    const icoPlace = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 9h1M14 9h1M9 13h1M14 13h1"/></svg>`;
     const careerHtml = (hasRoles || hasWorkplaces) ? `
       <div class="career-grid">
-        ${hasRoles ? `<div class="drawer-block" style="margin:0;"><h4>Кем работать</h4><div class="tag-cloud">${p.roles.map((r) => `<span class="tag-pill">${r}</span>`).join("")}</div></div>` : ""}
-        ${hasWorkplaces ? `<div class="drawer-block" style="margin:0;"><h4>Где работать</h4><div class="tag-cloud">${p.workplaces.map((w) => `<span class="tag-pill">${w}</span>`).join("")}</div></div>` : ""}
+        ${hasRoles ? `<div class="drawer-block drawer-block-roles" style="margin:0;"><h4 class="drawer-h-ico">${icoRole} Кем работать</h4><div class="tag-cloud">${p.roles.map((r) => `<span class="tag-pill tag-role">${r}</span>`).join("")}</div></div>` : ""}
+        ${hasWorkplaces ? `<div class="drawer-block drawer-block-places" style="margin:0;"><h4 class="drawer-h-ico">${icoPlace} Где работать</h4><div class="tag-cloud">${p.workplaces.map((w) => `<span class="tag-pill tag-place">${w}</span>`).join("")}</div></div>` : ""}
       </div>` : "";
 
     const hasProfile = Boolean(p.qualifier && p.qualifier.trim() && p.qualifier.trim().toLowerCase() !== (p.title || "").trim().toLowerCase());
@@ -523,7 +512,7 @@
         <button class="drawer-tab is-active" type="button" data-dtab="about">О программе</button>
         <button class="drawer-tab" type="button" data-dtab="entry">Поступление</button>
         <button class="drawer-tab" type="button" data-dtab="career">Карьера и практика</button>
-        <button class="drawer-tab" type="button" data-dtab="dept">Кафедра</button>
+        <button class="drawer-tab" type="button" data-dtab="dept">Контакты</button>
       </div>
 
       <div class="drawer-pane" data-dpane="about">
@@ -555,18 +544,38 @@
 
       <div class="drawer-pane" data-dpane="dept" hidden>
         ${dept ? `
-          <div class="drawer-block" style="display:flex; gap:16px; align-items:center;">
-            <div style="flex:1;">
-              <h4>${dept.name}</h4>
-              <p style="margin:0 0 6px; font-size:14px;"><strong>Зав. кафедрой:</strong> ${dept.head}</p>
-              <p style="margin:0 0 6px; font-size:14px;"><strong>Адрес:</strong> ${dept.address}</p>
-              <p style="margin:0 0 10px; font-size:14px;"><strong>Телефон:</strong> ${dept.phone}<br/><strong>Email:</strong> ${dept.email}</p>
-              <div class="info-links">
-                <a href="${dept.url}" target="_blank" rel="noopener">Страница кафедры ↗</a>
-                ${dept.vk ? `<a href="${dept.vk}" target="_blank" rel="noopener">ВКонтакте ↗</a>` : ""}
+          <div class="drawer-block drawer-contact-card">
+            <div class="drawer-contact-head">
+              <div class="drawer-contact-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </div>
+              <div>
+                <span class="dept-pill ${deptClass(dept.id)}" style="margin-bottom:5px;">${dept.short || dept.id}</span>
+                <h4>${dept.name}</h4>
               </div>
             </div>
-            ${deptSticker ? `<img src="${deptSticker}" alt="${dept.short}" style="width:92px; flex-shrink:0;" />` : ""}
+            <div class="drawer-contact-grid">
+              <div class="drawer-contact-item">
+                <span class="dc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+                <div><small>Заведующий кафедрой</small><b>${dept.head}</b></div>
+              </div>
+              <div class="drawer-contact-item">
+                <span class="dc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+                <div><small>Адрес и аудитория</small><b>${dept.address}</b></div>
+              </div>
+              <div class="drawer-contact-item">
+                <span class="dc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.97.37 1.91.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.33 1.84.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+                <div><small>Телефон</small><b>${dept.phone}</b></div>
+              </div>
+              <div class="drawer-contact-item">
+                <span class="dc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></span>
+                <div><small>Электронная почта</small><b>${dept.email}</b></div>
+              </div>
+            </div>
+            <div class="info-links" style="margin-top:14px;">
+              <a href="${dept.url}" target="_blank" rel="noopener">Страница кафедры ↗</a>
+              ${dept.vk ? `<a href="${dept.vk}" target="_blank" rel="noopener">ВКонтакте ↗</a>` : ""}
+            </div>
           </div>` : ""}
       </div>
 
@@ -798,7 +807,7 @@
       (DATA.departments || []).forEach((d) => {
         const btn = document.createElement("button");
         btn.type = "button";
-        btn.className = "chip-btn";
+        btn.className = `chip-btn chip-${deptClass(d.id)}`;
         btn.setAttribute("data-dept", d.id);
         btn.textContent = d.short || d.name;
         deptChips.appendChild(btn);

@@ -200,44 +200,65 @@
         <div class="section-head">
           <div>
             <p class="eyebrow">Образовательные программы</p>
-            <h2>Подбор и каталог программ <span id="resultsCount"></span></h2>
-            <p>Выберите вашу траекторию, уточните кафедру или предметы ЕГЭ — и нажмите на карточку программы для подробностей.</p>
+            <h2>Подбор и каталог программ</h2>
+            <p>Выберите траекторию, отметьте предметы ЕГЭ или найдите программу по направлению и интересам.</p>
           </div>
           <button class="btn btn-secondary" type="button" id="openCompareBtn" hidden>Сравнить выбранное</button>
         </div>
 
-        <div class="finder-card" id="finder">
-          <!-- Ряд 1: Уровень образования (вместо «Кто вы») -->
-          <div class="finder-row-block">
-            <span class="finder-row-label">Уровень образования:</span>
-            <div class="seg-tabs finder-seg-tabs" id="situationChips">
-              <button class="seg-btn is-active" type="button" data-situation="all">Все траектории</button>
-              <button class="seg-btn" type="button" data-situation="nine">Колледж (после 9 кл.)</button>
-              <button class="seg-btn" type="button" data-situation="eleven">Бакалавриат (после 11 кл.)</button>
-              <button class="seg-btn" type="button" data-situation="college">После колледжа</button>
-              <button class="seg-btn" type="button" data-situation="higher">Магистратура и аспирантура</button>
+        <div class="finder-studio" id="finder">
+          <div class="finder-top-split">
+            <!-- Блок 1: Траектория / Уровень образования -->
+            <div class="finder-module finder-mod-traj">
+              <div class="finder-mod-head">
+                <span class="finder-mod-step">01</span>
+                <div>
+                  <h3>Траектория поступления</h3>
+                  <small>На базе какого образования поступаете</small>
+                </div>
+              </div>
+              <div class="seg-tabs finder-seg-tabs" id="situationChips">
+                <button class="seg-btn is-active" type="button" data-situation="all">Все траектории</button>
+                <button class="seg-btn" type="button" data-situation="nine">Колледж (после 9 кл.)</button>
+                <button class="seg-btn" type="button" data-situation="eleven">Бакалавриат (после 11 кл.)</button>
+                <button class="seg-btn" type="button" data-situation="college">После колледжа</button>
+                <button class="seg-btn" type="button" data-situation="higher">Магистратура и аспирантура</button>
+              </div>
+            </div>
+
+            <!-- Блок 2: Поиск по коду, названию, профессии + кафедры + формат -->
+            <div class="finder-module finder-mod-search">
+              <div class="finder-mod-head">
+                <span class="finder-mod-step">02</span>
+                <div>
+                  <h3>Поиск, кафедры и формат</h3>
+                  <small>Ключевые слова, профессия, код или кафедра</small>
+                </div>
+              </div>
+              <div class="finder-search-wrap">
+                <input class="search-input" type="search" id="searchInput" placeholder="Поиск по коду (51.03.03), названию или профессии..." aria-label="Поиск программ" />
+              </div>
+              <div class="finder-depts-toggles">
+                <div class="chip-group" id="deptChips" aria-label="Фильтр по кафедрам">
+                  <button class="chip-btn is-active" type="button" data-dept="all">Все 5 кафедр</button>
+                </div>
+                <div class="finder-toggles">
+                  <button class="toggle-pill" type="button" id="budgetOnlyBtn" aria-pressed="false">Есть бюджет</button>
+                  <button class="toggle-pill" type="button" id="fullTimeOnlyBtn" aria-pressed="false">Очная форма</button>
+                </div>
+              </div>
             </div>
           </div>
 
-          <!-- Ряд 2: Поиск по коду и названию + рядом все 5 кафедр + формат -->
-          <div class="finder-row-block finder-search-depts">
-            <div class="finder-search-wrap">
-              <input class="search-input" type="search" id="searchInput" placeholder="Поиск по коду (51.03.03), названию или профессии..." aria-label="Поиск программ" />
+          <!-- Блок 3: Подбор по предметам ЕГЭ с объёмной инфографикой -->
+          <div class="finder-module finder-mod-ege">
+            <div class="finder-mod-head">
+              <span class="finder-mod-step finder-step-gold">03</span>
+              <div>
+                <h3>Подбор по предметам ЕГЭ</h3>
+                <small>Отметьте предметы, которые сдаёте — программы с максимумом совпадений поднимутся выше</small>
+              </div>
             </div>
-
-            <div class="chip-group" id="deptChips" aria-label="Фильтр по кафедрам">
-              <button class="chip-btn is-active" type="button" data-dept="all">Все 5 кафедр</button>
-            </div>
-
-            <div class="finder-toggles">
-              <button class="toggle-pill" type="button" id="budgetOnlyBtn" aria-pressed="false">Есть бюджет</button>
-              <button class="toggle-pill" type="button" id="fullTimeOnlyBtn" aria-pressed="false">Очная форма</button>
-            </div>
-          </div>
-
-          <!-- Ряд 3: Поиск по предметам ЕГЭ с авторскими иконками -->
-          <div class="finder-row-block finder-ege-row">
-            <span class="finder-row-label">Предметы ЕГЭ:</span>
             <div class="ege-icon-grid" id="egeChips">
               <button class="ege-tile" type="button" data-ege="Русский язык" aria-pressed="false">
                 <span class="ege-ico ico-burgundy" aria-hidden="true">
