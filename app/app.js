@@ -630,17 +630,12 @@
   }
 
   function applyStickers() {
-    const heroBg = document.getElementById("heroBgLayer");
-    if (heroBg && STICKERS.hero_bg) {
-      heroBg.style.backgroundImage = `url("${STICKERS.hero_bg}")`;
-    }
     const map = [
-      ["castSk", "dept_sk"],
-      ["castPhil", "dept_phil"],
-      ["castBid", "dept_bid"],
-      ["castPed", "dept_ped"],
-      ["castHum", "dept_hum"],
-      ["stickerCalendar", "calendar"],
+      ["castSk", "hero_sk"],
+      ["castPhil", "hero_phil"],
+      ["castBid", "hero_bid"],
+      ["castPed", "hero_ped"],
+      ["castHum", "hero_hum"],
       ["imgCoursesIco", "ico_courses"],
       ["imgDocsIco", "ico_docs"],
       ["imgCampusIco", "ico_campus"],
@@ -785,44 +780,114 @@
     initAnimations();
   }
 
+  function initHeroMascotTeam(reducedMotion) {
+    const stage = document.getElementById("heroCast");
+    const members = Array.from(document.querySelectorAll(".hero-cast-member"));
+    if (!stage || !members.length) return;
+
+    members.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const dept = btn.getAttribute("data-hero-dept");
+        if (dept) applyQuickFilter({ dept });
+      });
+    });
+
+    if (reducedMotion || typeof window.gsap === "undefined") return;
+    const gsap = window.gsap;
+    const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+    const activate = (activeBtn) => {
+      members.forEach((m) => {
+        const isSelf = m === activeBtn;
+        m.classList.toggle("is-spotlight", isSelf);
+        const aura = m.querySelector(".cast-aura");
+        const tip = m.querySelector(".cast-tooltip");
+        if (isSelf) {
+          gsap.to(m, { y: -12, scale: 1.11, opacity: 1, zIndex: 14, duration: 0.34, ease: "back.out(2.1)", overwrite: "auto" });
+          if (aura) gsap.to(aura, { scale: 1.05, opacity: 1, duration: 0.3, ease: "power2.out", overwrite: "auto" });
+          if (tip) gsap.to(tip, { opacity: 1, y: 0, scale: 1, duration: 0.28, ease: "back.out(1.8)", overwrite: "auto" });
+        } else {
+          gsap.to(m, { y: 4, x: 0, rotation: 0, scale: 0.94, opacity: 0.84, zIndex: "", duration: 0.28, ease: "power2.out", overwrite: "auto" });
+          if (aura) gsap.to(aura, { scale: 0.72, opacity: 0, duration: 0.22, overwrite: "auto" });
+          if (tip) gsap.to(tip, { opacity: 0, y: 6, scale: 0.92, duration: 0.18, overwrite: "auto" });
+        }
+      });
+    };
+
+    const resetAll = () => {
+      members.forEach((m) => {
+        m.classList.remove("is-spotlight");
+        const aura = m.querySelector(".cast-aura");
+        const tip = m.querySelector(".cast-tooltip");
+        gsap.to(m, { x: 0, y: 0, scale: 1, rotation: 0, opacity: 1, clearProps: "zIndex", duration: 0.36, ease: "power2.out", overwrite: "auto" });
+        if (aura) gsap.to(aura, { scale: 0.72, opacity: 0, duration: 0.24, overwrite: "auto" });
+        if (tip) gsap.to(tip, { opacity: 0, y: 6, scale: 0.92, duration: 0.2, overwrite: "auto" });
+      });
+    };
+
+    members.forEach((btn) => {
+      btn.addEventListener("mouseenter", () => activate(btn));
+      btn.addEventListener("focus", () => activate(btn));
+      if (canHover) {
+        btn.addEventListener("mousemove", (e) => {
+          const rect = btn.getBoundingClientRect();
+          const dx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+          const dy = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+          gsap.to(btn, {
+            x: dx * 5,
+            y: -12 + dy * 4,
+            rotation: dx * 5.5,
+            duration: 0.22,
+            ease: "power2.out",
+            overwrite: "auto"
+          });
+        });
+      }
+      btn.addEventListener("blur", () => {
+        if (!stage.matches(":hover")) resetAll();
+      });
+    });
+
+    stage.addEventListener("mouseleave", resetAll);
+  }
+
   function initAnimations() {
-    if (typeof window.gsap === "undefined") return;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    initHeroMascotTeam(reduced);
+    if (reduced || typeof window.gsap === "undefined") return;
     const gsap = window.gsap;
     if (window.ScrollTrigger) gsap.registerPlugin(window.ScrollTrigger);
 
-    const mm = gsap.matchMedia();
-    mm.add("(prefers-reduced-motion: no-preference)", () => {
-      // 1. Плавный быстрый вход Hero + поочерёдное появление маскотов в группе
-      const tl = gsap.timeline({ defaults: { ease: "power2.out", clearProps: "opacity,transform" } });
-      tl.fromTo(".hero-copy h1", { y: 10, opacity: 0.2 }, { y: 0, opacity: 1, duration: 0.35 })
-        .fromTo(".hero-lead", { y: 8, opacity: 0.3 }, { y: 0, opacity: 1, duration: 0.3 }, "-=0.2")
-        .fromTo(".hero-cast-item",
-          { y: 18, scale: 0.92, opacity: 0 },
-          { y: 0, scale: 1, opacity: 1, duration: 0.45, stagger: 0.08, ease: "back.out(1.4)", clearProps: "transform" },
-          "-=0.28"
-        )
-        .fromTo(".hero-card-finder", { y: 12, opacity: 0.3 }, { y: 0, opacity: 1, duration: 0.36 }, "-=0.35");
+    // 1. Плавный вход Hero + командное появление хранителей
+    const tl = gsap.timeline({ defaults: { ease: "power2.out", clearProps: "opacity,transform" } });
+    tl.fromTo(".hero-copy h1", { y: 10, opacity: 0.2 }, { y: 0, opacity: 1, duration: 0.35 })
+      .fromTo(".hero-lead", { y: 8, opacity: 0.3 }, { y: 0, opacity: 1, duration: 0.3 }, "-=0.2")
+      .fromTo(".hero-cast-member",
+        { y: 18, scale: 0.9, opacity: 0 },
+        { y: 0, scale: 1, opacity: 1, duration: 0.44, stagger: 0.07, ease: "back.out(1.45)", clearProps: "transform" },
+        "-=0.28"
+      )
+      .fromTo(".hero-card-finder", { y: 12, opacity: 0.3 }, { y: 0, opacity: 1, duration: 0.36 }, "-=0.34");
 
-      // 2. Плавное появление карточек кафедр и секции О факультете при скролле
-      if (window.ScrollTrigger) {
-        gsap.fromTo(".keeper-card",
-          { y: 12, opacity: 0.75 },
-          {
-            y: 0, opacity: 1, duration: 0.32, stagger: 0.03, ease: "power2.out",
-            clearProps: "opacity,transform",
-            scrollTrigger: { trigger: ".keepers-grid", start: "top 95%", once: true }
-          }
-        );
-        gsap.fromTo(".about-feature-card, .fan-card",
-          { y: 14, opacity: 0 },
-          {
-            y: 0, opacity: 1, duration: 0.45, stagger: 0.05, ease: "power2.out",
-            clearProps: "transform",
-            scrollTrigger: { trigger: ".about-split", start: "top 94%", once: true }
-          }
-        );
-      }
-    });
+    // 2. Плавное появление карточек кафедр и блока О факультете при скролле
+    if (window.ScrollTrigger) {
+      gsap.fromTo(".keeper-card",
+        { y: 12, opacity: 0.75 },
+        {
+          y: 0, opacity: 1, duration: 0.32, stagger: 0.04, ease: "power2.out",
+          clearProps: "opacity,transform",
+          scrollTrigger: { trigger: ".keepers-grid", start: "top 95%", once: true }
+        }
+      );
+      gsap.fromTo(".about-feature-card, .fan-card",
+        { y: 14, opacity: 0 },
+        {
+          y: 0, opacity: 1, duration: 0.45, stagger: 0.05, ease: "power2.out",
+          clearProps: "transform",
+          scrollTrigger: { trigger: ".about-split", start: "top 94%", once: true }
+        }
+      );
+    }
   }
 
   function applyQuickFilter({ q, situation, ege, dept }) {

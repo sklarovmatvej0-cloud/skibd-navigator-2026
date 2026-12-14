@@ -54,15 +54,36 @@
             </div>
 
             <div class="hero-mascots-stage">
-              <div class="hero-cast" id="heroCast" role="img" aria-label="Команда хранителей кафедр СКИБД">
-                <div class="hero-cast-row hero-cast-top">
-                  <img class="hero-cast-item cast-sk" id="castSk" alt="Хранитель кафедры СКДиТ" />
-                  <img class="hero-cast-item cast-phil" id="castPhil" alt="Хранитель кафедры ФКН" />
+              <div class="hero-team-glow" aria-hidden="true"></div>
+              <div class="hero-cast" id="heroCast" role="group" aria-label="Команда хранителей кафедр СКИБД">
+                <div class="hero-cast-row hero-cast-back">
+                  <button type="button" class="hero-cast-member cast-sk" data-hero-dept="sk" aria-label="СКДиТ — Социально-культурная деятельность и туризм">
+                    <span class="cast-tooltip"><b>СКДиТ</b><small>События и туризм</small></span>
+                    <span class="cast-aura" aria-hidden="true"></span>
+                    <img class="hero-cast-item" id="castSk" alt="Хранитель кафедры СКДиТ" />
+                  </button>
+                  <button type="button" class="hero-cast-member cast-phil" data-hero-dept="phil" aria-label="ФКН — Культурология и народная культура">
+                    <span class="cast-tooltip"><b>ФКН</b><small>Культура и наука</small></span>
+                    <span class="cast-aura" aria-hidden="true"></span>
+                    <img class="hero-cast-item" id="castPhil" alt="Хранитель кафедры ФКН" />
+                  </button>
                 </div>
-                <div class="hero-cast-row hero-cast-bottom">
-                  <img class="hero-cast-item cast-bid" id="castBid" alt="Хранитель кафедры БИД" />
-                  <img class="hero-cast-item cast-ped" id="castPed" alt="Хранитель кафедры ПМПО" />
-                  <img class="hero-cast-item cast-hum" id="castHum" alt="Хранитель кафедры ОГД" />
+                <div class="hero-cast-row hero-cast-front">
+                  <button type="button" class="hero-cast-member cast-bid" data-hero-dept="bid" aria-label="БИД — Библиотечно-информационная деятельность">
+                    <span class="cast-tooltip cast-tooltip-bottom"><b>БИД</b><small>Медиа и IT-ресурсы</small></span>
+                    <span class="cast-aura" aria-hidden="true"></span>
+                    <img class="hero-cast-item" id="castBid" alt="Хранитель кафедры БИД" />
+                  </button>
+                  <button type="button" class="hero-cast-member cast-ped" data-hero-dept="ped" aria-label="ПМПО — Психолого-педагогическое образование">
+                    <span class="cast-tooltip cast-tooltip-bottom"><b>ПМПО</b><small>Педагогика и тьюторство</small></span>
+                    <span class="cast-aura" aria-hidden="true"></span>
+                    <img class="hero-cast-item" id="castPed" alt="Хранитель кафедры ПМПО" />
+                  </button>
+                  <button type="button" class="hero-cast-member cast-hum" data-hero-dept="hum" aria-label="ОГД — Народная культура и гуманитарные науки">
+                    <span class="cast-tooltip cast-tooltip-bottom"><b>ОГД</b><small>Наследие и фольклор</small></span>
+                    <span class="cast-aura" aria-hidden="true"></span>
+                    <img class="hero-cast-item" id="castHum" alt="Хранитель кафедры ОГД" />
+                  </button>
                 </div>
               </div>
             </div>

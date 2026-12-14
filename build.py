@@ -29,7 +29,7 @@ def main():
     bridge_js = (APP_DIR / "platform-bridge.js").read_text(encoding="utf-8")
     app_js = (APP_DIR / "app.js").read_text(encoding="utf-8")
 
-    data_json_str = json.dumps(data_bundle, ensure_ascii=False).replace("</", "<\\/")
+    data_json_str = json.dumps(data_bundle, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
 
     # 1. Build single-file autonomous distribution
     out_html = template
