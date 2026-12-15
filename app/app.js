@@ -832,6 +832,9 @@
   }
 
   function init() {
+    if (window.SKIBD_BRIDGE && typeof window.SKIBD_BRIDGE.init === "function") {
+      window.SKIBD_BRIDGE.init();
+    }
     applyStickers();
     updatePlanBadge();
 
