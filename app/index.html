@@ -7,12 +7,19 @@
   <meta name="description" content="Навигатор абитуриента факультета СКИБД БГИИК: обзор факультета, 5 кафедр, 20 программ, условия поступления, документы, календарь, подготовка, общежитие и контакты." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700;800;900&family=Unbounded:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <!-- {{FAVICON_TAG}} -->
   <script src="https://st.max.ru/js/max-web-app.js" async></script>
   <!-- {{STYLES_BLOCK}} -->
 </head>
 <body>
+  <!-- Бесшовный атмосферный градиентный фон, плавно меняющий палитру при скролле -->
+  <div class="ambient-canvas" id="ambientCanvas" aria-hidden="true">
+    <span class="ambient-orb orb-1"></span>
+    <span class="ambient-orb orb-2"></span>
+    <span class="ambient-orb orb-3"></span>
+    <span class="ambient-orb orb-4"></span>
+  </div>
   <header class="topbar">
     <div class="wrap topbar-in">
       <a class="brand" href="#overview" data-nav-view="overview">
@@ -29,8 +36,8 @@
       <nav class="nav-pills" aria-label="Разделы портала">
         <button class="nav-pill is-active" type="button" data-view-btn="overview">О факультете</button>
         <button class="nav-pill" type="button" data-view-btn="programs">Программы кафедр</button>
-        <button class="nav-pill" type="button" data-view-btn="admission" data-adm-target="route">Правила поступления</button>
-        <button class="nav-pill" type="button" data-view-btn="admission" data-adm-target="calendar">Календарь</button>
+        <button class="nav-pill" type="button" data-view-btn="admission">Правила поступления</button>
+        <button class="nav-pill" type="button" data-view-btn="calendar">Календарь</button>
         <button class="nav-pill" type="button" data-view-btn="campus">Подготовка</button>
         <button class="nav-pill" type="button" data-view-btn="faq">Вопросы</button>
         <button class="nav-pill" type="button" data-view-btn="contacts">Контакты</button>
@@ -44,16 +51,47 @@
 
   <main class="portal-main">
     <!-- ══ ЭКРАН 1: ОБЗОР (БОРДОВО-ЗОЛОТОЙ ОКРУГЛЫЙ HERO + СТЕКЛЯННАЯ ПЛАШКА) ═ -->
-    <section class="view-pane" data-view="overview">
+    <section class="view-pane view-overview-seamless" data-view="overview">
+      <!-- Сплошная золотисто-коралловая нить маршрута, дорисовывающаяся при скролле -->
+      <div class="scroll-thread-layer" id="scrollThreadLayer" aria-hidden="true">
+        <svg class="scroll-thread-svg" id="scrollThreadSvg" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="skibdThreadGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#ffda85" />
+              <stop offset="32%" stop-color="#e24b5f" />
+              <stop offset="68%" stop-color="#1e88a8" />
+              <stop offset="100%" stop-color="#8b4cc4" />
+            </linearGradient>
+            <filter id="skibdThreadGlow" x="-20%" y="-5%" width="140%" height="110%">
+              <feGaussianBlur stdDeviation="5" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+          </defs>
+          <path id="scrollThreadTrack" fill="none" stroke="rgba(132, 19, 52, 0.08)" stroke-width="4" stroke-linecap="round" stroke-dasharray="6 10" />
+          <path id="scrollThreadPath" fill="none" stroke="url(#skibdThreadGrad)" stroke-width="4.5" stroke-linecap="round" filter="url(#skibdThreadGlow)" />
+          <circle id="scrollThreadStartDot" r="6" fill="#ffda85" stroke="#8c1235" stroke-width="2.5" opacity="0" />
+          <circle id="scrollThreadEndDot" r="6" fill="#ffda85" stroke="#8c1235" stroke-width="2.5" opacity="0" />
+          <circle id="scrollThreadDot" r="8" fill="#ffda85" stroke="#8c1235" stroke-width="3" opacity="0" />
+        </svg>
+      </div>
       <div class="band-hero">
         <div class="wrap">
           <div class="hero-stage">
             <div class="hero-copy">
-              <div class="hero-kicker-line">БГИИК · Навигатор абитуриента 2026/27</div>
-              <h1>Поступай <span>правильно!</span></h1>
-              <div class="hero-faculty-plate">
-                <strong>Факультет СКИБД</strong>
-                <span>Социально-культурная и библиотечно-информационная деятельность</span>
+              <div class="hero-eyebrow-minimal">
+                <span class="hem-dot" aria-hidden="true"></span>
+                Навигатор абитуриента · 2026/27
+              </div>
+              <h1 class="hero-editorial-heading">
+                <span class="hed-line-white">Поступай</span>
+                <span class="hed-line-gold">правильно!</span>
+              </h1>
+              <div class="hero-faculty-editorial">
+                <p class="hero-editorial-faculty">Факультет социально-культурной и&nbsp;информационно-библиотечной деятельности</p>
+                <span class="hero-editorial-uni">Белгородский государственный институт искусств и&nbsp;культуры</span>
               </div>
             </div>
 
@@ -92,9 +130,9 @@
             <form class="hero-card-finder" id="heroFinderForm">
               <div class="hero-finder-top">
                 <div class="hero-card-tabs" role="tablist" aria-label="Способ подбора программы">
-                  <button class="hero-tab is-active" type="button" data-htab="trajectory">Моя траектория</button>
-                  <button class="hero-tab" type="button" data-htab="ege">Предметы ЕГЭ <span class="hero-ege-count" id="heroEgeCount" hidden>0</span></button>
-                  <button class="hero-tab" type="button" data-htab="dept">Направление</button>
+                  <button class="hero-tab is-active" type="button" data-htab="trajectory"><svg class="hero-tab-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg><span>Моя траектория</span></button>
+                  <button class="hero-tab" type="button" data-htab="ege"><svg class="hero-tab-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><span>Предметы ЕГЭ</span> <span class="hero-ege-count" id="heroEgeCount" hidden>0</span></button>
+                  <button class="hero-tab" type="button" data-htab="dept"><svg class="hero-tab-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span>Направление</span></button>
                 </div>
 
                 <div class="hero-card-actions">
@@ -128,28 +166,22 @@
                 </div>
 
                 <div class="hero-tab-pane" data-hpane="dept" hidden>
-                  <p class="hero-pane-hint">Выберите кафедру или популярную тему:</p>
+                  <p class="hero-pane-hint">Выберите кафедру или введите код направления:</p>
                   <div class="hero-dept-search-row">
-                    <div class="hero-choice-pills" id="heroDeptPills" role="group" aria-label="Выбор направления">
-                      <button class="hero-choice-pill is-active" type="button" data-hero-dept-filter="all">Все направления</button>
+                    <div class="hero-choice-pills" id="heroDeptPills" role="group" aria-label="Выбор кафедры">
+                      <button class="hero-choice-pill is-active" type="button" data-hero-dept-filter="all">Все кафедры</button>
                     </div>
-                    <input class="hero-search-input" type="search" id="heroSearchInput" placeholder="Поиск по теме: туризм, ивент, медиа, библиотеки..." aria-label="Поиск по направлению или ключевым словам" />
-                  </div>
-                  <div class="hero-topic-tags" id="heroTopicPills" role="group" aria-label="Тематические подсказки">
-                    <span class="hero-topics-label">Темы:</span>
-                    <button class="hero-topic-chip" type="button" data-hero-topic="туризм">туризм</button>
-                    <button class="hero-topic-chip" type="button" data-hero-topic="ивент">ивент и праздники</button>
-                    <button class="hero-topic-chip" type="button" data-hero-topic="медиа">медиа и контент</button>
-                    <button class="hero-topic-chip" type="button" data-hero-topic="библио">библиотеки и IT</button>
-                    <button class="hero-topic-chip" type="button" data-hero-topic="издат">книгоиздание</button>
-                    <button class="hero-topic-chip" type="button" data-hero-topic="музе">музеи и наследие</button>
-                    <button class="hero-topic-chip" type="button" data-hero-topic="педагог">педагогика</button>
-                    <button class="hero-topic-chip" type="button" data-hero-topic="культуролог">культурология</button>
+                    <input class="hero-search-input" type="search" id="heroSearchInput" placeholder="Поиск по коду (51.03.03) или названию направления..." aria-label="Поиск по коду или названию направления" />
                   </div>
                 </div>
               </div>
             </form>
           </div>
+        </div>
+        <div class="hero-organic-wave" aria-hidden="true">
+          <svg viewBox="0 0 1440 72" preserveAspectRatio="none">
+            <path d="M0,48 C280,82 540,10 880,44 C1140,70 1320,30 1440,42 L1440,72 L0,72 Z" fill="rgba(255, 251, 246, 0.16)" />
+          </svg>
         </div>
       </div>
 
@@ -163,20 +195,37 @@
       <!-- О факультете (сначала знакомство с факультетом) -->
       <div class="band-surface" id="aboutFacultyAnchor">
         <div class="wrap">
+          <div class="keepers-head about-section-head">
+            <div>
+              <h2>Познакомься <span class="heading-accent-mark">с факультетом</span></h2>
+              <p>Пять кафедр, четыре уровня образования и главные особенности обучения на факультете СКИБД</p>
+            </div>
+          </div>
           <div class="about-split" style="margin-top:0;">
-            <div class="about-feature-card">
-              <div class="about-feature-top">
-                <span class="eyebrow-pill">О факультете</span>
-                <h2>Культура, <span>медиа</span> и гуманитарные науки</h2>
-                <div class="about-lead-body" id="aboutLead"></div>
-                <a class="btn btn-primary" href="https://bgiik.ru/103" target="_blank" rel="noopener">Официальные документы БГИИК ↗</a>
-              </div>
+            <div class="about-feature-card about-art-left">
               <div class="about-feature-art">
                 <img class="glass-3d-img about-3d-art" id="imgAboutArt" alt="Факультет СКИБД БГИИК" />
+              </div>
+              <div class="about-feature-top">
+                <h3>Культура, медиа и гуманитарные науки</h3>
+                <div class="about-lead-body" id="aboutLead"></div>
               </div>
             </div>
             <div class="fan-cards" id="aboutPanel"></div>
           </div>
+        </div>
+      </div>
+
+      <!-- Проживание и студенческие возможности (на главной, сразу после «О факультете») -->
+      <div class="band-home-life" id="studentLifeAnchor">
+        <div class="wrap">
+          <div class="keepers-head home-life-section-head">
+            <div>
+              <h2>Проживание и <span class="heading-accent-mark">студенческие возможности</span></h2>
+              <p>Общежития БГИИК, стипендии и служба «Единое окно», а также доступная среда для поступающих и студентов с ОВЗ</p>
+            </div>
+          </div>
+          <div id="supportPanel"></div>
         </div>
       </div>
 
@@ -185,7 +234,7 @@
         <div class="wrap">
           <div class="keepers-head">
             <div>
-              <h2>Познакомься с кафедрами</h2>
+              <h2>Познакомься <span class="heading-accent-mark">с кафедрами</span></h2>
               <p>Выберите кафедру, чтобы посмотреть её программы, экзамены и будущие профессии</p>
             </div>
           </div>
@@ -199,11 +248,10 @@
       <div class="wrap">
         <div class="section-head">
           <div>
-            <p class="eyebrow">Образовательные программы</p>
             <h2>Подбор и каталог программ</h2>
             <p>Выберите траекторию, отметьте предметы ЕГЭ или найдите программу по направлению и интересам.</p>
           </div>
-          <button class="btn btn-secondary" type="button" id="openCompareBtn" hidden>Сравнить выбранное</button>
+          <img class="section-head-3d-art" id="imgProgramsIco" alt="Подбор и каталог программ" />
         </div>
 
         <div class="finder-studio" id="finder">
@@ -211,16 +259,15 @@
             <!-- Блок 1: Траектория / Уровень образования -->
             <div class="finder-module finder-mod-traj">
               <div class="finder-mod-head">
-                <span class="finder-mod-step">01</span>
-                <div>
+                                <div>
                   <h3>Траектория поступления</h3>
                   <small>На базе какого образования поступаете</small>
                 </div>
               </div>
               <div class="seg-tabs finder-seg-tabs" id="situationChips">
                 <button class="seg-btn is-active" type="button" data-situation="all">Все траектории</button>
-                <button class="seg-btn" type="button" data-situation="nine">Колледж (после 9 кл.)</button>
-                <button class="seg-btn" type="button" data-situation="eleven">Бакалавриат (после 11 кл.)</button>
+                <button class="seg-btn" type="button" data-situation="nine">Колледж (после 9 класса)</button>
+                <button class="seg-btn" type="button" data-situation="eleven">Бакалавриат (после 11 класса)</button>
                 <button class="seg-btn" type="button" data-situation="college">После колледжа</button>
                 <button class="seg-btn" type="button" data-situation="higher">Магистратура и аспирантура</button>
               </div>
@@ -229,10 +276,9 @@
             <!-- Блок 2: Поиск по коду, названию, профессии + кафедры + формат -->
             <div class="finder-module finder-mod-search">
               <div class="finder-mod-head">
-                <span class="finder-mod-step">02</span>
-                <div>
-                  <h3>Поиск, кафедры и формат</h3>
-                  <small>Ключевые слова, профессия, код или кафедра</small>
+                                <div>
+                  <h3>Поиск и кафедры</h3>
+                  <small>Ключевые слова: профессия, код или название кафедры</small>
                 </div>
               </div>
               <div class="finder-search-wrap">
@@ -253,8 +299,7 @@
           <!-- Блок 3: Подбор по предметам ЕГЭ с объёмной инфографикой -->
           <div class="finder-module finder-mod-ege">
             <div class="finder-mod-head">
-              <span class="finder-mod-step finder-step-gold">03</span>
-              <div>
+                            <div>
                 <h3>Подбор по предметам ЕГЭ</h3>
                 <small>Отметьте предметы, которые сдаёте — программы с максимумом совпадений поднимутся выше</small>
               </div>
@@ -308,7 +353,10 @@
           <div class="finder-bottom-bar">
             <span class="finder-count" id="finderCount">Показано: 20 из 20</span>
             <div class="active-filters" id="activeFilters" hidden></div>
-            <button class="wizard-skip" type="button" id="resetAllBtn">Сбросить фильтры</button>
+            <div class="finder-bar-actions">
+              <button class="btn btn-secondary" type="button" id="openCompareBtn" hidden>Сравнить выбранное</button>
+              <button class="wizard-skip" type="button" id="resetAllBtn">Сбросить фильтры</button>
+            </div>
           </div>
         </div>
 
@@ -316,141 +364,107 @@
       </div>
     </section>
 
-    <!-- ══ ЭКРАН 3: ПОСТУПЛЕНИЕ (4 РАЗНЫХ ВИЗУАЛЬНЫХ ФОРМАТА) ═══════════════ -->
+    <!-- ══ ЭКРАН 3: ПРАВИЛА ПОСТУПЛЕНИЯ ════════════════════════════════════ -->
     <section class="view-pane" data-view="admission" hidden>
       <div class="wrap">
         <div class="section-head">
           <div>
-            <p class="eyebrow">Порядок приёма 2026/27</p>
-            <h2>Всё для поступления</h2>
-            <p>Понятный маршрут по шагам, список документов с подачей онлайн, визуальный календарь дат и дополнительные баллы.</p>
+            <h2>Правила поступления</h2>
+            <p>Порядок действий по вашей траектории, перечень документов, способы подачи заявления и учёт достижений.</p>
           </div>
+          <img class="section-head-3d-art" id="imgDocsIco" alt="Правила поступления" />
         </div>
 
-        <div class="sub-tabs" id="admSubTabs">
-          <button class="sub-tab is-active" type="button" data-adm-sub="route">1. Маршрут по шагам</button>
-          <button class="sub-tab" type="button" data-adm-sub="docs">2. Документы и подача</button>
-          <button class="sub-tab" type="button" data-adm-sub="calendar">3. Календарь приёма</button>
-          <button class="sub-tab" type="button" data-adm-sub="achievements">4. Достижения (+баллы)</button>
+        <div class="adm-big-tabs" id="admSubTabs" role="tablist" aria-label="Разделы поступления">
+          <button class="adm-big-tab is-active" type="button" data-adm-sub="route">Маршрут поступления</button>
+          <button class="adm-big-tab" type="button" data-adm-sub="docs">Документы и подача</button>
+          <button class="adm-big-tab" type="button" data-adm-sub="achievements">Индивидуальные достижения</button>
         </div>
 
-        <!-- Подвкладка 1: Дорожная карта 5 шагов + Отдельно Особые условия -->
+        <!-- Подвкладка: Маршрут -->
         <div class="adm-subpane" data-adm-subpane="route">
-          <div class="adm-panel-box">
-            <div class="adm-panel-head">
-              <div>
-                <h3 class="adm-block-title">Пять шагов к зачислению</h3>
-                <p class="adm-block-sub">Выберите вашу ситуацию, чтобы увидеть точный порядок действий:</p>
+          <div class="route-clean-layout">
+            <div class="route-clean-left">
+              <h3 class="adm-clean-h3">Выберите свою траекторию</h3>
+              <div class="route-choice-grid" id="routeTabs" role="group" aria-label="Выбор траектории поступления">
+                <button class="route-choice-btn is-active" type="button" data-route="nine">После 9 класса</button>
+                <button class="route-choice-btn" type="button" data-route="eleven">После 11 класса</button>
+                <button class="route-choice-btn" type="button" data-route="college">После колледжа</button>
+                <button class="route-choice-btn" type="button" data-route="higher">Магистратура / аспирантура</button>
               </div>
-              <div class="seg-tabs" id="routeTabs">
-                <button class="seg-btn is-active" type="button" data-route="nine">После 9 класса</button>
-                <button class="seg-btn" type="button" data-route="eleven">После 11 класса</button>
-                <button class="seg-btn" type="button" data-route="college">После колледжа</button>
-                <button class="seg-btn" type="button" data-route="higher">Маг / Асп</button>
-              </div>
+              <div id="routeNoteCard"></div>
             </div>
-            <div id="routePanel"></div>
+            <div class="route-clean-right" id="routePanel"></div>
           </div>
 
-          <div class="adm-special-section">
-            <h3 class="sub-heading">Особые условия: целевое обучение и квоты (ОВЗ)</h3>
-            <div class="special-split-art">
-              <div class="art-showcase-box">
-                <img class="glass-3d-img" id="imgTargetIco" alt="Целевое обучение и квоты" />
-                <span class="art-caption">Поступление с поддержкой заказчика или по особой квоте</span>
-              </div>
-              <div id="specialConditionsPanel"></div>
-            </div>
+          <div class="adm-extra-band">
+            <h3 class="adm-clean-h3">Дополнительные условия</h3>
+            <div id="specialConditionsPanel"></div>
           </div>
         </div>
 
-        <!-- Подвкладка 2: Сплит Документы слева + Способы подачи справа -->
+        <!-- Подвкладка: Документы и подача -->
         <div class="adm-subpane" data-adm-subpane="docs" hidden>
-          <div class="docs-apply-split">
-            <div class="doc-tabs-panel">
-              <div class="doc-hero-strip">
-                <img class="glass-3d-img" id="imgDocsIco" alt="Пакет документов" />
-                <div>
-                  <h3 class="adm-block-title">Пакет документов</h3>
-                  <p class="adm-block-sub">Выберите уровень образования:</p>
-                  <div class="seg-tabs" id="docTabs" style="margin-top:10px; margin-bottom:0;">
-                    <button class="seg-btn is-active" type="button" data-doc="0">СПО</button>
-                    <button class="seg-btn" type="button" data-doc="1">Бакалавриат</button>
-                    <button class="seg-btn" type="button" data-doc="2">Магистратура</button>
-                    <button class="seg-btn" type="button" data-doc="3">Аспирантура</button>
-                  </div>
-                </div>
+          <div class="docs-clean-split">
+            <div class="docs-clean-col">
+              <h3 class="adm-clean-h3">Документы</h3>
+              <div class="level-choice-row" id="docTabs" role="group" aria-label="Уровень образования">
+                <button class="level-choice-btn is-active" type="button" data-doc="0">СПО</button>
+                <button class="level-choice-btn" type="button" data-doc="1">Бакалавриат</button>
+                <button class="level-choice-btn" type="button" data-doc="2">Магистратура</button>
+                <button class="level-choice-btn" type="button" data-doc="3">Аспирантура</button>
               </div>
-              <div id="documentsPanel" style="margin-top:16px;"></div>
+              <div id="documentsPanel"></div>
             </div>
 
-            <div class="apply-col">
-              <h3 class="adm-block-title" style="margin-bottom:12px;">Как подать заявление</h3>
+            <div class="docs-clean-col">
+              <h3 class="adm-clean-h3">Как подать заявление</h3>
               <div id="applyMethodsPanel"></div>
             </div>
           </div>
         </div>
 
-        <!-- Подвкладка 3: Визуальный календарь -->
-        <div class="adm-subpane" data-adm-subpane="calendar" hidden>
-          <div class="cal-header-bar">
-            <div>
-              <h3 class="adm-block-title" style="margin-bottom:4px;">Визуальный календарь приёмной кампании</h3>
-              <p class="adm-block-sub" style="margin:0;">Ключевые даты приёма, экзаменов, согласий и зачисления от июня до сентября</p>
-            </div>
-            <div class="seg-tabs" id="calTabs">
-              <button class="seg-btn is-active" type="button" data-cal="bak">Бакалавриат</button>
-              <button class="seg-btn" type="button" data-cal="spo">Колледж (СПО)</button>
-              <button class="seg-btn" type="button" data-cal="mag">Магистратура</button>
-              <button class="seg-btn" type="button" data-cal="asp">Аспирантура</button>
-            </div>
-          </div>
-          <div id="calendarPanel"></div>
-        </div>
-
-        <!-- Подвкладка 4: Достижения -->
+        <!-- Подвкладка: Достижения -->
         <div class="adm-subpane" data-adm-subpane="achievements" hidden>
           <div id="achievementsPanel"></div>
         </div>
       </div>
     </section>
 
-    <!-- ══ ЭКРАН 4: ПОДГОТОВКА И КАМПУС (ДВЕ РАЗНЫЕ ВИЗУАЛЬНЫЕ ЗОНЫ) ════════ -->
+    <!-- ══ ЭКРАН 3Б: КАЛЕНДАРЬ ПРИЁМА (САМОСТОЯТЕЛЬНЫЙ РАЗДЕЛ) ══════════════ -->
+    <section class="view-pane" data-view="calendar" hidden>
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2>Календарь приёма 2026/27</h2>
+            <p>Ключевые даты приёма документов, вступительных испытаний, согласий и приказов о зачислении.</p>
+          </div>
+          <img class="section-head-3d-art" id="imgCalendarIco" alt="Календарь приёма" />
+        </div>
+
+        <div class="cal-clean-controls">
+          <div class="level-choice-row" id="calTabs" role="group" aria-label="Уровень образования для календаря">
+            <button class="level-choice-btn is-active" type="button" data-cal="bak">Бакалавриат</button>
+            <button class="level-choice-btn" type="button" data-cal="spo">Колледж (СПО)</button>
+            <button class="level-choice-btn" type="button" data-cal="mag">Магистратура</button>
+            <button class="level-choice-btn" type="button" data-cal="asp">Аспирантура</button>
+          </div>
+        </div>
+        <div id="calendarPanel"></div>
+      </div>
+    </section>
+
+    <!-- ══ ЭКРАН 4: ПОДГОТОВКА К ПОСТУПЛЕНИЮ ═══════════════════════════════ -->
     <section class="view-pane" data-view="campus" hidden>
       <div class="wrap">
         <div class="section-head">
           <div>
-            <p class="eyebrow">До поступления и во время учёбы</p>
-            <h2>Подготовка и жизнь на факультете</h2>
-            <p>Две разные темы: как подготовиться к поступлению заранее и какая поддержка ждёт вас уже в статусе студента БГИИК.</p>
+            <h2>Подготовка к поступлению</h2>
+            <p>Дни открытых дверей, подготовительные курсы, проект «Студент на один день» и официальные сообщества абитуриентов.</p>
           </div>
+          <img class="section-head-3d-art" id="imgCoursesIco" alt="Подготовка к поступлению в СКИБД" />
         </div>
-
-        <!-- Зона 1: Подготовка к поступлению (единая 3D стеклянная иконка + чёткий заголовок) -->
-        <div class="campus-zone campus-zone-prep">
-          <div class="zone-hero-banner">
-            <div class="zone-hero-copy">
-              <span class="zone-pill zone-pill-amber">Подготовка</span>
-              <h3>Подготовка к поступлению в СКИБД</h3>
-              <p>Подготовительные курсы для творческих испытаний, Дни открытых дверей и проект «Студент на один день».</p>
-            </div>
-            <img class="zone-hero-art glass-3d-img" id="imgCoursesIco" alt="Подготовительные курсы СКИБД" />
-          </div>
-          <div id="preparePanel"></div>
-        </div>
-
-        <!-- Зона 2: Студенческая жизнь в БГИИК -->
-        <div class="campus-zone campus-zone-life">
-          <div class="life-bento-layout">
-            <div class="life-art-panel">
-              <span class="zone-pill zone-pill-mint">Кампус и поддержка</span>
-              <h3>Студенческая жизнь и общежитие</h3>
-              <p>Проживание в общежитиях, академические и повышенные стипендии, единое окно помощи и образовательный кредит 3%.</p>
-              <img class="glass-3d-img" id="imgCampusIco" alt="Общежитие и студенческая поддержка" />
-            </div>
-            <div id="supportPanel"></div>
-          </div>
-        </div>
+        <div id="preparePanel"></div>
       </div>
     </section>
 
@@ -459,11 +473,10 @@
       <div class="wrap">
         <div class="faq-split">
           <div class="faq-aside">
-            <span class="eyebrow-pill">Полезно знать</span>
-            <h2>Частые <span>вопросы</span></h2>
-            <p class="section-sub" style="margin-bottom:20px;">Ответы на главные вопросы абитуриентов и родителей — про поступление после 9 класса, ЕГЭ, документы, общежитие и образовательный кредит.</p>
-            <div>
-              <button class="btn btn-primary" type="button" data-view-btn="contacts">Задать вопрос приёмной комиссии →</button>
+            <h2>Частые вопросы</h2>
+            <p class="section-sub">Ответы на главные вопросы абитуриентов и родителей о поступлении после 9 и 11 класса, ЕГЭ, документах, общежитии и кредите.</p>
+            <div class="faq-art-wrap">
+              <img class="faq-3d-art glass-3d-img" id="imgFaqIco" alt="Частые вопросы" />
             </div>
           </div>
           <div id="faqPanel"></div>
@@ -476,29 +489,61 @@
       <div class="wrap">
         <div class="section-head">
           <div>
-            <p class="eyebrow">Связь с нами</p>
             <h2>Контакты приёмной комиссии и деканата</h2>
             <p>Официальные телефоны, адреса, электронная почта и сообщества факультета СКИБД.</p>
           </div>
+          <img class="section-head-3d-art" id="imgContactsIco" alt="Контакты приёмной комиссии" />
         </div>
         <div id="contactsPanel"></div>
       </div>
     </section>
   </main>
 
-  <footer class="footer">
-    <div class="wrap footer-in">
-      <div>
-        <strong>Факультет СКИБД · БГИИК</strong>
-        <p>308000, г. Белгород, ул. Королёва, 7 · Приёмная комиссия: +7 (919) 436-02-20, cstv@bgiik.ru</p>
+  <footer class="footer footer-bookend">
+    <div class="footer-shell">
+      <div class="footer-grid">
+        <div class="footer-brand-col">
+          <div class="footer-kicker">Навигатор абитуриента · 2026/27</div>
+          <h2 class="footer-display">Поступай <span>правильно!</span></h2>
+          <p class="footer-desc">Справочный навигатор по кафедрам, образовательным программам, экзаменам и срокам приёма факультета СКИБД БГИИК.</p>
+          <button class="footer-cta-btn" type="button" data-view-btn="programs">Подобрать программу ↗</button>
+        </div>
+
+        <div class="footer-nav-col">
+          <h4>Разделы навигатора</h4>
+          <div class="footer-nav-list">
+            <button type="button" data-view-btn="overview">О факультете</button>
+            <button type="button" data-view-btn="programs">Программы кафедр</button>
+            <button type="button" data-view-btn="admission">Правила поступления</button>
+            <button type="button" data-view-btn="calendar">Календарь приёма</button>
+            <button type="button" data-view-btn="campus">Подготовка к поступлению</button>
+            <button type="button" data-view-btn="faq">Частые вопросы</button>
+            <button type="button" data-view-btn="contacts">Контакты</button>
+          </div>
+        </div>
+
+        <div class="footer-contact-col">
+          <h4>Приёмная комиссия</h4>
+          <p class="footer-addr">308000, г. Белгород, ул. Королёва, 7</p>
+          <p class="footer-phone"><a href="tel:+79194360220">+7 (919) 436-02-20</a> · <a href="mailto:cstv@bgiik.ru">cstv@bgiik.ru</a></p>
+          <div class="footer-social-pills">
+            <a href="https://bgiik.ru" target="_blank" rel="noopener">Сайт института ↗</a>
+            <a href="https://vk.ru/club149740492" target="_blank" rel="noopener">ВКонтакте ↗</a>
+            <a href="https://max.ru/join/xONX8hCIs8Z_SvGcZQH46wB6dMRAVy81VSpkJwLVnsg" target="_blank" rel="noopener">Канал в MAX ↗</a>
+          </div>
+        </div>
       </div>
-      <div class="footer-links">
-        <a href="https://bgiik.ru" target="_blank" rel="noopener">Сайт БГИИК</a>
-        <a href="https://vk.ru/club149740492" target="_blank" rel="noopener">СКИБД ВКонтакте</a>
-        <a href="https://max.ru/join/xONX8hCIs8Z_SvGcZQH46wB6dMRAVy81VSpkJwLVnsg" target="_blank" rel="noopener">Канал в MAX</a>
+
+      <div class="footer-bottom-bar">
+        <span>Факультет социально-культурной и информационно-библиотечной деятельности</span>
+        <span>Приёмная кампания 2026/27</span>
       </div>
     </div>
   </footer>
+
+  <button class="scroll-top-btn" id="scrollTopBtn" type="button" aria-label="Наверх" hidden>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>
+  </button>
 
   <div class="drawer-backdrop" id="drawerBackdrop" hidden>
     <aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">

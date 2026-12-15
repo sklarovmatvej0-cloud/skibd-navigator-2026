@@ -269,7 +269,7 @@
               <span class="level-badge lvl-${p.lvl}">${getLevelLabel(p.lvl)}${p.is_new ? " · Новая" : ""}</span>
               <span class="dept-pill ${deptClass(p.dept)}">${dName}</span>
             </div>
-            ${cardKicker ? `<p class="prog-kicker">${cardKicker}</p>` : ""}
+            
             <h3 class="prog-title">${cardHeadline}</h3>
           </div>
 
@@ -309,7 +309,7 @@
       nine: "После 9 класса (СПО)",
       eleven: "После 11 класса",
       college: "После колледжа",
-      higher: "Высшее (Маг / Асп)",
+      higher: "Высшее (Магистратура и аспирантура)",
     };
     if (state.situation !== "all") tags.push(sitLabels[state.situation]);
     if (state.ege.size > 0) tags.push("ЕГЭ: " + Array.from(state.ege).join(", "));
@@ -509,10 +509,22 @@
       </div>
 
       <div class="drawer-tabs" role="tablist">
-        <button class="drawer-tab is-active" type="button" data-dtab="about">О программе</button>
-        <button class="drawer-tab" type="button" data-dtab="entry">Поступление</button>
-        <button class="drawer-tab" type="button" data-dtab="career">Карьера и практика</button>
-        <button class="drawer-tab" type="button" data-dtab="dept">Контакты</button>
+        <button class="drawer-tab is-active" type="button" data-dtab="about">
+          <svg class="dtab-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          <span>О программе</span>
+        </button>
+        <button class="drawer-tab" type="button" data-dtab="entry">
+          <svg class="dtab-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+          <span>Поступление</span>
+        </button>
+        <button class="drawer-tab" type="button" data-dtab="career">
+          <svg class="dtab-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+          <span>Карьера</span>
+        </button>
+        <button class="drawer-tab" type="button" data-dtab="dept">
+          <svg class="dtab-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span>Контакты</span>
+        </button>
       </div>
 
       <div class="drawer-pane" data-dpane="about">
@@ -545,12 +557,8 @@
       <div class="drawer-pane" data-dpane="dept" hidden>
         ${dept ? `
           <div class="drawer-block drawer-contact-card">
-            <div class="drawer-contact-head">
-              <div class="drawer-contact-badge" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-              </div>
+            <div class="drawer-contact-head drawer-contact-head-clean">
               <div>
-                <span class="dept-pill ${deptClass(dept.id)}" style="margin-bottom:5px;">${dept.short || dept.id}</span>
                 <h4>${dept.name}</h4>
               </div>
             </div>
@@ -675,20 +683,52 @@
     const calEl = document.getElementById("calendarPanel");
     const block = (DATA.calendar || {})[state.calLevel];
     if (!block || !calEl) return;
+    const phases = block.phases || [];
+    const tagClass = (tag) => {
+      if (tag === "Бюджет") return "cal-tag-budget";
+      if (tag === "Платное") return "cal-tag-paid";
+      return "";
+    };
+    const summaryCards = (block.summary || []).map((s) => `
+      <div class="cal-summary-card">
+        <small>${s.label}</small>
+        <strong>${s.value}</strong>
+      </div>`).join("");
     calEl.innerHTML = `
-      ${block.reference_note ? `<p class="cal-note">${block.reference_note}</p>` : ""}
-      <div class="cal-timeline">
-        ${(block.stages || []).map((s) => `
-          <div class="cal-item">
-            <div class="cal-date-box">
-              <strong class="cal-date-text">${s.dates}</strong>
-            </div>
-            <div class="cal-rail" aria-hidden="true"><span class="cal-dot"></span></div>
-            <div class="cal-event-card">
-              <h4>${s.title}</h4>
-              <p>${s.detail || ""}</p>
-            </div>
-          </div>`).join("")}
+      <div class="cal-clean-wrap">
+        ${summaryCards ? `<div class="cal-summary-strip">${summaryCards}</div>` : ""}
+        <div class="cal-clean-meta">
+          ${block.reference_note ? `<p class="cal-clean-note">${block.reference_note}</p>` : `<p class="cal-clean-note">${block.source || "Основные этапы приёмной кампании 2026/27"}</p>`}
+          <div class="portal-links-row" style="margin-top:0;">
+            ${block.pdf_url ? `<a class="portal-link-pill" href="${block.pdf_url}" target="_blank" rel="noopener"><span>${block.pdf_label || "Официальный PDF"}</span><span aria-hidden="true">↗</span></a>` : ""}
+            ${block.schedule_url ? `<a class="portal-link-pill" href="${block.schedule_url}" target="_blank" rel="noopener"><span>Расписание испытаний</span><span aria-hidden="true">↗</span></a>` : ""}
+          </div>
+        </div>
+        <div class="cal-clean-table">
+          ${phases.map((phase, pIdx) => `
+            <section class="cal-clean-group">
+              <div class="cal-group-head">
+                ${[STICKERS.ico_apply_office, STICKERS.ico_docs, STICKERS.ico_ach_star][pIdx % 3] ? `<img class="cal-group-3d-ico" src="${[STICKERS.ico_apply_office, STICKERS.ico_docs, STICKERS.ico_ach_star][pIdx % 3]}" alt="" />` : ""}
+                <h4 class="cal-clean-group-title">${phase.title}</h4>
+              </div>
+              <div class="cal-clean-rows">
+                ${(phase.rows || []).map((row) => {
+                  const tCls = tagClass(row.tag);
+                  return `
+                  <div class="cal-clean-row">
+                    <div class="cal-clean-date">${row.date}</div>
+                    <div class="cal-clean-info">
+                      <div class="cal-clean-row-head">
+                        <span class="cal-clean-event">${row.label}</span>
+                        ${tCls ? `<span class="cal-row-tag ${tCls}">${row.tag}</span>` : ""}
+                      </div>
+                      ${row.detail ? `<p class="cal-clean-detail">${row.detail}</p>` : ""}
+                    </div>
+                  </div>`;
+                }).join("")}
+              </div>
+            </section>`).join("")}
+        </div>
       </div>`;
   }
 
@@ -712,7 +752,7 @@
             <p class="keeper-summary">${d.summary || ""}</p>
             <div class="keeper-levels">${levels || "Программы подготовки"}</div>
             <button class="keeper-btn" type="button" data-filter-dept="${d.id}">
-              Программы →
+              О кафедре ↗
             </button>
           </div>
         </article>`;
@@ -743,10 +783,14 @@
       ["castPed", "hero_ped"],
       ["castHum", "hero_hum"],
       ["imgCoursesIco", "ico_courses"],
+      ["imgProgramsIco", "ico_programs"],
       ["imgDocsIco", "ico_docs"],
       ["imgCampusIco", "ico_campus"],
       ["imgTargetIco", "ico_target"],
-      ["imgAboutArt", "about_art"]
+      ["imgAboutArt", "about_art"],
+      ["imgCalendarIco", "ico_calendar"],
+      ["imgFaqIco", "ico_faq"],
+      ["imgContactsIco", "ico_contacts"]
     ];
     map.forEach(([id, key]) => {
       const el = document.getElementById(id);
@@ -774,6 +818,16 @@
       const active = viewName === "admission" && target ? (sameView && target === (admTarget || "route")) : sameView;
       btn.classList.toggle("is-active", active);
     });
+    document.body.dataset.activeView = viewName;
+    const activePane = document.querySelector(`[data-view="${viewName}"]`);
+    if (activePane) {
+      activePane.classList.remove("is-entering");
+      void activePane.offsetWidth;
+      activePane.classList.add("is-entering");
+    }
+    if (viewName === "overview" && typeof window.__updateSkibdThread === "function") {
+      requestAnimationFrame(() => window.__updateSkibdThread());
+    }
     window.scrollTo({ top: 0, behavior: "instant" });
   }
 
@@ -907,17 +961,34 @@
 
     const DEFAULT_BUBBLE = "<strong>Команда СКИБД</strong> · Наведи на героя — расскажем о кафедре";
     const pitches = {
-      sk: "ивент-индустрия, продюсирование и туризм",
-      bid: "цифровые библиотеки, IT-сервисы и книги",
-      ped: "арт-педагогика, тьюторство и методика",
-      phil: "теория культуры, искусства и науковедение",
-      hum: "фольклор, музеология и охрана наследия",
+      sk: "менеджер СКД, продюсер мероприятий, специалист по туризму",
+      bid: "библиотечный специалист, креативный менеджер, редактор издательского отдела",
+      ped: "педагог дополнительного образования, методист, преподаватель вуза",
+      phil: "искусствовед, культуролог, антрополог культуры",
+      hum: "руководитель этнокультурного центра, музеолог, специалист по этнохудожественному творчеству",
     };
+
+    let activeMobileDept = null;
+    const isTouchUi = () => !window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+    if (bubble) {
+      bubble.addEventListener("click", () => {
+        if (activeMobileDept) applyQuickFilter({ dept: activeMobileDept });
+      });
+    }
 
     members.forEach((btn) => {
       btn.addEventListener("click", () => {
         const dept = btn.getAttribute("data-hero-dept");
-        if (dept) applyQuickFilter({ dept });
+        if (!dept) return;
+        // На телефоне первое нажатие анимирует героя и показывает реплику, повторное — открывает кафедру
+        if (isTouchUi() && activeMobileDept !== dept) {
+          activeMobileDept = dept;
+          if (typeof activate === "function") activate(btn);
+          else setBubbleFor(dept);
+          return;
+        }
+        applyQuickFilter({ dept });
       });
     });
 
@@ -931,7 +1002,7 @@
       const d = getDept(deptId);
       const count = (DATA.programs || []).filter((p) => p.dept === deptId).length;
       const short = d ? d.short : deptId.toUpperCase();
-      bubble.innerHTML = `<strong>${short} · ${count} прогр.</strong> — ${pitches[deptId] || (d && d.summary) || ""} <span>Открыть →</span>`;
+      bubble.innerHTML = `<strong>${short}</strong> · ${pitches[deptId] || (d && d.summary) || ""} <span>Открыть →</span>`;
       bubble.classList.add("is-dept");
       if (!reducedMotion && typeof window.gsap !== "undefined") {
         window.gsap.fromTo(bubble, { y: 4, scale: 0.97 }, { y: 0, scale: 1, duration: 0.22, ease: "back.out(1.6)", overwrite: "auto" });
@@ -959,56 +1030,42 @@
         m.classList.toggle("is-spotlight", isSelf);
         const aura = m.querySelector(".cast-aura");
         if (isSelf) {
-          gsap.to(m, { y: -15, x: 0, scale: 1.15, rotation: 0, opacity: 1, zIndex: 14, duration: 0.34, ease: "back.out(2.1)", overwrite: "auto" });
-          if (aura) gsap.to(aura, { scale: 1.08, opacity: 1, duration: 0.3, ease: "power2.out", overwrite: "auto" });
+          gsap.to(m, { y: -14, x: 0, scale: 1.12, rotation: 0, opacity: 1, zIndex: 25, duration: 0.24, ease: "back.out(1.9)", overwrite: true });
+          if (aura) gsap.to(aura, { scale: 1.08, opacity: 1, duration: 0.22, ease: "power2.out", overwrite: true });
         } else {
-          // Соседи в команде поворачиваются и слегка отступают в сторону активного героя
           const dir = idx < activeIdx ? -1 : 1;
-          const dist = Math.abs(idx - activeIdx);
           gsap.to(m, {
-            y: 3,
-            x: dir * (dist === 1 ? 7 : 4),
-            rotation: -dir * (dist === 1 ? 4.2 : 2.2),
-            scale: 0.93,
-            opacity: 0.84,
-            zIndex: "",
-            duration: 0.28,
+            y: 2,
+            x: dir * 5,
+            rotation: -dir * 2.5,
+            scale: 0.94,
+            opacity: 0.86,
+            clearProps: "zIndex",
+            duration: 0.22,
             ease: "power2.out",
-            overwrite: "auto"
+            overwrite: true
           });
-          if (aura) gsap.to(aura, { scale: 0.72, opacity: 0, duration: 0.22, overwrite: "auto" });
+          if (aura) gsap.to(aura, { scale: 0.72, opacity: 0, duration: 0.18, overwrite: true });
         }
       });
     };
 
     const resetAll = () => {
+      activeMobileDept = null;
       setBubbleFor(null);
       members.forEach((m) => {
         m.classList.remove("is-spotlight");
         const aura = m.querySelector(".cast-aura");
-        gsap.to(m, { x: 0, y: 0, scale: 1, rotation: 0, opacity: 1, clearProps: "zIndex", duration: 0.36, ease: "power2.out", overwrite: "auto" });
-        if (aura) gsap.to(aura, { scale: 0.72, opacity: 0, duration: 0.24, overwrite: "auto" });
+        gsap.to(m, { x: 0, y: 0, scale: 1, rotation: 0, opacity: 1, clearProps: "zIndex", duration: 0.26, ease: "power2.out", overwrite: true });
+        if (aura) gsap.to(aura, { scale: 0.72, opacity: 0, duration: 0.2, overwrite: true });
       });
     };
 
     members.forEach((btn) => {
-      btn.addEventListener("mouseenter", () => activate(btn));
-      btn.addEventListener("focus", () => activate(btn));
       if (canHover) {
-        btn.addEventListener("mousemove", (e) => {
-          const rect = btn.getBoundingClientRect();
-          const dx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
-          const dy = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
-          gsap.to(btn, {
-            x: dx * 5,
-            y: -15 + dy * 4,
-            rotation: dx * 5.5,
-            duration: 0.22,
-            ease: "power2.out",
-            overwrite: "auto"
-          });
-        });
+        btn.addEventListener("mouseenter", () => activate(btn));
       }
+      btn.addEventListener("focus", () => activate(btn));
       btn.addEventListener("blur", () => {
         if (!stage.matches(":hover")) resetAll();
       });
@@ -1017,9 +1074,157 @@
     stage.addEventListener("mouseleave", resetAll);
   }
 
+  function initSeamlessExperience(reduced) {
+    document.body.dataset.activeView = "overview";
+    document.body.dataset.scrollZone = "hero";
+
+    // 1. Анимация счётчиков в стеклянной плашке метрик (5, 4, 20)
+    if (!reduced) {
+      document.querySelectorAll(".metrics b").forEach((el) => {
+        const target = parseInt(el.textContent.trim(), 10);
+        if (!Number.isFinite(target) || target <= 0) return;
+        const start = performance.now();
+        const dur = 900;
+        const tick = (now) => {
+          const p = Math.min(1, (now - start) / dur);
+          const eased = 1 - Math.pow(1 - p, 3);
+          el.textContent = String(Math.max(1, Math.round(target * eased)));
+          if (p < 1) requestAnimationFrame(tick);
+          else el.textContent = String(target);
+        };
+        requestAnimationFrame(tick);
+      });
+    }
+
+    // 2. Сплошная SVG-нить маршрута, которая плавно дорисовывается при скролле
+    const overview = document.querySelector('[data-view="overview"]');
+    const svg = document.getElementById("scrollThreadSvg");
+    const track = document.getElementById("scrollThreadTrack");
+    const path = document.getElementById("scrollThreadPath");
+    const dot = document.getElementById("scrollThreadDot");
+    let pathLen = 0;
+
+    const buildThreadPath = () => {
+      if (!overview || overview.hidden || !svg || !path || !track) return;
+      const w = overview.offsetWidth || window.innerWidth;
+      const h = overview.scrollHeight || 1900;
+      svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
+
+      const metricsEl = overview.querySelector(".metrics");
+      const aboutEl = document.getElementById("aboutFacultyAnchor");
+      const keepEl = document.getElementById("keepersAnchor");
+      const startDot = document.getElementById("scrollThreadStartDot");
+      const endDot = document.getElementById("scrollThreadEndDot");
+
+      const cx = w * 0.5;
+      // Начинаем ровно из нижней середины плашки метрик (не залезая на рамку Hero)
+      const yStart = metricsEl ? (metricsEl.offsetTop + metricsEl.offsetHeight) : 640;
+      // Проходим через центральный межколоночный коридор блока «О факультете»
+      const yAboutMid = aboutEl ? (aboutEl.offsetTop + aboutEl.offsetHeight * 0.52) : (yStart + 260);
+      // Плавно проходим в воздушном промежутке между «О факультете» и заголовком «Кафедры»
+      const yKeepGap = keepEl ? (keepEl.offsetTop + 14) : (yAboutMid + 260);
+      // Доводим нить ровно до самого подвала (до нижнего края overview -> вход в футер)
+      const yEnd = h - 4;
+
+      const swingLeft  = w > 960 ? (w * 0.28) : (w * 0.22);
+      const swingRight = w > 960 ? (w * 0.72) : (w * 0.78);
+      const yMid1 = yStart + (yAboutMid - yStart) * 0.55;
+      const yMid2 = yAboutMid + (yKeepGap - yAboutMid) * 0.52;
+      const yMid3 = yKeepGap + (yEnd - yKeepGap) * 0.52;
+
+      const d = [
+        `M ${cx.toFixed(1)} ${(yStart - 6).toFixed(1)}`,
+        `C ${cx.toFixed(1)} ${yMid1.toFixed(1)}, ${swingLeft.toFixed(1)} ${(yAboutMid - 140).toFixed(1)}, ${swingLeft.toFixed(1)} ${yAboutMid.toFixed(1)}`,
+        `C ${swingLeft.toFixed(1)} ${(yAboutMid + 160).toFixed(1)}, ${swingRight.toFixed(1)} ${(yMid2 - 20).toFixed(1)}, ${swingRight.toFixed(1)} ${(yKeepGap + 40).toFixed(1)}`,
+        `C ${swingRight.toFixed(1)} ${(yMid3 + 60).toFixed(1)}, ${cx.toFixed(1)} ${(yEnd - 150).toFixed(1)}, ${cx.toFixed(1)} ${(yEnd + 10).toFixed(1)}`
+      ].join(" ");
+
+      track.setAttribute("d", d);
+      path.setAttribute("d", d);
+      if (startDot) {
+        startDot.setAttribute("cx", cx.toFixed(1));
+        startDot.setAttribute("cy", yStart.toFixed(1));
+        startDot.setAttribute("opacity", "1");
+      }
+      if (endDot) {
+        endDot.setAttribute("cx", cx.toFixed(1));
+        endDot.setAttribute("cy", yEnd.toFixed(1));
+        endDot.setAttribute("opacity", "1");
+      }
+      try {
+        pathLen = path.getTotalLength();
+        path.style.strokeDasharray = `${pathLen}`;
+        updateScrollProgress();
+      } catch (_) {}
+    };
+
+    const updateScrollProgress = () => {
+      if (!overview || overview.hidden) return;
+      const scrollY = window.scrollY || window.pageYOffset || 0;
+      const docMax = Math.max(1, overview.scrollHeight - window.innerHeight * 0.65);
+      const progress = Math.max(0.06, Math.min(1, (scrollY + window.innerHeight * 0.25) / docMax));
+
+      if (path && pathLen > 0) {
+        const drawn = reduced ? pathLen : pathLen * progress;
+        path.style.strokeDashoffset = String(Math.max(0, pathLen - drawn));
+        if (dot) {
+          try {
+            const pt = path.getPointAtLength(drawn);
+            dot.setAttribute("cx", pt.x.toFixed(1));
+            dot.setAttribute("cy", pt.y.toFixed(1));
+            dot.setAttribute("opacity", progress > 0.08 ? "1" : "0");
+          } catch (_) {}
+        }
+      }
+
+      // 3. Смена палитры фона в зависимости от текущей зоны экрана
+      const aboutEl = document.getElementById("aboutFacultyAnchor");
+      const keepEl = document.getElementById("keepersAnchor");
+      const midY = scrollY + window.innerHeight * 0.42;
+      if (keepEl && midY >= keepEl.offsetTop) {
+        document.body.dataset.scrollZone = "keepers";
+      } else if (aboutEl && midY >= aboutEl.offsetTop - 40) {
+        document.body.dataset.scrollZone = "about";
+      } else {
+        document.body.dataset.scrollZone = "hero";
+      }
+    };
+
+    window.__updateSkibdThread = buildThreadPath;
+    let ticking = false;
+    window.addEventListener("scroll", () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(() => {
+          updateScrollProgress();
+          ticking = false;
+        });
+      }
+    }, { passive: true });
+    window.addEventListener("resize", () => requestAnimationFrame(buildThreadPath), { passive: true });
+    setTimeout(buildThreadPath, 160);
+
+    // 4. Лёгкий 3D-наклон для объёмных 3D-иллюстраций при наведении на десктопе
+    const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    if (!reduced && canHover) {
+      document.querySelectorAll(".glass-3d-img").forEach((img) => {
+        img.addEventListener("mousemove", (e) => {
+          const r = img.getBoundingClientRect();
+          const dx = ((e.clientX - r.left) / r.width - 0.5) * 2;
+          const dy = ((e.clientY - r.top) / r.height - 0.5) * 2;
+          img.style.transform = `perspective(700px) rotateY(${(dx * 8).toFixed(1)}deg) rotateX(${(-dy * 8).toFixed(1)}deg) translateY(-6px) scale(1.03)`;
+        });
+        img.addEventListener("mouseleave", () => {
+          img.style.transform = "";
+        });
+      });
+    }
+  }
+
   function initAnimations() {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     initHeroMascotTeam(reduced);
+    initSeamlessExperience(reduced);
     if (reduced || typeof window.gsap === "undefined") return;
     const gsap = window.gsap;
     if (window.ScrollTrigger) gsap.registerPlugin(window.ScrollTrigger);
@@ -1233,25 +1438,52 @@
     syncHeroFinderUi();
   }
 
-  function renderLinksList(links) {
+  function renderLinksList(links, onDark = false) {
     if (!links || !links.length) return "";
-    return `<div class="info-links">${links.map((l) => `<a class="card-link" href="${l.url}" target="_blank" rel="noopener">${l.label}</a>`).join("")}</div>`;
+    const cls = onDark ? "portal-link-pill portal-link-on-dark" : "portal-link-pill";
+    return `<div class="portal-links-row">${links.map((l) => {
+      const cleanLabel = String(l.label || "").replace(/\s*↗\s*$/, "");
+      return `<a class="${cls}" href="${l.url}" target="_blank" rel="noopener"><span>${cleanLabel}</span><span aria-hidden="true">↗</span></a>`;
+    }).join("")}</div>`;
+  }
+
+  function renderFactsList(facts) {
+    if (!facts || !facts.length) return "";
+    return `<ul class="portal-facts-list">${facts.map((item) => `<li>${item}</li>`).join("")}</ul>`;
   }
 
   function renderRoute(key) {
     const portal = DATA.portal || {};
     const route = (portal.routes || {})[key];
     const el = document.getElementById("routePanel");
+    const noteEl = document.getElementById("routeNoteCard");
     if (!route || !el) return;
+
+    if (noteEl) {
+      const lines = route.note_lines || (route.note ? [route.note] : []);
+      noteEl.innerHTML = `
+        <div class="route-note-clean">
+          <h4>${route.note_title || "Важно знать"}</h4>
+          <ul>${lines.map((line) => `<li>${line}</li>`).join("")}</ul>
+        </div>`;
+    }
+
+    const steps = route.steps || [];
     el.innerHTML = `
-      <p style="margin:0 0 14px; font-size:14.5px; color:var(--muted);">${route.note || ""}</p>
-      <div class="route-steps">
-        ${(route.steps || []).map((st, idx) => `
-          <div class="step-card">
-            <span class="step-num-badge">${idx + 1}</span>
-            <p style="margin:0; font-size:13.5px;">${st}</p>
-          </div>`).join("")}
-      </div>`;
+      <ol class="route-steps-clean" aria-label="Шаги поступления">
+        ${steps.map((st, idx) => {
+          const title = typeof st === "string" ? ("Шаг " + (idx + 1)) : st.title;
+          const text = typeof st === "string" ? st : st.text;
+          return `
+          <li class="route-step-row">
+            <span class="route-step-dot" aria-hidden="true">${idx + 1}</span>
+            <div class="route-step-content">
+              <h4>${title}</h4>
+              <p>${text}</p>
+            </div>
+          </li>`;
+        }).join("")}
+      </ol>`;
   }
 
   function renderDocTab(idx) {
@@ -1259,9 +1491,68 @@
     const docsEl = document.getElementById("documentsPanel");
     const d = (portal.documents || [])[idx];
     if (!docsEl || !d) return;
+
+    const structuredDocs = [
+      {
+        items: [
+          "Заявление о приёме и согласия на обработку данных",
+          "Паспорт (документ, удостоверяющий личность и гражданство)",
+          "Аттестат об образовании (оригинал или копия)",
+          "СНИЛС (при наличии)",
+          "6 фотографий 3×4 см",
+          "Подтверждающие документы при смене фамилии или наличии индивидуальных достижений"
+        ],
+        note: "Несовершеннолетний абитуриент подаёт документы в присутствии родителя или законного представителя."
+      },
+      {
+        items: [
+          "Заявление о приёме по выбранному основанию обучения",
+          "Паспорт (документ, удостоверяющий личность и гражданство)",
+          "Аттестат или диплом об образовании",
+          "СНИЛС (при наличии)",
+          "6 фотографий 3×4 см (при подаче через Госуслуги фото на старте не требуются)",
+          "Документы об индивидуальных достижениях и особых правах (при наличии)"
+        ],
+        note: ""
+      },
+      {
+        items: [
+          "Отдельное заявление о приёме в магистратуру",
+          "Паспорт (документ, удостоверяющий личность и гражданство)",
+          "Диплом о высшем образовании с приложением",
+          "СНИЛС (при наличии)",
+          "6 фотографий 3×4 см",
+          "Документы об индивидуальных достижениях (по ситуации)"
+        ],
+        note: "Для программы «Педагогика высшей школы» в официальном перечне дополнительно указана медицинская справка 086/у."
+      },
+      {
+        items: [
+          "Отдельное заявление и согласия на поступление в аспирантуру",
+          "Паспорт (документ, удостоверяющий личность и гражданство)",
+          "Диплом специалиста или магистра с приложением",
+          "СНИЛС (при наличии)",
+          "6 фотографий 3×4 см",
+          "Документы о научных достижениях и портфолио (по ситуации)"
+        ],
+        note: ""
+      }
+    ];
+
+    const docThemes = ["doc-theme-spo", "doc-theme-bak", "doc-theme-mag", "doc-theme-asp"];
+    const themeCls = docThemes[idx] || "doc-theme-bak";
+    const spec = structuredDocs[idx];
+    const listHtml = spec
+      ? `<ul class="doc-checklist ${themeCls}">${spec.items.map((item) => `<li><span class="doc-check-ico" aria-hidden="true">✓</span><span>${item}</span></li>`).join("")}</ul>
+         ${spec.note ? `<div class="doc-note-callout">${spec.note}</div>` : ""}`
+      : `<p class="doc-fallback-text">${d.text}</p>`;
+
     docsEl.innerHTML = `
-      <p style="margin:0; font-size:14.5px; color:var(--ink); line-height:1.6;">${d.text}</p>
-      ${d.link_url ? `<div class="info-links"><a class="card-link" href="${d.link_url}" target="_blank" rel="noopener">${d.link_label}</a></div>` : ""}`;
+      ${listHtml}
+      <div class="portal-links-row" style="margin-top:16px;">
+        ${d.link_url ? `<a class="portal-link-pill portal-link-primary" href="${d.link_url}" target="_blank" rel="noopener"><span>${String(d.link_label || "").replace(/\s*↗\s*$/, "")}</span><span aria-hidden="true">↗</span></a>` : ""}
+        <a class="portal-link-pill" href="https://bgiik.ru/103" target="_blank" rel="noopener"><span>Официальные документы БГИИК</span><span aria-hidden="true">↗</span></a>
+      </div>`;
   }
 
   function renderPortalSections() {
@@ -1282,26 +1573,23 @@
         </div>`).join("");
     }
 
-    // Special conditions with thematic SVG icons (Targeted & OVZ)
-    const specIcons = [
-      `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><path d="M12 12v4"/><path d="M10 14h4"/></svg>`,
-      `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>`
-    ];
+    // Additional admission conditions (3 clean light cards, 1 heading each, zero redundant badges)
     const specEl = document.getElementById("specialConditionsPanel");
     if (specEl && portal.special_conditions) {
-      specEl.innerHTML = `<div class="spec-stack">${portal.special_conditions.map((s, idx) => `
-        <div class="spec-info-card ${idx === 0 ? "spec-pine" : "spec-wine"}">
-          <div class="spec-ico">${specIcons[idx] || specIcons[0]}</div>
-          <div>
-            <span class="level-badge" style="margin-bottom:6px; display:inline-block;">${s.badge}</span>
-            <h3>${s.title}</h3>
-            <p>${s.text}</p>
-            ${renderLinksList(s.links)}
+      const specArts = [STICKERS.ico_cond_target, STICKERS.ico_cond_loan, STICKERS.ico_cond_care];
+      specEl.innerHTML = `<div class="adm-extra-grid">${portal.special_conditions.map((s, idx) => `
+        <article class="adm-light-card">
+          <div class="adm-card-head">
+            ${specArts[idx] ? `<img class="adm-card-3d-ico" src="${specArts[idx]}" alt="" />` : ""}
+            <h4>${s.title}</h4>
           </div>
-        </div>`).join("")}</div>`;
+          <p>${s.text}</p>
+          ${renderFactsList(s.facts)}
+          ${renderLinksList(s.links)}
+        </article>`).join("")}</div>`;
     }
 
-    // Documents (Tabbed single panel)
+    // Documents (Tabbed single open column)
     renderDocTab(0);
     document.querySelectorAll("[data-doc]").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -1311,67 +1599,106 @@
       });
     });
 
-    // Apply methods (Vertical featured cards alongside documents)
+    // Apply methods (3 clean equal cards, zero numbers 01/02/03, zero nested frames)
     const applyEl = document.getElementById("applyMethodsPanel");
     if (applyEl && portal.apply_methods) {
-      applyEl.innerHTML = `<div class="apply-list">${portal.apply_methods.map((a, idx) => `
-        <div class="${idx === 0 ? "apply-card-featured" : "info-card"}">
-          <span class="level-badge" style="margin-bottom:8px; display:inline-block;">${a.badge}</span>
-          <h3>${a.title}</h3>
+      const applyArts = [STICKERS.ico_apply_online, STICKERS.ico_apply_office, STICKERS.ico_apply_mail];
+      applyEl.innerHTML = `<div class="apply-clean-list">${portal.apply_methods.map((a, idx) => `
+        <article class="apply-clean-card">
+          <div class="adm-card-head">
+            ${applyArts[idx] ? `<img class="adm-card-3d-ico" src="${applyArts[idx]}" alt="" />` : ""}
+            <h4>${a.title}</h4>
+          </div>
           <p>${a.text}</p>
-          ${a.link_url ? `<div class="info-links"><a class="card-link" href="${a.link_url}" target="_blank" rel="noopener">${a.link_label}</a></div>` : ""}
-        </div>`).join("")}</div>`;
+          ${a.meta ? `<p class="apply-clean-meta">${a.meta}</p>` : ""}
+          ${a.link_url ? `<div class="portal-links-row" style="margin-top:12px;"><a class="portal-link-pill" href="${a.link_url}" target="_blank" rel="noopener"><span>${String(a.link_label || "").replace(/\s*↗\s*$/, "")}</span><span aria-hidden="true">↗</span></a></div>` : ""}
+        </article>`).join("")}</div>`;
     }
 
-    // Achievements
+    // Achievements (2 clean light balanced cards, zero choking dark fill)
     const achEl = document.getElementById("achievementsPanel");
     if (achEl && portal.achievements) {
-      achEl.innerHTML = `<div class="info-grid-2">${portal.achievements.map((a) => `
-        <div class="info-card">
-          <h3>${a.title}</h3>
+      const achArts = [STICKERS.ico_ach_trophy, STICKERS.ico_ach_star];
+      achEl.innerHTML = `<div class="ach-clean-grid">${portal.achievements.map((a, idx) => `
+        <article class="adm-light-card">
+          <div class="adm-card-head">
+            ${achArts[idx] ? `<img class="adm-card-3d-ico" src="${achArts[idx]}" alt="" />` : ""}
+            <h4>${a.title}</h4>
+          </div>
           <p>${a.text}</p>
+          ${renderFactsList(a.facts)}
           ${renderLinksList(a.links)}
-        </div>`).join("")}</div>`;
+        </article>`).join("")}</div>`;
     }
 
-    // Prepare (3 яркие цветные карточки как в PlayLand / Blastup с иконками)
-    const prepIcons = [
-      `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>`,
-      `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>`,
-      `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg>`
-    ];
+    // Prepare (3 последовательные карточки с единой сквозной волнистой линией-петлёй по референсу)
     const prepEl = document.getElementById("preparePanel");
     if (prepEl && portal.prepare) {
-      prepEl.innerHTML = `<div class="playland-grid">${portal.prepare.map((p, idx) => `
-        <div class="play-card play-tone-${idx % 3}">
-          <div class="play-card-top">
-            <span class="play-badge">${p.badge}</span>
-            <span class="play-ico">${prepIcons[idx % 3]}</span>
-          </div>
-          <h3>${p.title}</h3>
-          <p>${p.text}</p>
-          ${p.link_url ? `<a class="play-link" href="${p.link_url}" target="_blank" rel="noopener"><span>${p.link_label.replace(/\s*↗\s*$/, "")}</span><span class="play-arrow">↗</span></a>` : ""}
-        </div>`).join("")}</div>`;
+      const prepArts = [STICKERS.ico_calendar, STICKERS.step_art_2, STICKERS.step_art_5];
+      const prepTones = ["prep-ribbon-coral", "prep-ribbon-rose", "prep-ribbon-amber"];
+      const comms = portal.communities || [];
+      prepEl.innerHTML = `
+        <div class="prep-ribbon-stage">
+          <svg class="prep-ribbon-svg" viewBox="0 0 1200 110" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M-20,60 C130,30 240,94 360,82 C412,76 436,36 406,20 C378,6 352,38 374,74 C406,108 530,90 650,66 C790,38 930,38 1080,66 C1140,76 1185,84 1220,86" fill="none" stroke="rgba(196, 68, 86, 0.24)" stroke-width="9" stroke-linecap="round" />
+          </svg>
+          <div class="prep-grid-unified prep-ribbon-grid">${portal.prepare.map((p, idx) => `
+            <article class="prep-ribbon-card ${prepTones[idx % prepTones.length]}">
+              <div class="prep-ribbon-top">
+                <div class="prep-icon-tile">
+                  ${prepArts[idx % prepArts.length] ? `<img src="${prepArts[idx % prepArts.length]}" alt="" />` : ""}
+                </div>
+                <h3>${p.title}</h3>
+              </div>
+              <div class="prep-ribbon-body">
+                <p class="prep-card-lead">${p.text}</p>
+                ${p.schedule && p.schedule.length ? `
+                  <div class="prep-schedule-list">
+                    ${p.schedule.map((ev) => `
+                      <div class="prep-schedule-row ${ev.status === "upcoming" ? "is-upcoming" : "is-past"}">
+                        <span class="prep-sched-date">${ev.date}</span>
+                        <span class="prep-sched-status">${ev.label}</span>
+                      </div>`).join("")}
+                  </div>` : ""}
+                ${renderFactsList(p.facts)}
+              </div>
+              <div class="prep-ribbon-foot">
+                ${p.link_url ? `
+                  <a class="portal-link-pill prep-ribbon-link" href="${p.link_url}" target="_blank" rel="noopener">
+                    <span>${String(p.link_label || "").replace(/\s*↗\s*$/, "")}</span>
+                    <span aria-hidden="true">↗</span>
+                  </a>` : ""}
+              </div>
+            </article>`).join("")}</div>
+        </div>
+        ${comms.length ? `
+          <div class="prep-community-bar">
+            <div class="prep-community-copy">
+              <strong>Официальные сообщества абитуриентов</strong>
+              <span>Анонсы Дней открытых дверей, открытые эфиры и ответы на вопросы</span>
+            </div>
+            <div class="portal-links-row">
+              ${comms.map((c) => `<a class="portal-link-pill" href="${c.url}" target="_blank" rel="noopener"><span>${c.label}</span><span aria-hidden="true">↗</span></a>`).join("")}
+            </div>
+          </div>` : ""}`;
     }
 
-    // Support & Dormitory (Инфографика-список справа от иллюстрации в стиле Bento)
-    const supIcons = [
-      `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>`,
-      `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>`,
-      `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>`
-    ];
+    // Living & Student Opportunities (3-col grid on Home)
     const supEl = document.getElementById("supportPanel");
     if (supEl && portal.support) {
-      supEl.innerHTML = `<div class="life-infographic-list">${portal.support.map((s, idx) => `
-        <div class="life-row-card">
-          <div class="life-row-ico life-ico-${idx % 3}">${supIcons[idx % 3]}</div>
-          <div class="life-row-body">
-            <span class="life-row-badge">${s.badge}</span>
-            <h4>${s.title}</h4>
-            <p>${s.text}</p>
+      const supArts = [STICKERS.ico_dorm || STICKERS.ico_campus, STICKERS.step_art_4, STICKERS.ico_target];
+      supEl.innerHTML = `<div class="home-life-grid">${portal.support.map((s, idx) => `
+        <article class="home-life-card">
+          <div class="home-life-card-head">
+            <h3>${s.title}</h3>
+            ${supArts[idx % supArts.length] ? `<img class="block-3d-art block-3d-sm" src="${supArts[idx % supArts.length]}" alt="" />` : ""}
+          </div>
+          <p class="home-life-lead">${s.text}</p>
+          ${renderFactsList(s.facts)}
+          <div class="home-life-foot">
             ${renderLinksList(s.links)}
           </div>
-        </div>`).join("")}</div>`;
+        </article>`).join("")}</div>`;
     }
 
     // Contacts (Separate clean 2-col view)
@@ -1381,28 +1708,160 @@
       const fac = portal.contacts.faculty || {};
       contEl.innerHTML = `
         <div class="contacts-grid">
-          <div class="contact-card-light">
-            <span class="level-badge" style="margin-bottom:10px; display:inline-block;">Поступление</span>
-            <h3>${adm.title || "Приёмная комиссия"}</h3>
-            <p style="margin:0 0 8px; font-size:14.5px;"><strong>Адрес:</strong> ${adm.address || ""}</p>
-            <p style="margin:0 0 8px; font-size:14.5px;"><strong>Телефоны:</strong> ${(adm.phones || []).join(", ")}</p>
-            <p style="margin:0 0 12px; font-size:14.5px;"><strong>Email:</strong> ${adm.email || ""}</p>
-            ${adm.url ? `<div class="info-links"><a class="card-link" href="${adm.url}" target="_blank" rel="noopener">Официальные сведения о поступлении ↗</a></div>` : ""}
+          <div class="contact-card-light contact-bento-burgundy">
+            <div class="contact-bento-top contact-bento-head-inline">
+              <h3>${adm.title || "Приёмная комиссия"}</h3>
+              ${STICKERS.ico_contacts ? `<img class="block-3d-art block-3d-sm" src="${STICKERS.ico_contacts}" alt="" />` : ""}
+            </div>
+            <p class="contact-line"><strong>Адрес:</strong> ${adm.address || ""}</p>
+            <p class="contact-line"><strong>Телефоны:</strong> ${(adm.phones || []).join(", ")}</p>
+            <p class="contact-line"><strong>Email:</strong> ${adm.email || ""}</p>
+            ${adm.url ? `<div class="portal-links-row" style="margin-top:16px;"><a class="portal-link-pill portal-link-on-dark" href="${adm.url}" target="_blank" rel="noopener"><span>Официальные сведения о поступлении</span><span aria-hidden="true">↗</span></a></div>` : ""}
           </div>
-          <div class="contact-card-dark">
-            <span class="level-badge" style="margin-bottom:10px; display:inline-block; background:rgba(255,255,255,0.14); border-color:transparent; color:#fff;">Факультет</span>
-            <h3>${fac.title || "Деканат факультета СКИБД"}</h3>
-            <p style="margin:0 0 8px; font-size:14.5px;"><strong>Декан:</strong> ${fac.dean || ""}</p>
-            <p style="margin:0 0 8px; font-size:14.5px;"><strong>Адрес:</strong> ${fac.address || ""}</p>
-            <p style="margin:0 0 12px; font-size:14.5px;"><strong>Телефон:</strong> ${fac.phone || ""} · <strong>Email:</strong> ${fac.email || ""}</p>
-            <div class="info-links">
-              ${fac.vk ? `<a href="${fac.vk}" target="_blank" rel="noopener">Факультет ВКонтакте ↗</a>` : ""}
-              ${fac.max ? `<a href="${fac.max}" target="_blank" rel="noopener">Канал в MAX ↗</a>` : ""}
+          <div class="contact-card-faculty contact-bento-blush">
+            <div class="contact-bento-top contact-bento-head-inline">
+              <h3>${fac.title || "Деканат факультета СКИБД"}</h3>
+              ${STICKERS.about_art ? `<img class="block-3d-art" src="${STICKERS.about_art}" alt="СКИБД" />` : ""}
+            </div>
+            <p class="contact-line"><strong>Декан:</strong> ${fac.dean || ""}</p>
+            <p class="contact-line"><strong>Адрес:</strong> ${fac.address || ""}</p>
+            <p class="contact-line"><strong>Телефон:</strong> ${fac.phone || ""} · <strong>Email:</strong> ${fac.email || ""}</p>
+            <div class="portal-links-row" style="margin-top:16px;">
+              ${fac.vk ? `<a class="portal-link-pill" href="${fac.vk}" target="_blank" rel="noopener"><span>Факультет ВКонтакте</span><span aria-hidden="true">↗</span></a>` : ""}
+              ${fac.max ? `<a class="portal-link-pill" href="${fac.max}" target="_blank" rel="noopener"><span>Канал в MAX</span><span aria-hidden="true">↗</span></a>` : ""}
             </div>
           </div>
         </div>`;
     }
   }
 
-  document.addEventListener("DOMContentLoaded", init);
+  function initScrollTop() {
+    const btn = document.getElementById("scrollTopBtn");
+    if (!btn) return;
+    let activeScroller = null;
+    const getScrollY = (target) => {
+      let y = Math.max(
+        window.scrollY || 0,
+        window.pageYOffset || 0,
+        (document.documentElement && document.documentElement.scrollTop) || 0,
+        (document.body && document.body.scrollTop) || 0
+      );
+      if (target && target !== document && target !== window && typeof target.scrollTop === "number") {
+        if (target.scrollTop > y) {
+          y = target.scrollTop;
+          activeScroller = target;
+        }
+      }
+      return y;
+    };
+    const toggle = (e) => {
+      const y = getScrollY(e && e.target);
+      btn.hidden = y < 160;
+    };
+    window.addEventListener("scroll", toggle, { passive: true });
+    document.addEventListener("scroll", toggle, { passive: true, capture: true });
+    toggle();
+    btn.addEventListener("click", () => {
+      try { window.scrollTo({ top: 0, behavior: "smooth" }); } catch (_) { window.scrollTo(0, 0); }
+      if (document.documentElement) {
+        try { document.documentElement.scrollTo({ top: 0, behavior: "smooth" }); } catch (_) { document.documentElement.scrollTop = 0; }
+      }
+      if (document.body) {
+        try { document.body.scrollTo({ top: 0, behavior: "smooth" }); } catch (_) { document.body.scrollTop = 0; }
+      }
+      if (activeScroller && typeof activeScroller.scrollTo === "function") {
+        try { activeScroller.scrollTo({ top: 0, behavior: "smooth" }); } catch (_) { activeScroller.scrollTop = 0; }
+      }
+    });
+  }
+
+  function initHeroFinderStableHeight() {
+    const bodyEl = document.querySelector(".hero-finder-body");
+    if (!bodyEl) return;
+    const panes = Array.from(bodyEl.querySelectorAll(".hero-tab-pane"));
+    const sync = () => {
+      bodyEl.style.minHeight = "";
+      let maxH = 0;
+      panes.forEach((p) => {
+        const wasHidden = p.hidden;
+        if (wasHidden) {
+          p.style.visibility = "hidden";
+          p.style.position = "absolute";
+          p.style.width = bodyEl.clientWidth + "px";
+          p.hidden = false;
+        }
+        maxH = Math.max(maxH, p.offsetHeight);
+        if (wasHidden) {
+          p.hidden = true;
+          p.style.visibility = "";
+          p.style.position = "";
+          p.style.width = "";
+        }
+      });
+      if (maxH > 0) bodyEl.style.minHeight = Math.ceil(maxH + 14) + "px";
+    };
+    requestAnimationFrame(sync);
+    setTimeout(sync, 250);
+    window.addEventListener("resize", sync, { passive: true });
+  }
+
+  function initMetricsCountUp() {
+    const metricsEl = document.querySelector(".metrics");
+    if (!metricsEl) return;
+    const nums = Array.from(metricsEl.querySelectorAll("b")).map((el) => ({
+      el,
+      target: parseInt(el.textContent.trim(), 10) || 0,
+    })).filter((x) => x.target > 0);
+    if (!nums.length) return;
+
+    let running = false;
+    let hasPlayedOnce = false;
+    const runRoll = () => {
+      if (running) return;
+      running = true;
+      hasPlayedOnce = true;
+      const duration = 900;
+      const start = performance.now();
+      nums.forEach(({ el }) => el.classList.add("is-rolling"));
+      const tick = (now) => {
+        const t = Math.min(1, (now - start) / duration);
+        const eased = 1 - Math.pow(1 - t, 3);
+        nums.forEach(({ el, target }) => {
+          const val = Math.max(0, Math.round(target * eased));
+          el.textContent = String(t >= 1 ? target : val);
+        });
+        if (t < 1) {
+          requestAnimationFrame(tick);
+        } else {
+          nums.forEach(({ el }) => el.classList.remove("is-rolling"));
+          running = false;
+        }
+      };
+      requestAnimationFrame(tick);
+    };
+
+    if ("IntersectionObserver" in window) {
+      let wasOut = true;
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting && wasOut) {
+            wasOut = false;
+            runRoll();
+          } else if (!entry.isIntersecting) {
+            wasOut = true;
+          }
+        });
+      }, { threshold: 0.45 });
+      io.observe(metricsEl);
+    } else if (!hasPlayedOnce) {
+      runRoll();
+    }
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    init();
+    initScrollTop();
+    initHeroFinderStableHeight();
+    initMetricsCountUp();
+  });
 })();
