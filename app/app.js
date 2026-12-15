@@ -835,6 +835,13 @@
     if (window.SKIBD_BRIDGE && typeof window.SKIBD_BRIDGE.init === "function") {
       window.SKIBD_BRIDGE.init();
     }
+    if (window.SKIBD_BRIDGE && window.SKIBD_BRIDGE.env === "vk") {
+      const vkBackBtn = document.getElementById("vkBackBtn");
+      if (vkBackBtn) {
+        vkBackBtn.href = window.SKIBD_BRIDGE.vkGroupUrl || "https://vk.ru/club149740492";
+        vkBackBtn.hidden = false;
+      }
+    }
     applyStickers();
     updatePlanBadge();
 
