@@ -4,7 +4,15 @@
     env: "web",
     init: function () {
       var params = new URLSearchParams(global.location.search || "");
-      if (global.WebApp && typeof global.WebApp.ready === "function") {
+      var isVk = params.has("vk_app_id") || params.has("vk_platform");
+      if (isVk) {
+        this.env = "vk";
+        if (global.vkBridge && typeof global.vkBridge.send === "function") {
+          try {
+            global.vkBridge.send("VKWebAppInit");
+          } catch (e) {}
+        }
+      } else if (global.WebApp && typeof global.WebApp.ready === "function") {
         this.env = "max";
         try {
           global.WebApp.ready();
@@ -14,13 +22,11 @@
             });
           }
         } catch (e) {}
-      } else if (global.vkBridge && typeof global.vkBridge.send === "function") {
+      } else if (global.vkBridge && typeof global.vkBridge.send === "function" && global.parent !== global) {
         this.env = "vk";
         try {
           global.vkBridge.send("VKWebAppInit");
         } catch (e) {}
-      } else if (params.has("vk_app_id")) {
-        this.env = "vk";
       }
       document.documentElement.setAttribute("data-platform", this.env);
       return this.env;
