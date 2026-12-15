@@ -55,7 +55,9 @@ def main():
 
     dist_file = DIST_DIR / "SKIBD_Navigator_2026-27.html"
     dist_file.write_text(out_html, encoding="utf-8")
-    print(f"Built autonomous HTML: {dist_file} ({dist_file.stat().st_size:,} bytes)")
+    root_index = ROOT / "index.html"
+    root_index.write_text(out_html, encoding="utf-8")
+    print(f"Built autonomous HTML: {dist_file} & {root_index} ({dist_file.stat().st_size:,} bytes)")
 
 
 if __name__ == "__main__":
