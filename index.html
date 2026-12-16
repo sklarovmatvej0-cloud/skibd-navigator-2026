@@ -9197,10 +9197,49 @@ h1, h2, h3, h4,
   }
 }
 
+.topbar-right-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.mobile-menu-btn {
+  display: none;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(137, 22, 56, 0.18);
+  background: #ffffff;
+  color: #891638;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.mobile-menu-btn svg {
+  width: 15px;
+  height: 15px;
+}
+.mobile-menu-btn[aria-expanded="true"] {
+  background: #f6e6e8;
+}
+
 @media (max-width: 640px) {
   .topbar-in {
     flex-wrap: wrap !important;
-    gap: 5px 6px !important;
+    gap: 5px !important;
+  }
+  [data-platform="vk"] .topbar-in {
+    justify-content: flex-start !important;
+    gap: 4px !important;
+  }
+  [data-platform="vk"] .topbar-right-controls {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    gap: 4px !important;
   }
   [data-platform="vk"] .brand-text {
     display: none !important;
@@ -9208,31 +9247,51 @@ h1, h2, h3, h4,
   [data-platform="vk"] .brand-logos img:nth-child(2) {
     display: none !important;
   }
-  .nav-plan-btn {
+  .topbar-right-controls {
     margin-left: auto;
-    padding: 4px 9px !important;
-    font-size: 11.5px !important;
   }
-  [data-platform="vk"] .nav-plan-btn {
-    order: 1;
-    margin-right: 92px;
+  [data-platform="vk"] .plan-btn-label {
+    display: none !important;
+  }
+  .nav-plan-btn {
+    margin-left: 0 !important;
+    padding: 4px 8px !important;
+    font-size: 11px !important;
+  }
+  .mobile-menu-btn {
+    display: inline-flex;
+    padding: 4px 8px !important;
+    font-size: 11px !important;
   }
   .nav-pills {
+    display: none !important;
     order: 3 !important;
     width: 100% !important;
     flex: 0 0 100% !important;
-    padding-top: 2px !important;
+    padding: 8px 0 4px !important;
+    border-top: 1px solid rgba(137, 22, 56, 0.1);
+  }
+  .nav-pills.is-open {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 6px !important;
+    overflow: visible !important;
+  }
+  .nav-pill {
+    width: 100% !important;
     justify-content: flex-start !important;
+    padding: 9px 11px !important;
+    font-size: 12.5px !important;
+    border-radius: 10px !important;
+    background: rgba(137, 22, 56, 0.04) !important;
+  }
+  .nav-pill.is-active {
+    background: #f6e6e8 !important;
   }
   .nav-pill[data-view-btn="overview"] {
-    position: sticky;
-    left: 0;
-    z-index: 2;
-    background: #fffbf8;
-    box-shadow: 6px 0 10px -2px rgba(255, 251, 248, 0.96);
-  }
-  .nav-pill[data-view-btn="overview"].is-active {
-    background: #f6e6e8;
+    position: static !important;
+    box-shadow: none !important;
+    grid-column: 1 / -1;
   }
   .brand-logos img {
     width: 24px !important;
@@ -9585,7 +9644,7 @@ h1, h2, h3, h4,
         </span>
       </a>
 
-      <nav class="nav-pills" aria-label="Разделы портала">
+      <nav class="nav-pills" id="mainNavPills" aria-label="Разделы портала">
         <button class="nav-pill is-active" type="button" data-view-btn="overview">О факультете</button>
         <button class="nav-pill" type="button" data-view-btn="programs">Программы кафедр</button>
         <button class="nav-pill" type="button" data-view-btn="admission">Правила поступления</button>
@@ -9595,9 +9654,15 @@ h1, h2, h3, h4,
         <button class="nav-pill" type="button" data-view-btn="contacts">Контакты</button>
       </nav>
 
-      <button class="nav-plan-btn" type="button" id="openPlanBtn">
-        ♥ Мой план <span class="plan-badge" id="planBadge">0</span>
-      </button>
+      <div class="topbar-right-controls">
+        <button class="nav-plan-btn" type="button" id="openPlanBtn">
+          ♥ <span class="plan-btn-label">Мой план</span> <span class="plan-badge" id="planBadge">0</span>
+        </button>
+        <button class="mobile-menu-btn" type="button" id="mobileMenuBtn" aria-expanded="false" aria-controls="mainNavPills" aria-label="Открыть меню разделов">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <span>Меню</span>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -11029,8 +11094,25 @@ h1, h2, h3, h4,
     });
 
     document.querySelectorAll("[data-view-btn]").forEach((btn) => {
-      btn.addEventListener("click", () => setView(btn.getAttribute("data-view-btn"), btn.getAttribute("data-adm-target")));
+      btn.addEventListener("click", () => {
+        setView(btn.getAttribute("data-view-btn"), btn.getAttribute("data-adm-target"));
+        const navEl = document.getElementById("mainNavPills");
+        const menuBtn = document.getElementById("mobileMenuBtn");
+        if (navEl && navEl.classList.contains("is-open")) {
+          navEl.classList.remove("is-open");
+          if (menuBtn) menuBtn.setAttribute("aria-expanded", "false");
+        }
+      });
     });
+
+    const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+    const mainNavPills = document.getElementById("mainNavPills");
+    if (mobileMenuBtn && mainNavPills) {
+      mobileMenuBtn.addEventListener("click", () => {
+        const isOpen = mainNavPills.classList.toggle("is-open");
+        mobileMenuBtn.setAttribute("aria-expanded", String(isOpen));
+      });
+    }
     document.querySelectorAll("[data-nav-view]").forEach((a) => {
       a.addEventListener("click", (e) => {
         e.preventDefault();

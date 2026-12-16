@@ -857,8 +857,25 @@
     });
 
     document.querySelectorAll("[data-view-btn]").forEach((btn) => {
-      btn.addEventListener("click", () => setView(btn.getAttribute("data-view-btn"), btn.getAttribute("data-adm-target")));
+      btn.addEventListener("click", () => {
+        setView(btn.getAttribute("data-view-btn"), btn.getAttribute("data-adm-target"));
+        const navEl = document.getElementById("mainNavPills");
+        const menuBtn = document.getElementById("mobileMenuBtn");
+        if (navEl && navEl.classList.contains("is-open")) {
+          navEl.classList.remove("is-open");
+          if (menuBtn) menuBtn.setAttribute("aria-expanded", "false");
+        }
+      });
     });
+
+    const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+    const mainNavPills = document.getElementById("mainNavPills");
+    if (mobileMenuBtn && mainNavPills) {
+      mobileMenuBtn.addEventListener("click", () => {
+        const isOpen = mainNavPills.classList.toggle("is-open");
+        mobileMenuBtn.setAttribute("aria-expanded", String(isOpen));
+      });
+    }
     document.querySelectorAll("[data-nav-view]").forEach((a) => {
       a.addEventListener("click", (e) => {
         e.preventDefault();
