@@ -9293,7 +9293,7 @@ h1, h2, h3, h4,
 }
 
 .subview-back-home {
-  display: inline-flex;
+  display: none;
   align-items: center;
   gap: 6px;
   padding: 6px 13px;
@@ -9307,6 +9307,11 @@ h1, h2, h3, h4,
   font-weight: 700;
   cursor: pointer;
   transition: background 0.15s ease, transform 0.15s ease;
+}
+@media (max-width: 640px) {
+  .subview-back-home {
+    display: inline-flex;
+  }
 }
 .subview-back-home:hover {
   background: rgba(137, 22, 56, 0.12);
