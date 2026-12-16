@@ -9973,6 +9973,17 @@ html[data-a11y="on"][data-a11y-spacing="wide"] a {
   line-height: 1.65 !important;
 }
 
+/* Без скачков Hero при переключении на «Направление» и между вкладками */
+.hero-finder-body {
+  min-height: 146px !important;
+  justify-content: flex-start !important;
+}
+@media (max-width: 760px) {
+  .hero-finder-body {
+    min-height: 256px !important;
+  }
+}
+
 /* Без картинок */
 html[data-a11y="on"][data-a11y-images="off"] img,
 html[data-a11y="on"][data-a11y-images="off"] .hero-mascots-stage,
