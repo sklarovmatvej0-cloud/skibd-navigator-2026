@@ -168,12 +168,15 @@
 
             <!-- Понятная 2-уровневая панель быстрого подбора в Hero -->
             <form class="hero-card-finder" id="heroFinderForm">
-              <div class="hero-finder-top">
-                <div class="hero-card-tabs" role="tablist" aria-label="Способ подбора программы">
-                  <button class="hero-tab is-active" type="button" data-htab="trajectory"><svg class="hero-tab-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg><span>Моя траектория</span></button>
-                  <button class="hero-tab" type="button" data-htab="ege"><svg class="hero-tab-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><span>Предметы ЕГЭ</span> <span class="hero-ege-count" id="heroEgeCount" hidden>0</span></button>
-                  <button class="hero-tab" type="button" data-htab="dept"><svg class="hero-tab-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span>Направление</span></button>
-                </div>
+              <div class="hero-card-tabs" role="tablist" aria-label="Способ подбора программы">
+                <button class="hero-tab is-active" type="button" data-htab="trajectory"><svg class="hero-tab-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg><span>Моя траектория</span></button>
+                <button class="hero-tab" type="button" data-htab="ege"><svg class="hero-tab-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><span>Предметы ЕГЭ</span> <span class="hero-ege-count" id="heroEgeCount" hidden>0</span></button>
+                <button class="hero-tab" type="button" data-htab="dept"><svg class="hero-tab-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span>Направление</span></button>
+              </div>
+
+              <div class="hero-card-actions">
+                <button class="hero-reset-inline" type="button" id="heroResetBtn" hidden>Сбросить</button>
+                <button class="hero-submit-dark" type="submit" id="heroSubmitBtn">Подобрать программы ↗</button>
               </div>
 
               <div class="hero-finder-body">
@@ -209,11 +212,6 @@
                     <input class="hero-search-input" type="search" id="heroSearchInput" placeholder="Поиск по коду (51.03.03) или названию направления..." aria-label="Поиск по коду или названию направления" />
                   </div>
                 </div>
-              </div>
-
-              <div class="hero-card-actions">
-                <button class="hero-reset-inline" type="button" id="heroResetBtn" hidden>Сбросить</button>
-                <button class="hero-submit-dark" type="submit" id="heroSubmitBtn">Подобрать программы ↗</button>
               </div>
             </form>
           </div>

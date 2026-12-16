@@ -10028,17 +10028,34 @@ html[data-a11y="on"][data-a11y-spacing="wide"] a {
 }
 .hero-card-finder {
   padding: 14px 20px !important;
+  display: grid !important;
+  grid-template-columns: 1fr auto !important;
+  align-items: center !important;
+  gap: 10px 16px !important;
 }
-.hero-finder-top {
-  margin-bottom: 8px !important;
+.hero-card-tabs {
+  grid-column: 1;
+  grid-row: 1;
+  justify-self: start;
+}
+.hero-card-actions {
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: end;
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+  border-top: none !important;
 }
 .hero-pane-hint {
   margin: 0 0 8px !important;
   font-size: clamp(14.5px, 1.2vw, 16px) !important;
 }
 .hero-finder-body {
-  min-height: 86px !important;
-  padding-top: 8px !important;
+  grid-column: 1 / -1;
+  grid-row: 2;
+  height: 82px !important;
+  min-height: 82px !important;
+  padding-top: 10px !important;
   justify-content: flex-start !important;
 }
 .hero-choice-pills {
@@ -10049,27 +10066,59 @@ html[data-a11y="on"][data-a11y-spacing="wide"] a {
   font-size: 13.5px !important;
 }
 .hero-dept-search-row {
-  grid-template-columns: auto minmax(210px, 1fr) !important;
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
   gap: 8px 10px !important;
+}
+.hero-dept-search-row .hero-choice-pills {
+  flex-wrap: nowrap !important;
+  flex-shrink: 0;
 }
 .hero-dept-search-row .hero-choice-pill {
   padding: 7px 11px !important;
   font-size: 13px !important;
 }
-.hero-card-actions {
-  margin-top: 8px !important;
-  padding-top: 8px !important;
+.hero-dept-search-row .hero-search-input {
+  flex: 1 1 auto !important;
+  min-width: 180px !important;
+  padding: 8px 14px !important;
 }
 .hero-submit-dark {
   padding: 10px 20px !important;
   font-size: 14px !important;
 }
-@media (max-width: 760px) {
+@media (max-width: 960px) {
   .hero-finder-body {
-    min-height: 185px !important;
+    height: auto !important;
+    min-height: 120px !important;
   }
   .hero-dept-search-row {
-    grid-template-columns: 1fr !important;
+    flex-wrap: wrap !important;
+  }
+  .hero-dept-search-row .hero-choice-pills {
+    flex-wrap: wrap !important;
+  }
+}
+@media (max-width: 640px) {
+  .hero-card-finder {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 8px !important;
+  }
+  .hero-card-tabs {
+    order: 1;
+  }
+  .hero-finder-body {
+    order: 2;
+    min-height: 175px !important;
+  }
+  .hero-card-actions {
+    order: 3;
+    margin-top: 6px !important;
+    padding-top: 10px !important;
+    border-top: 1px solid #f2ebe7 !important;
   }
 }
 
@@ -10239,12 +10288,15 @@ html[data-a11y="on"][data-a11y-images="off"] .prep-icon-tile {
 
             <!-- Понятная 2-уровневая панель быстрого подбора в Hero -->
             <form class="hero-card-finder" id="heroFinderForm">
-              <div class="hero-finder-top">
-                <div class="hero-card-tabs" role="tablist" aria-label="Способ подбора программы">
-                  <button class="hero-tab is-active" type="button" data-htab="trajectory"><svg class="hero-tab-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg><span>Моя траектория</span></button>
-                  <button class="hero-tab" type="button" data-htab="ege"><svg class="hero-tab-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><span>Предметы ЕГЭ</span> <span class="hero-ege-count" id="heroEgeCount" hidden>0</span></button>
-                  <button class="hero-tab" type="button" data-htab="dept"><svg class="hero-tab-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span>Направление</span></button>
-                </div>
+              <div class="hero-card-tabs" role="tablist" aria-label="Способ подбора программы">
+                <button class="hero-tab is-active" type="button" data-htab="trajectory"><svg class="hero-tab-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg><span>Моя траектория</span></button>
+                <button class="hero-tab" type="button" data-htab="ege"><svg class="hero-tab-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><span>Предметы ЕГЭ</span> <span class="hero-ege-count" id="heroEgeCount" hidden>0</span></button>
+                <button class="hero-tab" type="button" data-htab="dept"><svg class="hero-tab-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span>Направление</span></button>
+              </div>
+
+              <div class="hero-card-actions">
+                <button class="hero-reset-inline" type="button" id="heroResetBtn" hidden>Сбросить</button>
+                <button class="hero-submit-dark" type="submit" id="heroSubmitBtn">Подобрать программы ↗</button>
               </div>
 
               <div class="hero-finder-body">
@@ -10280,11 +10332,6 @@ html[data-a11y="on"][data-a11y-images="off"] .prep-icon-tile {
                     <input class="hero-search-input" type="search" id="heroSearchInput" placeholder="Поиск по коду (51.03.03) или названию направления..." aria-label="Поиск по коду или названию направления" />
                   </div>
                 </div>
-              </div>
-
-              <div class="hero-card-actions">
-                <button class="hero-reset-inline" type="button" id="heroResetBtn" hidden>Сбросить</button>
-                <button class="hero-submit-dark" type="submit" id="heroSubmitBtn">Подобрать программы ↗</button>
               </div>
             </form>
           </div>
