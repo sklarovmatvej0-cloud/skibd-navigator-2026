@@ -9518,6 +9518,46 @@ h1, h2, h3, h4,
   }
 }
 
+
+/* ==========================================================================
+   v17.14 — PREVENT BUBBLE OVERLAP ON MASCOTS & REMOVE DOUBLE LIFT
+   ========================================================================== */
+.cast-ped:hover .hero-cast-item,
+.cast-ped.is-spotlight .hero-cast-item,
+.cast-phil:hover .hero-cast-item,
+.cast-phil.is-spotlight .hero-cast-item,
+.cast-sk:hover .hero-cast-item,
+.cast-sk.is-spotlight .hero-cast-item {
+  transform: rotate(var(--base-rot)) !important;
+}
+
+.hero-team-bubble {
+  margin-bottom: 22px !important;
+  position: relative !important;
+  z-index: 30 !important;
+}
+
+@media (max-width: 640px) {
+  .hero-team-bubble {
+    margin-bottom: 24px !important;
+    font-size: 12px !important;
+    padding: 8px 14px !important;
+    max-width: 100% !important;
+  }
+  .hero-cast {
+    margin-top: 8px !important;
+  }
+  .hero-team-lineup {
+    height: 238px !important;
+  }
+  .cast-ped {
+    top: 12px !important;
+  }
+  .cast-phil {
+    top: 14px !important;
+  }
+}
+
 </style>
 </head>
 <body>
