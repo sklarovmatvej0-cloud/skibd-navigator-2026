@@ -9419,20 +9419,20 @@ h1, h2, h3, h4,
 
 .hero-uni-top {
   font-family: "Golos Text", sans-serif !important;
-  font-size: clamp(13.5px, 1.2vw, 15.5px) !important;
-  font-weight: 700 !important;
+  font-size: clamp(12.5px, 1.08vw, 14px) !important;
+  font-weight: 500 !important;
   letter-spacing: 0.02em !important;
   line-height: 1.3 !important;
-  color: #ffe39e !important;
+  color: rgba(255, 236, 194, 0.78) !important;
   margin: 0 !important;
   padding: 0 !important;
 }
 
 .hero-stage h1.hero-faculty-accent {
   font-family: "Golos Text", sans-serif !important;
-  font-size: clamp(22px, 2.25vw, 30px) !important;
+  font-size: clamp(24px, 2.45vw, 33px) !important;
   font-weight: 800 !important;
-  line-height: 1.24 !important;
+  line-height: 1.22 !important;
   letter-spacing: -0.015em !important;
   color: #ffffff !important;
   margin: 0 !important;
@@ -9442,24 +9442,24 @@ h1, h2, h3, h4,
 }
 
 .hero-stage h1.hero-faculty-accent span {
-  color: #fff2d1 !important;
+  color: #fff5db !important;
 }
 
 .hero-tilted-badge.hero-tilted-cta {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  padding: 13px 26px;
+  gap: 8px;
+  padding: 9px 20px;
   border-radius: 999px;
-  background: linear-gradient(125deg, #fff7e2 0%, #ffe39e 100%);
+  background: rgba(255, 245, 220, 0.94);
   color: #6d102b;
   font-family: "Unbounded", "Golos Text", sans-serif;
-  font-size: clamp(16.5px, 1.85vw, 23px);
-  font-weight: 800;
+  font-size: clamp(14px, 1.4vw, 18px);
+  font-weight: 700;
   letter-spacing: 0.01em;
   text-transform: uppercase;
-  transform: rotate(-1.9deg);
-  box-shadow: 0 16px 32px -10px rgba(42, 4, 16, 0.5);
+  transform: rotate(-1.8deg);
+  box-shadow: 0 12px 24px -10px rgba(42, 4, 16, 0.42);
 }
 
 .htb-dot {
