@@ -149,6 +149,14 @@
     return s.length > 26 ? s.slice(0, 24) + "…" : s;
   }
 
+  function getShortExams(p) {
+    if (!p) return "уточняется";
+    const ege = Array.isArray(p.ege_subjects) && p.ege_subjects.length ? p.ege_subjects.join(", ") : "";
+    if (ege) return ege;
+    if (p.lvl === "spo") return "Без вступительных (аттестат)";
+    return p.exams_summary || p.admission_summary || "По правилам приёма";
+  }
+
   function matchesSituationValue(p, sit) {
     if (!sit || sit === "all") return true;
     if (sit === "nine") return p.lvl === "spo";
