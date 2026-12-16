@@ -831,7 +831,105 @@
     window.scrollTo({ top: 0, behavior: "instant" });
   }
 
+  function initA11y() {
+    const STORAGE_KEY = "skibd_a11y_v1";
+    const root = document.documentElement;
+    const bar = document.getElementById("a11yBar");
+    const toggleBtn = document.getElementById("a11yToggleBtn");
+    const mobileMenuA11yBtn = document.getElementById("a11yMobileMenuBtn");
+    const imagesBtn = document.getElementById("a11yImagesBtn");
+    const exitBtn = document.getElementById("a11yResetExitBtn");
+
+    let cfg = { on: false, size: "normal", theme: "light", spacing: "normal", images: "on" };
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+      if (saved && typeof saved === "object") cfg = { ...cfg, ...saved };
+    } catch (e) {}
+
+    const syncUi = () => {
+      if (cfg.on) {
+        root.setAttribute("data-a11y", "on");
+        root.setAttribute("data-a11y-size", cfg.size);
+        root.setAttribute("data-a11y-theme", cfg.theme);
+        root.setAttribute("data-a11y-spacing", cfg.spacing);
+        root.setAttribute("data-a11y-images", cfg.images);
+      } else {
+        root.removeAttribute("data-a11y");
+        root.removeAttribute("data-a11y-size");
+        root.removeAttribute("data-a11y-theme");
+        root.removeAttribute("data-a11y-spacing");
+        root.removeAttribute("data-a11y-images");
+      }
+      if (bar) bar.hidden = !cfg.on;
+      if (toggleBtn) {
+        toggleBtn.setAttribute("aria-pressed", String(cfg.on));
+        toggleBtn.classList.toggle("is-active", cfg.on);
+      }
+      if (mobileMenuA11yBtn) {
+        mobileMenuA11yBtn.setAttribute("aria-pressed", String(cfg.on));
+        mobileMenuA11yBtn.classList.toggle("is-active", cfg.on);
+      }
+      document.querySelectorAll("[data-a11y-size]").forEach((b) => {
+        b.classList.toggle("is-active", b.getAttribute("data-a11y-size") === cfg.size);
+      });
+      document.querySelectorAll("[data-a11y-theme]").forEach((b) => {
+        b.classList.toggle("is-active", b.getAttribute("data-a11y-theme") === cfg.theme);
+      });
+      document.querySelectorAll("[data-a11y-spacing]").forEach((b) => {
+        b.classList.toggle("is-active", b.getAttribute("data-a11y-spacing") === cfg.spacing);
+      });
+      if (imagesBtn) {
+        const off = cfg.images === "off";
+        imagesBtn.classList.toggle("is-active", off);
+        imagesBtn.setAttribute("aria-pressed", String(off));
+      }
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(cfg)); } catch (e) {}
+    };
+
+    const toggleA11y = () => {
+      cfg.on = !cfg.on;
+      syncUi();
+    };
+
+    if (toggleBtn) toggleBtn.addEventListener("click", toggleA11y);
+    if (mobileMenuA11yBtn) {
+      mobileMenuA11yBtn.addEventListener("click", () => {
+        toggleA11y();
+        const navEl = document.getElementById("mainNavPills");
+        const menuBtn = document.getElementById("mobileMenuBtn");
+        if (navEl && navEl.classList.contains("is-open")) {
+          navEl.classList.remove("is-open");
+          if (menuBtn) menuBtn.setAttribute("aria-expanded", "false");
+        }
+      });
+    }
+    if (exitBtn) {
+      exitBtn.addEventListener("click", () => {
+        cfg.on = false;
+        syncUi();
+      });
+    }
+    document.querySelectorAll("[data-a11y-size]").forEach((b) => {
+      b.addEventListener("click", () => { cfg.size = b.getAttribute("data-a11y-size"); syncUi(); });
+    });
+    document.querySelectorAll("[data-a11y-theme]").forEach((b) => {
+      b.addEventListener("click", () => { cfg.theme = b.getAttribute("data-a11y-theme"); syncUi(); });
+    });
+    document.querySelectorAll("[data-a11y-spacing]").forEach((b) => {
+      b.addEventListener("click", () => { cfg.spacing = b.getAttribute("data-a11y-spacing"); syncUi(); });
+    });
+    if (imagesBtn) {
+      imagesBtn.addEventListener("click", () => {
+        cfg.images = cfg.images === "off" ? "on" : "off";
+        syncUi();
+      });
+    }
+
+    syncUi();
+  }
+
   function init() {
+    initA11y();
     if (window.SKIBD_BRIDGE && typeof window.SKIBD_BRIDGE.init === "function") {
       window.SKIBD_BRIDGE.init();
     }

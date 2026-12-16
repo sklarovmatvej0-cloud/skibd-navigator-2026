@@ -21,6 +21,31 @@
     <span class="ambient-orb orb-3"></span>
     <span class="ambient-orb orb-4"></span>
   </div>
+  <div class="a11y-bar" id="a11yBar" hidden role="region" aria-label="Панель настроек для слабовидящих">
+    <div class="wrap a11y-bar-in">
+      <div class="a11y-group">
+        <span class="a11y-label">Шрифт:</span>
+        <button type="button" class="a11y-opt is-active" data-a11y-size="normal" title="Обычный размер">А</button>
+        <button type="button" class="a11y-opt" data-a11y-size="large" title="Крупный размер">А+</button>
+        <button type="button" class="a11y-opt" data-a11y-size="xlarge" title="Очень крупный размер">А++</button>
+      </div>
+      <div class="a11y-group">
+        <span class="a11y-label">Цвет:</span>
+        <button type="button" class="a11y-opt is-active" data-a11y-theme="light">Ч/Б</button>
+        <button type="button" class="a11y-opt" data-a11y-theme="dark">Б/Ч</button>
+        <button type="button" class="a11y-opt" data-a11y-theme="blue">Синий</button>
+      </div>
+      <div class="a11y-group">
+        <span class="a11y-label">Интервал:</span>
+        <button type="button" class="a11y-opt is-active" data-a11y-spacing="normal">Обычный</button>
+        <button type="button" class="a11y-opt" data-a11y-spacing="wide">Широкий</button>
+      </div>
+      <div class="a11y-group">
+        <button type="button" class="a11y-opt" id="a11yImagesBtn" aria-pressed="false">Без картинок</button>
+      </div>
+      <button type="button" class="a11y-exit-btn" id="a11yResetExitBtn">Обычная версия ✕</button>
+    </div>
+  </div>
   <header class="topbar">
     <div class="wrap topbar-in">
       <a class="vk-back-btn" id="vkBackBtn" href="https://vk.ru/club149740492" target="_top" rel="noopener" hidden aria-label="Вернуться в сообщество ВКонтакте">
@@ -46,9 +71,14 @@
         <button class="nav-pill" type="button" data-view-btn="campus">Подготовка</button>
         <button class="nav-pill" type="button" data-view-btn="faq">Вопросы</button>
         <button class="nav-pill" type="button" data-view-btn="contacts">Контакты</button>
+        <button class="nav-pill nav-pill-a11y-mobile" type="button" id="a11yMobileMenuBtn" aria-pressed="false">👁 Версия для слабовидящих</button>
       </nav>
 
       <div class="topbar-right-controls">
+        <button class="a11y-toggle-btn" type="button" id="a11yToggleBtn" aria-pressed="false" aria-label="Версия для слабовидящих" title="Версия для слабовидящих">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+          <span class="a11y-btn-label">Для слабовидящих</span>
+        </button>
         <button class="nav-plan-btn" type="button" id="openPlanBtn">
           ♥ <span class="plan-btn-label">Мой план</span> <span class="plan-badge" id="planBadge">0</span>
         </button>

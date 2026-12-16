@@ -9679,6 +9679,334 @@ h1, h2, h3, h4,
   }
 }
 
+
+/* ==========================================================================
+   v17.15 — ВЕРСИЯ ДЛЯ СЛАБОВИДЯЩИХ (ГОСТ Р 52872-2019)
+   ========================================================================== */
+.a11y-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(137, 22, 56, 0.18);
+  background: rgba(255, 255, 255, 0.9);
+  color: #5c1024;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.a11y-toggle-btn:hover,
+.a11y-toggle-btn.is-active {
+  background: #f6e6e8;
+  border-color: #891638;
+  color: #891638;
+}
+.a11y-toggle-btn svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+.nav-pill-a11y-mobile {
+  display: none !important;
+}
+
+@media (max-width: 1180px) {
+  .a11y-btn-label {
+    display: none;
+  }
+  .a11y-toggle-btn {
+    padding: 5px 7px;
+  }
+}
+
+@media (max-width: 640px) {
+  [data-platform="vk"] .a11y-toggle-btn {
+    display: none !important;
+  }
+  .nav-pill-a11y-mobile {
+    display: flex !important;
+    grid-column: 1 / -1;
+    justify-content: center !important;
+    border-top: 1px dashed rgba(137, 22, 56, 0.18);
+    margin-top: 2px;
+  }
+}
+
+.a11y-bar {
+  position: relative;
+  z-index: 120;
+  background: #141414;
+  color: #ffffff;
+  border-bottom: 2px solid #ffffff;
+  padding: 8px 0;
+}
+.a11y-bar[hidden] {
+  display: none !important;
+}
+.a11y-bar-in {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+}
+.a11y-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.a11y-label {
+  font-size: 13px;
+  font-weight: 700;
+  margin-right: 2px;
+}
+.a11y-opt,
+.a11y-exit-btn {
+  border: 1.5px solid currentColor;
+  background: transparent;
+  color: inherit;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.a11y-opt.is-active {
+  background: #ffffff;
+  color: #000000;
+}
+.a11y-exit-btn {
+  margin-left: auto;
+}
+
+/* Темы контрастности */
+html[data-a11y="on"] {
+  --a11y-bg: #ffffff;
+  --a11y-fg: #000000;
+  --a11y-accent-bg: #000000;
+  --a11y-accent-fg: #ffffff;
+}
+html[data-a11y="on"][data-a11y-theme="dark"] {
+  --a11y-bg: #000000;
+  --a11y-fg: #ffffff;
+  --a11y-accent-bg: #ffffff;
+  --a11y-accent-fg: #000000;
+}
+html[data-a11y="on"][data-a11y-theme="blue"] {
+  --a11y-bg: #9dd1ff;
+  --a11y-fg: #063462;
+  --a11y-accent-bg: #063462;
+  --a11y-accent-fg: #9dd1ff;
+}
+
+html[data-a11y="on"],
+html[data-a11y="on"] body {
+  background: var(--a11y-bg) !important;
+  color: var(--a11y-fg) !important;
+  font-family: Arial, "Golos Text", sans-serif !important;
+}
+
+html[data-a11y="on"] * {
+  animation: none !important;
+  transition: none !important;
+  text-shadow: none !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+
+html[data-a11y="on"] .ambient-canvas,
+html[data-a11y="on"] .scroll-thread-layer,
+html[data-a11y="on"] .hero-organic-wave,
+html[data-a11y="on"] .footer-shell::before {
+  display: none !important;
+}
+
+html[data-a11y="on"] .topbar,
+html[data-a11y="on"] .band-hero,
+html[data-a11y="on"] .band-surface,
+html[data-a11y="on"] .band-home-life,
+html[data-a11y="on"] .section-head,
+html[data-a11y="on"] .footer-shell,
+html[data-a11y="on"] .hero-card-finder,
+html[data-a11y="on"] .metrics,
+html[data-a11y="on"] .keeper-card,
+html[data-a11y="on"] .program-card,
+html[data-a11y="on"] .about-feature-card,
+html[data-a11y="on"] .fan-card,
+html[data-a11y="on"] .prep-ribbon-card,
+html[data-a11y="on"] .adm-card,
+html[data-a11y="on"] .faq-item,
+html[data-a11y="on"] .drawer,
+html[data-a11y="on"] .finder-studio {
+  background: var(--a11y-bg) !important;
+  color: var(--a11y-fg) !important;
+  border: 2px solid var(--a11y-fg) !important;
+}
+
+html[data-a11y="on"] h1,
+html[data-a11y="on"] h2,
+html[data-a11y="on"] h3,
+html[data-a11y="on"] h4,
+html[data-a11y="on"] p,
+html[data-a11y="on"] span,
+html[data-a11y="on"] small,
+html[data-a11y="on"] strong,
+html[data-a11y="on"] b,
+html[data-a11y="on"] li,
+html[data-a11y="on"] td,
+html[data-a11y="on"] th,
+html[data-a11y="on"] label,
+html[data-a11y="on"] .hero-uni-top,
+html[data-a11y="on"] .hero-faculty-accent .hfa-lead,
+html[data-a11y="on"] .hero-faculty-accent .hfa-sub {
+  color: var(--a11y-fg) !important;
+}
+
+html[data-a11y="on"] a {
+  color: var(--a11y-fg) !important;
+  text-decoration: underline !important;
+}
+
+html[data-a11y="on"] .nav-pill.is-active,
+html[data-a11y="on"] .hero-choice-pill.is-active,
+html[data-a11y="on"] .hero-tab.is-active,
+html[data-a11y="on"] .hero-submit-dark,
+html[data-a11y="on"] .nav-plan-btn,
+html[data-a11y="on"] .footer-cta-btn,
+html[data-a11y="on"] .hero-tilted-badge.hero-tilted-cta,
+html[data-a11y="on"] .scroll-top-btn {
+  background: var(--a11y-accent-bg) !important;
+  color: var(--a11y-accent-fg) !important;
+  border: 2px solid var(--a11y-fg) !important;
+  transform: none !important;
+}
+
+html[data-a11y="on"] .nav-pill.is-active *,
+html[data-a11y="on"] .hero-tab.is-active *,
+html[data-a11y="on"] .hero-choice-pill.is-active *,
+html[data-a11y="on"] .hero-submit-dark *,
+html[data-a11y="on"] .nav-plan-btn *,
+html[data-a11y="on"] .footer-cta-btn *,
+html[data-a11y="on"] .hero-tilted-badge.hero-tilted-cta *,
+html[data-a11y="on"] .scroll-top-btn * {
+  color: var(--a11y-accent-fg) !important;
+}
+
+html[data-a11y="on"] .a11y-bar {
+  background: #141414 !important;
+  color: #ffffff !important;
+  border-bottom: 2px solid #ffffff !important;
+}
+html[data-a11y="on"] .a11y-bar *:not(.is-active) {
+  color: #ffffff !important;
+  border-color: #ffffff !important;
+}
+html[data-a11y="on"] .a11y-bar .a11y-opt.is-active {
+  background: #ffffff !important;
+  color: #000000 !important;
+}
+html[data-a11y="on"][data-a11y-theme="dark"] .a11y-bar {
+  background: #ffffff !important;
+  color: #000000 !important;
+  border-bottom: 2px solid #000000 !important;
+}
+html[data-a11y="on"][data-a11y-theme="dark"] .a11y-bar *:not(.is-active) {
+  color: #000000 !important;
+  border-color: #000000 !important;
+}
+html[data-a11y="on"][data-a11y-theme="dark"] .a11y-bar .a11y-opt.is-active {
+  background: #000000 !important;
+  color: #ffffff !important;
+}
+html[data-a11y="on"][data-a11y-theme="blue"] .a11y-bar {
+  background: #063462 !important;
+  color: #9dd1ff !important;
+  border-bottom: 2px solid #9dd1ff !important;
+}
+html[data-a11y="on"][data-a11y-theme="blue"] .a11y-bar *:not(.is-active) {
+  color: #9dd1ff !important;
+  border-color: #9dd1ff !important;
+}
+html[data-a11y="on"][data-a11y-theme="blue"] .a11y-bar .a11y-opt.is-active {
+  background: #9dd1ff !important;
+  color: #063462 !important;
+}
+html[data-a11y="on"] .topbar-in {
+  flex-wrap: wrap !important;
+}
+
+html[data-a11y="on"] .hero-scope-accent,
+html[data-a11y="on"] .hero-team-bubble,
+html[data-a11y="on"] .a11y-toggle-btn,
+html[data-a11y="on"] .mobile-menu-btn,
+html[data-a11y="on"] .vk-back-btn,
+html[data-a11y="on"] .subview-back-home,
+html[data-a11y="on"] .nav-pill,
+html[data-a11y="on"] .hero-choice-pill,
+html[data-a11y="on"] .hero-tab,
+html[data-a11y="on"] input,
+html[data-a11y="on"] select {
+  background: var(--a11y-bg) !important;
+  color: var(--a11y-fg) !important;
+  border: 1.5px solid var(--a11y-fg) !important;
+}
+
+html[data-a11y="on"][data-a11y-theme="dark"] .a11y-bar {
+  background: #ffffff;
+  color: #000000;
+  border-color: #000000;
+}
+html[data-a11y="on"][data-a11y-theme="dark"] .a11y-opt.is-active {
+  background: #000000;
+  color: #ffffff;
+}
+html[data-a11y="on"][data-a11y-theme="blue"] .a11y-bar {
+  background: #063462;
+  color: #9dd1ff;
+  border-color: #9dd1ff;
+}
+html[data-a11y="on"][data-a11y-theme="blue"] .a11y-opt.is-active {
+  background: #9dd1ff;
+  color: #063462;
+}
+
+/* Размеры шрифта (масштабируем контент, не ломая ширину верхней шапки) */
+html[data-a11y="on"][data-a11y-size="large"] .portal-main,
+html[data-a11y="on"][data-a11y-size="large"] .footer {
+  zoom: 1.14;
+}
+html[data-a11y="on"][data-a11y-size="xlarge"] .portal-main,
+html[data-a11y="on"][data-a11y-size="xlarge"] .footer {
+  zoom: 1.28;
+}
+
+/* Широкий интервал */
+html[data-a11y="on"][data-a11y-spacing="wide"] body,
+html[data-a11y="on"][data-a11y-spacing="wide"] p,
+html[data-a11y="on"][data-a11y-spacing="wide"] h1,
+html[data-a11y="on"][data-a11y-spacing="wide"] h2,
+html[data-a11y="on"][data-a11y-spacing="wide"] h3,
+html[data-a11y="on"][data-a11y-spacing="wide"] button,
+html[data-a11y="on"][data-a11y-spacing="wide"] a {
+  letter-spacing: 0.08em !important;
+  word-spacing: 0.14em !important;
+  line-height: 1.65 !important;
+}
+
+/* Без картинок */
+html[data-a11y="on"][data-a11y-images="off"] img,
+html[data-a11y="on"][data-a11y-images="off"] .hero-mascots-stage,
+html[data-a11y="on"][data-a11y-images="off"] .section-head-3d-art,
+html[data-a11y="on"][data-a11y-images="off"] .about-feature-art,
+html[data-a11y="on"][data-a11y-images="off"] .prep-icon-tile {
+  display: none !important;
+}
+
 </style>
 </head>
 <body>
@@ -9688,6 +10016,31 @@ h1, h2, h3, h4,
     <span class="ambient-orb orb-2"></span>
     <span class="ambient-orb orb-3"></span>
     <span class="ambient-orb orb-4"></span>
+  </div>
+  <div class="a11y-bar" id="a11yBar" hidden role="region" aria-label="Панель настроек для слабовидящих">
+    <div class="wrap a11y-bar-in">
+      <div class="a11y-group">
+        <span class="a11y-label">Шрифт:</span>
+        <button type="button" class="a11y-opt is-active" data-a11y-size="normal" title="Обычный размер">А</button>
+        <button type="button" class="a11y-opt" data-a11y-size="large" title="Крупный размер">А+</button>
+        <button type="button" class="a11y-opt" data-a11y-size="xlarge" title="Очень крупный размер">А++</button>
+      </div>
+      <div class="a11y-group">
+        <span class="a11y-label">Цвет:</span>
+        <button type="button" class="a11y-opt is-active" data-a11y-theme="light">Ч/Б</button>
+        <button type="button" class="a11y-opt" data-a11y-theme="dark">Б/Ч</button>
+        <button type="button" class="a11y-opt" data-a11y-theme="blue">Синий</button>
+      </div>
+      <div class="a11y-group">
+        <span class="a11y-label">Интервал:</span>
+        <button type="button" class="a11y-opt is-active" data-a11y-spacing="normal">Обычный</button>
+        <button type="button" class="a11y-opt" data-a11y-spacing="wide">Широкий</button>
+      </div>
+      <div class="a11y-group">
+        <button type="button" class="a11y-opt" id="a11yImagesBtn" aria-pressed="false">Без картинок</button>
+      </div>
+      <button type="button" class="a11y-exit-btn" id="a11yResetExitBtn">Обычная версия ✕</button>
+    </div>
   </div>
   <header class="topbar">
     <div class="wrap topbar-in">
@@ -9714,9 +10067,14 @@ h1, h2, h3, h4,
         <button class="nav-pill" type="button" data-view-btn="campus">Подготовка</button>
         <button class="nav-pill" type="button" data-view-btn="faq">Вопросы</button>
         <button class="nav-pill" type="button" data-view-btn="contacts">Контакты</button>
+        <button class="nav-pill nav-pill-a11y-mobile" type="button" id="a11yMobileMenuBtn" aria-pressed="false">👁 Версия для слабовидящих</button>
       </nav>
 
       <div class="topbar-right-controls">
+        <button class="a11y-toggle-btn" type="button" id="a11yToggleBtn" aria-pressed="false" aria-label="Версия для слабовидящих" title="Версия для слабовидящих">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+          <span class="a11y-btn-label">Для слабовидящих</span>
+        </button>
         <button class="nav-plan-btn" type="button" id="openPlanBtn">
           ♥ <span class="plan-btn-label">Мой план</span> <span class="plan-badge" id="planBadge">0</span>
         </button>
@@ -11132,7 +11490,105 @@ h1, h2, h3, h4,
     window.scrollTo({ top: 0, behavior: "instant" });
   }
 
+  function initA11y() {
+    const STORAGE_KEY = "skibd_a11y_v1";
+    const root = document.documentElement;
+    const bar = document.getElementById("a11yBar");
+    const toggleBtn = document.getElementById("a11yToggleBtn");
+    const mobileMenuA11yBtn = document.getElementById("a11yMobileMenuBtn");
+    const imagesBtn = document.getElementById("a11yImagesBtn");
+    const exitBtn = document.getElementById("a11yResetExitBtn");
+
+    let cfg = { on: false, size: "normal", theme: "light", spacing: "normal", images: "on" };
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+      if (saved && typeof saved === "object") cfg = { ...cfg, ...saved };
+    } catch (e) {}
+
+    const syncUi = () => {
+      if (cfg.on) {
+        root.setAttribute("data-a11y", "on");
+        root.setAttribute("data-a11y-size", cfg.size);
+        root.setAttribute("data-a11y-theme", cfg.theme);
+        root.setAttribute("data-a11y-spacing", cfg.spacing);
+        root.setAttribute("data-a11y-images", cfg.images);
+      } else {
+        root.removeAttribute("data-a11y");
+        root.removeAttribute("data-a11y-size");
+        root.removeAttribute("data-a11y-theme");
+        root.removeAttribute("data-a11y-spacing");
+        root.removeAttribute("data-a11y-images");
+      }
+      if (bar) bar.hidden = !cfg.on;
+      if (toggleBtn) {
+        toggleBtn.setAttribute("aria-pressed", String(cfg.on));
+        toggleBtn.classList.toggle("is-active", cfg.on);
+      }
+      if (mobileMenuA11yBtn) {
+        mobileMenuA11yBtn.setAttribute("aria-pressed", String(cfg.on));
+        mobileMenuA11yBtn.classList.toggle("is-active", cfg.on);
+      }
+      document.querySelectorAll("[data-a11y-size]").forEach((b) => {
+        b.classList.toggle("is-active", b.getAttribute("data-a11y-size") === cfg.size);
+      });
+      document.querySelectorAll("[data-a11y-theme]").forEach((b) => {
+        b.classList.toggle("is-active", b.getAttribute("data-a11y-theme") === cfg.theme);
+      });
+      document.querySelectorAll("[data-a11y-spacing]").forEach((b) => {
+        b.classList.toggle("is-active", b.getAttribute("data-a11y-spacing") === cfg.spacing);
+      });
+      if (imagesBtn) {
+        const off = cfg.images === "off";
+        imagesBtn.classList.toggle("is-active", off);
+        imagesBtn.setAttribute("aria-pressed", String(off));
+      }
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(cfg)); } catch (e) {}
+    };
+
+    const toggleA11y = () => {
+      cfg.on = !cfg.on;
+      syncUi();
+    };
+
+    if (toggleBtn) toggleBtn.addEventListener("click", toggleA11y);
+    if (mobileMenuA11yBtn) {
+      mobileMenuA11yBtn.addEventListener("click", () => {
+        toggleA11y();
+        const navEl = document.getElementById("mainNavPills");
+        const menuBtn = document.getElementById("mobileMenuBtn");
+        if (navEl && navEl.classList.contains("is-open")) {
+          navEl.classList.remove("is-open");
+          if (menuBtn) menuBtn.setAttribute("aria-expanded", "false");
+        }
+      });
+    }
+    if (exitBtn) {
+      exitBtn.addEventListener("click", () => {
+        cfg.on = false;
+        syncUi();
+      });
+    }
+    document.querySelectorAll("[data-a11y-size]").forEach((b) => {
+      b.addEventListener("click", () => { cfg.size = b.getAttribute("data-a11y-size"); syncUi(); });
+    });
+    document.querySelectorAll("[data-a11y-theme]").forEach((b) => {
+      b.addEventListener("click", () => { cfg.theme = b.getAttribute("data-a11y-theme"); syncUi(); });
+    });
+    document.querySelectorAll("[data-a11y-spacing]").forEach((b) => {
+      b.addEventListener("click", () => { cfg.spacing = b.getAttribute("data-a11y-spacing"); syncUi(); });
+    });
+    if (imagesBtn) {
+      imagesBtn.addEventListener("click", () => {
+        cfg.images = cfg.images === "off" ? "on" : "off";
+        syncUi();
+      });
+    }
+
+    syncUi();
+  }
+
   function init() {
+    initA11y();
     if (window.SKIBD_BRIDGE && typeof window.SKIBD_BRIDGE.init === "function") {
       window.SKIBD_BRIDGE.init();
     }
