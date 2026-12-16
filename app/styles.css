@@ -9392,68 +9392,99 @@ h1, h2, h3, h4,
 
 
 /* ==========================================================================
-   v17.12 — IMPECCABLE HERO LAYOUT & TYPOGRAPHY:
-            SEPARATED UNIVERSITY TOP ANCHOR, BALANCED HEADLINE & FACULTY
+   v17.12 — CREATIVE EDITORIAL HERO: UNI TOP, LARGE «ФАКУЛЬТЕТ СКИБД»,
+            FULL SUBTITLE, TILTED «ПОСТУПАЙ ПРАВИЛЬНО!» PILL BADGE
    ========================================================================== */
 .band-hero {
   padding-top: 22px !important;
 }
 
 .hero-stage {
-  grid-template-columns: minmax(0, 45%) minmax(0, 55%) !important;
-  grid-template-rows: auto auto auto !important;
-  row-gap: 0 !important;
-}
-
-.hero-uni-top {
-  grid-column: 1 / -1;
-  grid-row: 1;
-  font-family: "Golos Text", sans-serif !important;
-  font-size: clamp(13.5px, 1.15vw, 15.5px) !important;
-  font-weight: 600 !important;
-  letter-spacing: 0.02em !important;
-  line-height: 1.35 !important;
-  color: rgba(255, 227, 158, 0.94) !important;
-  margin: 0 0 28px !important;
-  padding: 0 !important;
+  grid-template-columns: minmax(0, 46%) minmax(0, 54%) !important;
+  grid-template-rows: auto auto !important;
+  align-items: center !important;
+  row-gap: 16px !important;
 }
 
 .hero-copy {
   grid-column: 1 !important;
-  grid-row: 2 !important;
+  grid-row: 1 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
   align-self: center !important;
-  padding-bottom: 10px !important;
+  padding: 4px 0 8px !important;
+}
+
+.hero-uni-top {
+  font-family: "Golos Text", sans-serif !important;
+  font-size: clamp(13px, 1.15vw, 15px) !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.02em !important;
+  line-height: 1.35 !important;
+  color: rgba(255, 227, 158, 0.94) !important;
+  margin: 0 0 14px !important;
+  padding: 0 !important;
+}
+
+.hero-stage h1.hero-display-skibd {
+  font-family: "Unbounded", "Golos Text", sans-serif !important;
+  font-size: clamp(32px, 3.35vw, 46px) !important;
+  font-weight: 800 !important;
+  line-height: 1.06 !important;
+  letter-spacing: -0.025em !important;
+  color: #ffffff !important;
+  margin: 0 0 10px !important;
+  text-shadow: 0 4px 20px rgba(42, 4, 16, 0.28);
+}
+
+.hero-stage h1.hero-display-skibd span {
+  color: #ffda85 !important;
+}
+
+.hero-faculty-full-sub {
+  margin: 0 0 18px !important;
+  font-family: "Golos Text", sans-serif !important;
+  font-size: clamp(16.5px, 1.45vw, 19.5px) !important;
+  font-weight: 600 !important;
+  line-height: 1.34 !important;
+  color: rgba(255, 250, 244, 0.95) !important;
+  max-width: 470px;
+  text-wrap: balance;
+}
+
+.hero-tilted-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border-radius: 999px;
+  background: linear-gradient(125deg, #fff7e2 0%, #ffe6a8 100%);
+  color: #6d102b;
+  font-family: "Unbounded", "Golos Text", sans-serif;
+  font-size: clamp(14px, 1.35vw, 17px);
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  transform: rotate(-2.1deg);
+  box-shadow: 0 14px 28px -10px rgba(42, 4, 16, 0.48);
+}
+
+.htb-dot {
+  color: #d6324f;
+  font-size: 1.05em;
+  line-height: 1;
 }
 
 .hero-mascots-stage {
   grid-column: 2 !important;
-  grid-row: 2 !important;
+  grid-row: 1 !important;
   padding-top: 0 !important;
 }
 
 .hero-card-finder {
   grid-column: 1 / -1 !important;
-  grid-row: 3 !important;
-}
-
-.hero-editorial-heading {
-  margin-bottom: 18px !important;
-  text-wrap: balance;
-}
-
-.hero-faculty-editorial {
-  border-left: none !important;
-  padding: 0 !important;
-  max-width: 500px !important;
-}
-
-.hero-editorial-faculty {
-  font-size: clamp(19px, 1.72vw, 23px) !important;
-  font-weight: 700 !important;
-  line-height: 1.32 !important;
-  letter-spacing: -0.015em !important;
-  color: #ffffff !important;
-  text-wrap: balance;
+  grid-row: 2 !important;
 }
 
 @media (max-width: 960px) {
@@ -9466,23 +9497,31 @@ h1, h2, h3, h4,
     align-items: stretch !important;
     gap: 14px !important;
   }
-  .hero-uni-top {
-    order: 1;
-    margin: 0 0 6px !important;
-    font-size: clamp(12.5px, 3vw, 14.5px) !important;
-  }
   .hero-copy {
-    order: 2;
+    order: 1;
     padding-bottom: 0 !important;
   }
+  .hero-uni-top {
+    margin: 0 0 10px !important;
+    font-size: clamp(12.5px, 3vw, 14.5px) !important;
+  }
+  .hero-stage h1.hero-display-skibd {
+    font-size: clamp(28px, 7.2vw, 38px) !important;
+    margin-bottom: 8px !important;
+  }
+  .hero-faculty-full-sub {
+    font-size: clamp(15.5px, 3.8vw, 18px) !important;
+    margin-bottom: 14px !important;
+  }
+  .hero-tilted-badge {
+    font-size: clamp(13px, 3.3vw, 15.5px);
+    padding: 8px 16px;
+  }
   .hero-mascots-stage {
-    order: 3;
+    order: 2;
   }
   .hero-card-finder {
-    order: 4;
-  }
-  .hero-editorial-faculty {
-    font-size: clamp(17.5px, 4.1vw, 21px) !important;
+    order: 3;
   }
 }
 
