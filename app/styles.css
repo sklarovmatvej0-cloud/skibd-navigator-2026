@@ -9186,13 +9186,39 @@ h1, h2, h3, h4,
 @media (max-width: 640px) {
   .topbar-in {
     flex-wrap: wrap !important;
-    gap: 5px 8px !important;
+    gap: 5px 6px !important;
+  }
+  [data-platform="vk"] .brand-text {
+    display: none !important;
+  }
+  [data-platform="vk"] .brand-logos img:nth-child(2) {
+    display: none !important;
+  }
+  .nav-plan-btn {
+    margin-left: auto;
+    padding: 4px 9px !important;
+    font-size: 11.5px !important;
+  }
+  [data-platform="vk"] .nav-plan-btn {
+    order: 1;
+    margin-right: 92px;
   }
   .nav-pills {
     order: 3 !important;
     width: 100% !important;
     flex: 0 0 100% !important;
     padding-top: 2px !important;
+    justify-content: flex-start !important;
+  }
+  .nav-pill[data-view-btn="overview"] {
+    position: sticky;
+    left: 0;
+    z-index: 2;
+    background: #fffbf8;
+    box-shadow: 6px 0 10px -2px rgba(255, 251, 248, 0.96);
+  }
+  .nav-pill[data-view-btn="overview"].is-active {
+    background: #f6e6e8;
   }
   .brand-logos img {
     width: 24px !important;
@@ -9202,9 +9228,30 @@ h1, h2, h3, h4,
     font-size: 12.5px !important;
   }
   .vk-back-btn {
-    padding: 4px 8px !important;
-    font-size: 11.5px !important;
+    padding: 4px 7px !important;
+    font-size: 11px !important;
   }
+}
+
+.subview-back-home {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 13px;
+  margin-bottom: 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(137, 22, 56, 0.16);
+  background: rgba(137, 22, 56, 0.06);
+  color: #891638;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+.subview-back-home:hover {
+  background: rgba(137, 22, 56, 0.12);
+  transform: translateX(-1px);
 }
 
 /* Компактный футер без лишнего вертикального растяжения */

@@ -845,6 +845,17 @@
     applyStickers();
     updatePlanBadge();
 
+    document.querySelectorAll('.view-pane:not([data-view="overview"]) > .wrap').forEach((wrap) => {
+      if (!wrap.querySelector(".subview-back-home")) {
+        const backHomeBtn = document.createElement("button");
+        backHomeBtn.type = "button";
+        backHomeBtn.className = "subview-back-home";
+        backHomeBtn.setAttribute("data-view-btn", "overview");
+        backHomeBtn.textContent = "← На главную";
+        wrap.insertBefore(backHomeBtn, wrap.firstChild);
+      }
+    });
+
     document.querySelectorAll("[data-view-btn]").forEach((btn) => {
       btn.addEventListener("click", () => setView(btn.getAttribute("data-view-btn"), btn.getAttribute("data-adm-target")));
     });
