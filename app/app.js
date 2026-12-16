@@ -1158,31 +1158,20 @@
     const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
     const activate = (activeBtn) => {
-      const activeIdx = members.indexOf(activeBtn);
       setBubbleFor(activeBtn.getAttribute("data-hero-dept"));
 
-      members.forEach((m, idx) => {
+      members.forEach((m) => {
         const isSelf = m === activeBtn;
         m.classList.toggle("is-spotlight", isSelf);
         const aura = m.querySelector(".cast-aura");
-        if (isSelf) {
-          gsap.to(m, { y: -12, x: 0, scale: 1.09, rotation: 0, opacity: 1, zIndex: 25, duration: 0.3, ease: "power3.out", force3D: true, overwrite: true });
-          if (aura) gsap.to(aura, { scale: 1.08, opacity: 1, duration: 0.28, ease: "power2.out", overwrite: true });
-        } else {
-          const dir = idx < activeIdx ? -1 : 1;
-          gsap.to(m, {
-            y: 2,
-            x: dir * 4,
-            rotation: -dir * 2,
-            scale: 0.95,
-            opacity: 0.88,
-            clearProps: "zIndex",
+        if (aura) {
+          gsap.to(aura, {
+            scale: isSelf ? 1.12 : 0.72,
+            opacity: isSelf ? 1 : 0,
             duration: 0.28,
-            ease: "power3.out",
-            force3D: true,
-            overwrite: true
+            ease: "power2.out",
+            overwrite: "auto"
           });
-          if (aura) gsap.to(aura, { scale: 0.72, opacity: 0, duration: 0.22, overwrite: true });
         }
       });
     };
@@ -1193,8 +1182,7 @@
       members.forEach((m) => {
         m.classList.remove("is-spotlight");
         const aura = m.querySelector(".cast-aura");
-        gsap.to(m, { x: 0, y: 0, scale: 1, rotation: 0, opacity: 1, clearProps: "zIndex,transform", duration: 0.3, ease: "power3.out", force3D: true, overwrite: true });
-        if (aura) gsap.to(aura, { scale: 0.72, opacity: 0, duration: 0.22, overwrite: true });
+        if (aura) gsap.to(aura, { scale: 0.72, opacity: 0, duration: 0.24, overwrite: "auto" });
       });
     };
 
