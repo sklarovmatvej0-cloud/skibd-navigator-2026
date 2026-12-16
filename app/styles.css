@@ -9584,21 +9584,21 @@ h1, h2, h3, h4,
 
 @media (max-width: 640px) {
   .hero-team-bubble {
-    margin-bottom: 24px !important;
+    margin-bottom: 10px !important;
     font-size: 12px !important;
     padding: 8px 14px !important;
     max-width: 100% !important;
   }
   .hero-cast {
-    margin-top: 8px !important;
+    margin-top: 0 !important;
   }
   .hero-team-lineup {
-    height: 238px !important;
+    height: 226px !important;
   }
   .cast-ped {
-    top: 12px !important;
+    top: 4px !important;
   }
   .cast-phil {
-    top: 14px !important;
+    top: 6px !important;
   }
 }
