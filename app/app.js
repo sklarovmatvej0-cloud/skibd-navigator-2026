@@ -1051,22 +1051,23 @@
         m.classList.toggle("is-spotlight", isSelf);
         const aura = m.querySelector(".cast-aura");
         if (isSelf) {
-          gsap.to(m, { y: -14, x: 0, scale: 1.12, rotation: 0, opacity: 1, zIndex: 25, duration: 0.24, ease: "back.out(1.9)", overwrite: true });
-          if (aura) gsap.to(aura, { scale: 1.08, opacity: 1, duration: 0.22, ease: "power2.out", overwrite: true });
+          gsap.to(m, { y: -12, x: 0, scale: 1.09, rotation: 0, opacity: 1, zIndex: 25, duration: 0.34, ease: "power3.out", force3D: true, overwrite: "auto" });
+          if (aura) gsap.to(aura, { scale: 1.08, opacity: 1, duration: 0.3, ease: "power2.out", overwrite: "auto" });
         } else {
           const dir = idx < activeIdx ? -1 : 1;
           gsap.to(m, {
             y: 2,
-            x: dir * 5,
-            rotation: -dir * 2.5,
-            scale: 0.94,
-            opacity: 0.86,
+            x: dir * 4,
+            rotation: -dir * 2,
+            scale: 0.95,
+            opacity: 0.88,
             clearProps: "zIndex",
-            duration: 0.22,
-            ease: "power2.out",
-            overwrite: true
+            duration: 0.32,
+            ease: "power3.out",
+            force3D: true,
+            overwrite: "auto"
           });
-          if (aura) gsap.to(aura, { scale: 0.72, opacity: 0, duration: 0.18, overwrite: true });
+          if (aura) gsap.to(aura, { scale: 0.72, opacity: 0, duration: 0.24, overwrite: "auto" });
         }
       });
     };
@@ -1077,8 +1078,8 @@
       members.forEach((m) => {
         m.classList.remove("is-spotlight");
         const aura = m.querySelector(".cast-aura");
-        gsap.to(m, { x: 0, y: 0, scale: 1, rotation: 0, opacity: 1, clearProps: "zIndex", duration: 0.26, ease: "power2.out", overwrite: true });
-        if (aura) gsap.to(aura, { scale: 0.72, opacity: 0, duration: 0.2, overwrite: true });
+        gsap.to(m, { x: 0, y: 0, scale: 1, rotation: 0, opacity: 1, clearProps: "zIndex", duration: 0.36, ease: "power3.out", force3D: true, overwrite: "auto" });
+        if (aura) gsap.to(aura, { scale: 0.72, opacity: 0, duration: 0.24, overwrite: "auto" });
       });
     };
 
@@ -1350,8 +1351,7 @@
     }
 
     function syncHeroFinderUi() {
-      const count = countDraftMatches();
-      if (submitBtn) submitBtn.textContent = `Подобрать программы (${count}) ↗`;
+      if (submitBtn) submitBtn.textContent = "Подобрать программы ↗";
       if (egeCountEl) {
         egeCountEl.hidden = heroDraft.ege.size === 0;
         egeCountEl.textContent = String(heroDraft.ege.size);
@@ -1373,6 +1373,20 @@
         document.querySelectorAll("[data-hpane]").forEach((pane) => {
           pane.hidden = pane.getAttribute("data-hpane") !== tab;
         });
+        // Сбрасываем скрытые фильтры других вкладок, чтобы переключение способа поиска не давало 0 результатов
+        heroDraft.situation = "all";
+        heroDraft.dept = "all";
+        heroDraft.q = "";
+        heroDraft.ege.clear();
+        const searchInputEl = document.getElementById("heroSearchInput");
+        if (searchInputEl) searchInputEl.value = "";
+        document.querySelectorAll("[data-hero-traj]").forEach((b) => b.classList.toggle("is-active", b.getAttribute("data-hero-traj") === "all"));
+        document.querySelectorAll("[data-hero-dept-filter]").forEach((b) => b.classList.toggle("is-active", b.getAttribute("data-hero-dept-filter") === "all"));
+        document.querySelectorAll("[data-hero-ege]").forEach((b) => {
+          b.classList.remove("is-active");
+          b.setAttribute("aria-pressed", "false");
+        });
+        syncHeroFinderUi();
       });
     });
 

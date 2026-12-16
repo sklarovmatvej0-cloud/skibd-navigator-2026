@@ -9441,6 +9441,83 @@ h1, h2, h3, h4,
   }
 }
 
+
+/* ==========================================================================
+   v17.13 — HERO FINDER UX: LARGER QUESTION, BOTTOM CTA, MOBILE FIT,
+            ULTRA-SMOOTH MASCOTS
+   ========================================================================== */
+.hero-pane-hint {
+  font-size: clamp(15.5px, 1.3vw, 17.5px) !important;
+  font-weight: 700 !important;
+  color: #2b181f !important;
+  margin: 2px 0 14px !important;
+  line-height: 1.35 !important;
+}
+
+.hero-card-actions {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid #f2ebe7;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.hero-cast-member,
+.hero-cast-item {
+  will-change: transform;
+}
+
+@media (max-width: 640px) {
+  .hero-card-finder {
+    padding: 14px !important;
+    border-radius: 20px !important;
+  }
+  .hero-card-tabs {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    width: 100% !important;
+    gap: 6px !important;
+  }
+  .hero-tab {
+    flex: 1 1 auto !important;
+    justify-content: center !important;
+    padding: 8px 10px !important;
+    font-size: 12.5px !important;
+    white-space: nowrap !important;
+  }
+  .hero-pane-hint {
+    font-size: 15px !important;
+    margin: 4px 0 10px !important;
+  }
+  .hero-choice-pills {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 7px !important;
+  }
+  .hero-choice-pill {
+    padding: 8px 12px !important;
+    font-size: 12.5px !important;
+    white-space: normal !important;
+    text-align: left !important;
+    line-height: 1.25 !important;
+  }
+  .hero-card-actions {
+    flex-direction: row !important;
+    width: 100% !important;
+    margin-top: 12px !important;
+    padding-top: 10px !important;
+  }
+  .hero-submit-dark {
+    flex: 1 1 auto !important;
+    width: 100% !important;
+    justify-content: center !important;
+    padding: 12px 16px !important;
+    font-size: 14px !important;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -9567,11 +9644,6 @@ h1, h2, h3, h4,
                   <button class="hero-tab" type="button" data-htab="ege"><svg class="hero-tab-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><span>Предметы ЕГЭ</span> <span class="hero-ege-count" id="heroEgeCount" hidden>0</span></button>
                   <button class="hero-tab" type="button" data-htab="dept"><svg class="hero-tab-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span>Направление</span></button>
                 </div>
-
-                <div class="hero-card-actions">
-                  <button class="hero-reset-inline" type="button" id="heroResetBtn" hidden>Сбросить</button>
-                  <button class="hero-submit-dark" type="submit" id="heroSubmitBtn">Подобрать программы (20) ↗</button>
-                </div>
               </div>
 
               <div class="hero-finder-body">
@@ -9607,6 +9679,11 @@ h1, h2, h3, h4,
                     <input class="hero-search-input" type="search" id="heroSearchInput" placeholder="Поиск по коду (51.03.03) или названию направления..." aria-label="Поиск по коду или названию направления" />
                   </div>
                 </div>
+              </div>
+
+              <div class="hero-card-actions">
+                <button class="hero-reset-inline" type="button" id="heroResetBtn" hidden>Сбросить</button>
+                <button class="hero-submit-dark" type="submit" id="heroSubmitBtn">Подобрать программы ↗</button>
               </div>
             </form>
           </div>
@@ -11106,22 +11183,23 @@ h1, h2, h3, h4,
         m.classList.toggle("is-spotlight", isSelf);
         const aura = m.querySelector(".cast-aura");
         if (isSelf) {
-          gsap.to(m, { y: -14, x: 0, scale: 1.12, rotation: 0, opacity: 1, zIndex: 25, duration: 0.24, ease: "back.out(1.9)", overwrite: true });
-          if (aura) gsap.to(aura, { scale: 1.08, opacity: 1, duration: 0.22, ease: "power2.out", overwrite: true });
+          gsap.to(m, { y: -12, x: 0, scale: 1.09, rotation: 0, opacity: 1, zIndex: 25, duration: 0.34, ease: "power3.out", force3D: true, overwrite: "auto" });
+          if (aura) gsap.to(aura, { scale: 1.08, opacity: 1, duration: 0.3, ease: "power2.out", overwrite: "auto" });
         } else {
           const dir = idx < activeIdx ? -1 : 1;
           gsap.to(m, {
             y: 2,
-            x: dir * 5,
-            rotation: -dir * 2.5,
-            scale: 0.94,
-            opacity: 0.86,
+            x: dir * 4,
+            rotation: -dir * 2,
+            scale: 0.95,
+            opacity: 0.88,
             clearProps: "zIndex",
-            duration: 0.22,
-            ease: "power2.out",
-            overwrite: true
+            duration: 0.32,
+            ease: "power3.out",
+            force3D: true,
+            overwrite: "auto"
           });
-          if (aura) gsap.to(aura, { scale: 0.72, opacity: 0, duration: 0.18, overwrite: true });
+          if (aura) gsap.to(aura, { scale: 0.72, opacity: 0, duration: 0.24, overwrite: "auto" });
         }
       });
     };
@@ -11132,8 +11210,8 @@ h1, h2, h3, h4,
       members.forEach((m) => {
         m.classList.remove("is-spotlight");
         const aura = m.querySelector(".cast-aura");
-        gsap.to(m, { x: 0, y: 0, scale: 1, rotation: 0, opacity: 1, clearProps: "zIndex", duration: 0.26, ease: "power2.out", overwrite: true });
-        if (aura) gsap.to(aura, { scale: 0.72, opacity: 0, duration: 0.2, overwrite: true });
+        gsap.to(m, { x: 0, y: 0, scale: 1, rotation: 0, opacity: 1, clearProps: "zIndex", duration: 0.36, ease: "power3.out", force3D: true, overwrite: "auto" });
+        if (aura) gsap.to(aura, { scale: 0.72, opacity: 0, duration: 0.24, overwrite: "auto" });
       });
     };
 
@@ -11405,8 +11483,7 @@ h1, h2, h3, h4,
     }
 
     function syncHeroFinderUi() {
-      const count = countDraftMatches();
-      if (submitBtn) submitBtn.textContent = `Подобрать программы (${count}) ↗`;
+      if (submitBtn) submitBtn.textContent = "Подобрать программы ↗";
       if (egeCountEl) {
         egeCountEl.hidden = heroDraft.ege.size === 0;
         egeCountEl.textContent = String(heroDraft.ege.size);
@@ -11428,6 +11505,20 @@ h1, h2, h3, h4,
         document.querySelectorAll("[data-hpane]").forEach((pane) => {
           pane.hidden = pane.getAttribute("data-hpane") !== tab;
         });
+        // Сбрасываем скрытые фильтры других вкладок, чтобы переключение способа поиска не давало 0 результатов
+        heroDraft.situation = "all";
+        heroDraft.dept = "all";
+        heroDraft.q = "";
+        heroDraft.ege.clear();
+        const searchInputEl = document.getElementById("heroSearchInput");
+        if (searchInputEl) searchInputEl.value = "";
+        document.querySelectorAll("[data-hero-traj]").forEach((b) => b.classList.toggle("is-active", b.getAttribute("data-hero-traj") === "all"));
+        document.querySelectorAll("[data-hero-dept-filter]").forEach((b) => b.classList.toggle("is-active", b.getAttribute("data-hero-dept-filter") === "all"));
+        document.querySelectorAll("[data-hero-ege]").forEach((b) => {
+          b.classList.remove("is-active");
+          b.setAttribute("aria-pressed", "false");
+        });
+        syncHeroFinderUi();
       });
     });
 

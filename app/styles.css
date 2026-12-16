@@ -9426,3 +9426,80 @@ h1, h2, h3, h4,
     font-size: clamp(17.5px, 4.1vw, 21px) !important;
   }
 }
+
+
+/* ==========================================================================
+   v17.13 — HERO FINDER UX: LARGER QUESTION, BOTTOM CTA, MOBILE FIT,
+            ULTRA-SMOOTH MASCOTS
+   ========================================================================== */
+.hero-pane-hint {
+  font-size: clamp(15.5px, 1.3vw, 17.5px) !important;
+  font-weight: 700 !important;
+  color: #2b181f !important;
+  margin: 2px 0 14px !important;
+  line-height: 1.35 !important;
+}
+
+.hero-card-actions {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid #f2ebe7;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.hero-cast-member,
+.hero-cast-item {
+  will-change: transform;
+}
+
+@media (max-width: 640px) {
+  .hero-card-finder {
+    padding: 14px !important;
+    border-radius: 20px !important;
+  }
+  .hero-card-tabs {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    width: 100% !important;
+    gap: 6px !important;
+  }
+  .hero-tab {
+    flex: 1 1 auto !important;
+    justify-content: center !important;
+    padding: 8px 10px !important;
+    font-size: 12.5px !important;
+    white-space: nowrap !important;
+  }
+  .hero-pane-hint {
+    font-size: 15px !important;
+    margin: 4px 0 10px !important;
+  }
+  .hero-choice-pills {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 7px !important;
+  }
+  .hero-choice-pill {
+    padding: 8px 12px !important;
+    font-size: 12.5px !important;
+    white-space: normal !important;
+    text-align: left !important;
+    line-height: 1.25 !important;
+  }
+  .hero-card-actions {
+    flex-direction: row !important;
+    width: 100% !important;
+    margin-top: 12px !important;
+    padding-top: 10px !important;
+  }
+  .hero-submit-dark {
+    flex: 1 1 auto !important;
+    width: 100% !important;
+    justify-content: center !important;
+    padding: 12px 16px !important;
+    font-size: 14px !important;
+  }
+}
