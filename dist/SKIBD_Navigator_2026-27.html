@@ -9424,11 +9424,11 @@ h1, h2, h3, h4,
   grid-row: 1 !important;
   display: flex !important;
   flex-direction: column !important;
-  justify-content: space-between !important;
+  justify-content: center !important;
   align-items: flex-start !important;
-  align-self: stretch !important;
-  gap: 18px !important;
-  padding: 2px 0 12px !important;
+  align-self: center !important;
+  gap: 14px !important;
+  padding: 6px 0 8px !important;
 }
 
 .hero-uni-top {
@@ -9443,20 +9443,31 @@ h1, h2, h3, h4,
 }
 
 .hero-stage h1.hero-faculty-accent {
-  font-family: "Golos Text", sans-serif !important;
-  font-size: clamp(24px, 2.45vw, 33px) !important;
-  font-weight: 800 !important;
-  line-height: 1.22 !important;
-  letter-spacing: -0.015em !important;
-  color: #ffffff !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 4px !important;
   margin: 0 !important;
   max-width: 560px;
-  text-wrap: balance;
+}
+
+.hero-stage h1.hero-faculty-accent .hfa-lead {
+  font-family: "Unbounded", "Golos Text", sans-serif !important;
+  font-size: clamp(30px, 3.2vw, 44px) !important;
+  font-weight: 800 !important;
+  line-height: 1.04 !important;
+  letter-spacing: -0.025em !important;
+  color: #ffffff !important;
   text-shadow: 0 4px 20px rgba(42, 4, 16, 0.28);
 }
 
-.hero-stage h1.hero-faculty-accent span {
-  color: #fff5db !important;
+.hero-stage h1.hero-faculty-accent .hfa-sub {
+  font-family: "Golos Text", sans-serif !important;
+  font-size: clamp(19.5px, 1.85vw, 25px) !important;
+  font-weight: 700 !important;
+  line-height: 1.24 !important;
+  letter-spacing: -0.015em !important;
+  color: #fff2d4 !important;
+  text-wrap: balance;
 }
 
 .hero-scope-accent {
@@ -9753,7 +9764,8 @@ h1, h2, h3, h4,
                 Белгородский государственный институт искусств и&nbsp;культуры
               </div>
               <h1 class="hero-faculty-accent">
-                Факультет <span>социально-культурной и&nbsp;информационно-библиотечной деятельности</span>
+                <span class="hfa-lead">Факультет</span>
+                <span class="hfa-sub">социально-культурной и&nbsp;информационно-библиотечной деятельности</span>
               </h1>
               <p class="hero-scope-accent">Пять кафедр от&nbsp;колледжа до&nbsp;аспирантуры</p>
               <div class="hero-tilted-badge hero-tilted-cta" aria-label="Поступай правильно!">
@@ -9901,7 +9913,7 @@ h1, h2, h3, h4,
         <div class="wrap">
           <div class="keepers-head">
             <div>
-              <h2>Познакомься <span class="heading-accent-mark">с кафедрами</span></h2>
+              <h2>Выбери <span class="heading-accent-mark">свою кафедру</span></h2>
               <p>Выберите кафедру, чтобы посмотреть её программы, экзамены и будущие профессии</p>
             </div>
           </div>
