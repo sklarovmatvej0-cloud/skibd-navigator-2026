@@ -9445,6 +9445,31 @@ h1, h2, h3, h4,
   color: #fff5db !important;
 }
 
+.hero-scope-accent {
+  margin: 0 !important;
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 10px;
+  background: rgba(255, 227, 158, 0.14);
+  border: 1px solid rgba(255, 227, 158, 0.34);
+  color: #ffe7ac;
+  font-family: "Golos Text", sans-serif;
+  font-size: clamp(13.5px, 1.25vw, 15.5px);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.about-accent-lead {
+  font-weight: 800 !important;
+}
+.about-accent-mark {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 8px;
+  background: #f6e6e8;
+  color: #891638;
+}
+
 .hero-tilted-badge.hero-tilted-cta {
   display: inline-flex;
   align-items: center;
