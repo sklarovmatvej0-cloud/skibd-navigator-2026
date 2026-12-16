@@ -9978,7 +9978,22 @@ html[data-a11y="on"][data-a11y-spacing="wide"] a {
   line-height: 1.65 !important;
 }
 
-/* Без скачков Hero при переключении на «Направление» и без лишней пустоты */
+/* Без скачков Hero при переключении на «Направление» и стабильная анимация маскотов */
+.band-hero {
+  overflow: clip !important;
+}
+.hero-team-bubble {
+  min-height: 86px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-wrap: wrap !important;
+  gap: 0 4px !important;
+}
+.hero-cast-member:hover .hero-cast-item,
+.hero-cast-member.is-spotlight .hero-cast-item {
+  transform: rotate(var(--base-rot)) !important;
+}
 .hero-card-finder {
   padding: 14px 20px !important;
 }

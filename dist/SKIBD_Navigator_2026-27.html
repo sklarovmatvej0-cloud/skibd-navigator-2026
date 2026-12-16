@@ -9992,7 +9992,22 @@ html[data-a11y="on"][data-a11y-spacing="wide"] a {
   line-height: 1.65 !important;
 }
 
-/* Без скачков Hero при переключении на «Направление» и без лишней пустоты */
+/* Без скачков Hero при переключении на «Направление» и стабильная анимация маскотов */
+.band-hero {
+  overflow: clip !important;
+}
+.hero-team-bubble {
+  min-height: 86px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-wrap: wrap !important;
+  gap: 0 4px !important;
+}
+.hero-cast-member:hover .hero-cast-item,
+.hero-cast-member.is-spotlight .hero-cast-item {
+  transform: rotate(var(--base-rot)) !important;
+}
 .hero-card-finder {
   padding: 14px 20px !important;
 }
@@ -11866,8 +11881,8 @@ html[data-a11y="on"][data-a11y-images="off"] .prep-icon-tile {
         m.classList.toggle("is-spotlight", isSelf);
         const aura = m.querySelector(".cast-aura");
         if (isSelf) {
-          gsap.to(m, { y: -12, x: 0, scale: 1.09, rotation: 0, opacity: 1, zIndex: 25, duration: 0.34, ease: "power3.out", force3D: true, overwrite: "auto" });
-          if (aura) gsap.to(aura, { scale: 1.08, opacity: 1, duration: 0.3, ease: "power2.out", overwrite: "auto" });
+          gsap.to(m, { y: -12, x: 0, scale: 1.09, rotation: 0, opacity: 1, zIndex: 25, duration: 0.3, ease: "power3.out", force3D: true, overwrite: true });
+          if (aura) gsap.to(aura, { scale: 1.08, opacity: 1, duration: 0.28, ease: "power2.out", overwrite: true });
         } else {
           const dir = idx < activeIdx ? -1 : 1;
           gsap.to(m, {
@@ -11877,12 +11892,12 @@ html[data-a11y="on"][data-a11y-images="off"] .prep-icon-tile {
             scale: 0.95,
             opacity: 0.88,
             clearProps: "zIndex",
-            duration: 0.32,
+            duration: 0.28,
             ease: "power3.out",
             force3D: true,
-            overwrite: "auto"
+            overwrite: true
           });
-          if (aura) gsap.to(aura, { scale: 0.72, opacity: 0, duration: 0.24, overwrite: "auto" });
+          if (aura) gsap.to(aura, { scale: 0.72, opacity: 0, duration: 0.22, overwrite: true });
         }
       });
     };
@@ -11893,8 +11908,8 @@ html[data-a11y="on"][data-a11y-images="off"] .prep-icon-tile {
       members.forEach((m) => {
         m.classList.remove("is-spotlight");
         const aura = m.querySelector(".cast-aura");
-        gsap.to(m, { x: 0, y: 0, scale: 1, rotation: 0, opacity: 1, clearProps: "zIndex", duration: 0.36, ease: "power3.out", force3D: true, overwrite: "auto" });
-        if (aura) gsap.to(aura, { scale: 0.72, opacity: 0, duration: 0.24, overwrite: "auto" });
+        gsap.to(m, { x: 0, y: 0, scale: 1, rotation: 0, opacity: 1, clearProps: "zIndex,transform", duration: 0.3, ease: "power3.out", force3D: true, overwrite: true });
+        if (aura) gsap.to(aura, { scale: 0.72, opacity: 0, duration: 0.22, overwrite: true });
       });
     };
 

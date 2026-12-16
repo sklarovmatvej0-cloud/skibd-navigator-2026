@@ -1166,8 +1166,8 @@
         m.classList.toggle("is-spotlight", isSelf);
         const aura = m.querySelector(".cast-aura");
         if (isSelf) {
-          gsap.to(m, { y: -12, x: 0, scale: 1.09, rotation: 0, opacity: 1, zIndex: 25, duration: 0.34, ease: "power3.out", force3D: true, overwrite: "auto" });
-          if (aura) gsap.to(aura, { scale: 1.08, opacity: 1, duration: 0.3, ease: "power2.out", overwrite: "auto" });
+          gsap.to(m, { y: -12, x: 0, scale: 1.09, rotation: 0, opacity: 1, zIndex: 25, duration: 0.3, ease: "power3.out", force3D: true, overwrite: true });
+          if (aura) gsap.to(aura, { scale: 1.08, opacity: 1, duration: 0.28, ease: "power2.out", overwrite: true });
         } else {
           const dir = idx < activeIdx ? -1 : 1;
           gsap.to(m, {
@@ -1177,12 +1177,12 @@
             scale: 0.95,
             opacity: 0.88,
             clearProps: "zIndex",
-            duration: 0.32,
+            duration: 0.28,
             ease: "power3.out",
             force3D: true,
-            overwrite: "auto"
+            overwrite: true
           });
-          if (aura) gsap.to(aura, { scale: 0.72, opacity: 0, duration: 0.24, overwrite: "auto" });
+          if (aura) gsap.to(aura, { scale: 0.72, opacity: 0, duration: 0.22, overwrite: true });
         }
       });
     };
@@ -1193,8 +1193,8 @@
       members.forEach((m) => {
         m.classList.remove("is-spotlight");
         const aura = m.querySelector(".cast-aura");
-        gsap.to(m, { x: 0, y: 0, scale: 1, rotation: 0, opacity: 1, clearProps: "zIndex", duration: 0.36, ease: "power3.out", force3D: true, overwrite: "auto" });
-        if (aura) gsap.to(aura, { scale: 0.72, opacity: 0, duration: 0.24, overwrite: "auto" });
+        gsap.to(m, { x: 0, y: 0, scale: 1, rotation: 0, opacity: 1, clearProps: "zIndex,transform", duration: 0.3, ease: "power3.out", force3D: true, overwrite: true });
+        if (aura) gsap.to(aura, { scale: 0.72, opacity: 0, duration: 0.22, overwrite: true });
       });
     };
 
