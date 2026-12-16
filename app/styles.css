@@ -9286,37 +9286,69 @@ h1, h2, h3, h4,
 
 
 /* ==========================================================================
-   v17.12 — HERO DESIGNER TYPOGRAPHY: UNBOXED UNI TOP, STICKER RIBBONS,
-            PROMINENT FULL FACULTY TITLE
+   v17.12 — HERO DESIGNER TYPOGRAPHY: UNBOXED UNI TOP, ACCENT FACULTY TITLE,
+            STICKER RIBBONS BELOW, BALANCED FULL-HEIGHT LEFT COLUMN
    ========================================================================== */
+.band-hero {
+  padding-top: 24px !important;
+}
+
+.hero-stage {
+  grid-template-columns: minmax(0, 48%) minmax(0, 52%) !important;
+  align-items: stretch !important;
+}
+
+.hero-copy {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  align-items: flex-start !important;
+  align-self: stretch !important;
+  gap: 18px !important;
+  padding: 2px 0 10px !important;
+}
+
 .hero-uni-plain {
-  font-size: 12.5px;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  line-height: 1.35;
-  color: rgba(255, 228, 168, 0.92);
-  margin: 0 0 14px;
-  padding: 0;
-  background: none;
-  border: none;
+  font-family: "Golos Text", sans-serif !important;
+  font-size: clamp(14px, 1.2vw, 16px) !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.02em !important;
+  line-height: 1.35 !important;
+  color: #ffe39e !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: none !important;
+  border: none !important;
+}
+
+.hero-stage h1.hero-faculty-hero-title {
+  font-family: "Unbounded", "Golos Text", sans-serif !important;
+  font-size: clamp(20px, 2.05vw, 27px) !important;
+  font-weight: 700 !important;
+  line-height: 1.24 !important;
+  letter-spacing: -0.02em !important;
+  color: #ffffff !important;
+  margin: 0 !important;
+  text-shadow: 0 4px 18px rgba(42, 4, 16, 0.28);
 }
 
 .hero-sticker-heading {
   display: flex !important;
-  flex-direction: column !important;
-  align-items: flex-start !important;
-  gap: 4px !important;
-  margin: 0 0 18px !important;
+  flex-direction: row !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 8px 10px !important;
+  margin: 0 !important;
 }
 
 .hed-sticker {
   display: inline-block;
   font-family: "Unbounded", "Golos Text", sans-serif !important;
-  font-size: clamp(27px, 3.1vw, 42px) !important;
+  font-size: clamp(20px, 2.15vw, 28px) !important;
   font-weight: 800 !important;
   line-height: 1.08 !important;
   letter-spacing: -0.02em !important;
-  padding: 7px 18px 8px;
+  padding: 7px 16px 8px;
   border-radius: 10px;
   box-shadow: 0 12px 26px -10px rgba(42, 4, 16, 0.45);
 }
@@ -9324,46 +9356,34 @@ h1, h2, h3, h4,
 .hed-sticker-cream {
   background: #fff7e2 !important;
   color: #6d102b !important;
-  transform: rotate(-1.6deg);
+  transform: rotate(-1.8deg);
 }
 
 .hed-sticker-coral {
   background: linear-gradient(125deg, #e53d56 0%, #f05a4f 100%) !important;
   color: #ffffff !important;
-  transform: rotate(1.1deg);
-  margin-left: 14px;
-}
-
-.hero-faculty-prominent {
-  border-left: none !important;
-  padding: 0 !important;
-  max-width: 520px !important;
-  gap: 0 !important;
-}
-
-.hero-faculty-prominent .hero-editorial-faculty {
-  font-family: "Golos Text", sans-serif !important;
-  font-size: clamp(19px, 1.85vw, 24px) !important;
-  font-weight: 800 !important;
-  line-height: 1.24 !important;
-  letter-spacing: -0.02em !important;
-  color: #ffffff !important;
-  text-shadow: 0 2px 14px rgba(46, 5, 18, 0.28);
+  transform: rotate(1.3deg);
 }
 
 @media (max-width: 960px) {
+  .band-hero {
+    padding-top: 18px !important;
+  }
+  .hero-stage {
+    grid-template-columns: 1fr !important;
+  }
+  .hero-copy {
+    gap: 12px !important;
+    padding: 0 !important;
+  }
   .hero-uni-plain {
-    font-size: 11.5px;
-    margin-bottom: 10px;
+    font-size: clamp(13px, 3.2vw, 15px) !important;
+  }
+  .hero-stage h1.hero-faculty-hero-title {
+    font-size: clamp(19px, 4.4vw, 24px) !important;
   }
   .hed-sticker {
-    font-size: clamp(24px, 5.4vw, 34px) !important;
-    padding: 6px 14px 7px;
-  }
-  .hed-sticker-coral {
-    margin-left: 10px;
-  }
-  .hero-faculty-prominent .hero-editorial-faculty {
-    font-size: clamp(17.5px, 4.1vw, 21px) !important;
+    font-size: clamp(18px, 4.1vw, 24px) !important;
+    padding: 6px 13px 7px;
   }
 }
